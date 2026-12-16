@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Charte graphique - Flowka Marseille</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .nuancier { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:16px; }
+  .nuance { border-radius:10px; overflow:hidden; border:1px solid var(--calcaire-trait); background:#fff; font-size:.85rem; }
+  .nuance div { height:80px; }
+  .nuance p { margin:0; padding:10px 12px; }
+  .demo-logos { display:flex; gap:24px; flex-wrap:wrap; align-items:center; }
+  .demo-logos > div { padding:24px 28px; border-radius:10px; }
+</style>
+</head>
+<body>
+<main class="conteneur" style="padding-top:48px;padding-bottom:64px">
+  <span class="surtitre">Charte graphique v1</span>
+  <h1>Flowka Marseille</h1>
+  <p class="chapo">La mer, la pierre des calanques et le soleil. Référence : CHARTE.md et assets/charte.css.</p>
+
+  <h2 style="margin-top:40px">Couleurs</h2>
+  <div class="nuancier">
+    <div class="nuance"><div style="background:#0E5A8A"></div><p><strong>Bleu Méditerranée</strong><br>#0E5A8A</p></div>
+    <div class="nuance"><div style="background:#0B2E4A"></div><p><strong>Bleu nuit</strong><br>#0B2E4A</p></div>
+    <div class="nuance"><div style="background:#E3EEF6"></div><p><strong>Bleu clair</strong><br>#E3EEF6</p></div>
+    <div class="nuance"><div style="background:#F7F5F1"></div><p><strong>Calcaire clair</strong><br>#F7F5F1</p></div>
+    <div class="nuance"><div style="background:#EEEBE5"></div><p><strong>Calcaire</strong><br>#EEEBE5</p></div>
+    <div class="nuance"><div style="background:#DDD8CF"></div><p><strong>Trait calcaire</strong><br>#DDD8CF</p></div>
+    <div class="nuance"><div style="background:#2F3740"></div><p><strong>Gris texte</strong><br>#2F3740</p></div>
+    <div class="nuance"><div style="background:#5F6873"></div><p><strong>Gris doux</strong><br>#5F6873</p></div>
+    <div class="nuance"><div style="background:#F5B700"></div><p><strong>Jaune soleil</strong><br>#F5B700</p></div>
+    <div class="nuance"><div style="background:#B88400"></div><p><strong>Soleil foncé</strong><br>#B88400</p></div>
+    <div class="nuance"><div style="background:#FFF4CC"></div><p><strong>Soleil clair</strong><br>#FFF4CC</p></div>
+  </div>
+
+  <h2 style="margin-top:40px">Logo</h2>
+  <div class="demo-logos">
+    <div style="background:#fff;border:1px solid var(--calcaire-trait)"><span class="logo"><strong>flowka<i class="point"></i></strong><span>Marseille</span></span></div>
+    <div class="pied" style="padding:24px 28px"><span class="logo"><strong>flowka<i class="point"></i></strong><span>Marseille</span></span></div>
+    <div><img src="assets/favicon.svg" width="64" height="64" alt="Icône Flowka"></div>
+  </div>
+
+  <h2 style="margin-top:40px">Typographie</h2>
+  <h1 style="font-size:2.2rem">Titre : finissez votre journée à 18 h</h1>
+  <p>Texte courant : des outils simples qui font la paperasse à votre place. <a href="#">Lien</a>. <span class="note">Note secondaire.</span></p>
+
+  <h2 style="margin-top:40px">Boutons et éléments</h2>
+  <div class="actions">
+    <a class="bouton bouton-soleil" href="#">Réserver mon diagnostic offert</a>
+    <a class="bouton bouton-contour" href="#">Action secondaire</a>
+  </div>
+  <p style="margin-top:20px"><span class="etiquette">Étiquette</span></p>
+  <p class="citation">« Les devis, je les fais le soir. »</p>
+  <div class="encadre"><p>Encadré d'information sur fond bleu clair.</p></div>
+</main>
+</body>
+</html>
