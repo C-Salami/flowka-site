@@ -1,70 +1,39 @@
-# Charte graphique Flowka Marseille
+# Charte graphique Flowka
 
-Version 1, décembre 2026. Référence unique pour le site, les démos (repo Flowka-Demo), les vidéos, les visuels réseaux sociaux et les documents clients.
-
-- Jetons à copier tels quels : [`assets/charte.css`](assets/charte.css)
-- Aperçu visuel : [`charte.html`](charte.html) (page non référencée)
-
-## L'idée
-
-Marseille en trois couleurs : la mer (bleu Méditerranée), la pierre des calanques (gris calcaire) et le soleil (jaune). L'ensemble reste sobre et professionnel : beaucoup de fond clair, du bleu pour la structure, le jaune en touche, jamais en aplat.
-
-Ton : un voisin compétent qui rend service. Phrases courtes, mots du terrain, pas de jargon (pas de « workflow », « IA générative », « solution digitale »). Pas d'emojis.
+Version 2, 24 décembre 2026. Reprise de l'application de démonstration (V4, validée par Hamza) : le site, la démo et les vidéos partagent la même identité. Les valeurs de référence sont dans `assets/flowka.css` (bloc `:root`).
 
 ## Couleurs
 
-| Rôle | Nom | Variable | Hex |
-|---|---|---|---|
-| Principale : titres, liens, structure | Bleu Méditerranée | `--bleu` | `#0E5A8A` |
-| Fonds forts, pied de page, texte des boutons jaunes | Bleu nuit | `--bleu-nuit` | `#0B2E4A` |
-| Encadrés, fonds d'information | Bleu clair | `--bleu-clair` | `#E3EEF6` |
-| Fond de page | Calcaire clair | `--calcaire-clair` | `#F7F5F1` |
-| Fond de section alternée | Calcaire | `--calcaire` | `#EEEBE5` |
-| Bordures, séparateurs | Trait calcaire | `--calcaire-trait` | `#DDD8CF` |
-| Texte courant | Gris texte | `--gris-texte` | `#2F3740` |
-| Texte secondaire, notes | Gris doux | `--gris-doux` | `#5F6873` |
-| Accent : boutons d'action, chiffres clés, soulignés | Jaune soleil | `--soleil` | `#F5B700` |
-| Petit texte jaune sur fond clair (surtitres) | Soleil foncé | `--soleil-fonce` | `#B88400` |
-| Étiquettes, encadré d'offre | Soleil clair | `--soleil-clair` | `#FFF4CC` |
+| Rôle | Hex |
+|---|---|
+| Principal : bleu pétrole (titres de marque, boutons, fonds forts) | `#164E63` |
+| Principal survol | `#123F50` |
+| Principal clair (fonds doux, vêtements des personnages) | `#E3EDF1` |
+| Accent : turquoise (point du logo, mises en avant, éléments animés) | `#14B8A6` |
+| Accent pour le texte sur fond clair | `#0F766E` |
+| Accent clair | `#E4F6F4` |
+| Fond de page | `#F8FAFC` |
+| Fond alterné | `#F1F5F9` |
+| Surfaces | `#FFFFFF` |
+| Texte / secondaire / discret | `#0F172A` / `#475569` / `#64748B` |
+| Bordures | `#E2E8F0` (forte `#CBD5E1`) |
+| Chaleur (soleil, lampe, 18 h) : à petite dose | `#F3C263`, clair `#FDEAC4` |
+| Succès / alerte / erreur | `#15803D` / `#B45309` / `#DC2626` |
 
-Règles :
-- Le jaune soleil ne sert jamais de couleur de texte sur fond clair (contraste insuffisant). Un bouton jaune a toujours un texte bleu nuit.
-- Un seul bouton jaune par écran ou par bloc : c'est l'action principale (« Réserver mon diagnostic offert »).
-- Sur fond bleu nuit, le texte est blanc ou `#DCE7F0`, les liens en jaune soleil.
-- Proportions indicatives : 70 % fonds clairs (calcaire, blanc), 25 % bleus, 5 % jaune.
+Proportions : 80 % neutres, 15 % pétrole, 5 % turquoise. Pas de dégradés.
 
 ## Typographie
 
-Aucune police téléchargée : le site reste rapide et n'envoie aucune donnée à un service de polices (RGPD).
-
-- Titres : `"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif`, gras. Une touche classique, rassurante.
-- Texte et interfaces (démos) : `"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`.
-- Vidéos et visuels : Inter (gratuite) pour tout le texte à l'écran ; titres en gras, bleu nuit sur fond clair ou blanc sur bleu nuit.
+Inter (licence SIL OFL), auto-hébergée dans `assets/fonts/` : aucune requête vers un service externe. Titres très gras et serrés (700 à 750, interlettrage -0,025 em), texte courant en 400.
 
 ## Logo
 
-Logo texte, sans fichier image à maintenir :
-- le mot **flowka** en minuscules, Inter (ou police système) extra-gras, bleu nuit ;
-- suivi d'un **point jaune soleil** ;
-- en dessous, **MARSEILLE** en petites capitales espacées, gris doux.
+Mot « flowka » en minuscules, Inter extra-gras, bleu pétrole, suivi d'un point turquoise : **flowka.** Icône : carré arrondi pétrole, « f » blanc, point turquoise (`assets/favicon.svg`).
 
-Sur fond bleu nuit : « flowka » en blanc, point jaune, « MARSEILLE » en `#AFC3D3`.
-Icône (favicon, avatar réseaux) : carré arrondi bleu nuit, « f » blanc, point jaune : [`assets/favicon.svg`](assets/favicon.svg).
+## Illustrations
 
-## Formes et composants
+Style au trait, inspiré des schémas explicatifs : contours pétrole foncé `#123F50` de 2,4 px, coins et extrémités arrondis, aplats blancs ou très clairs, une seule couleur d'accent par scène (turquoise), la chaleur du soleil réservée à l'ambiance de 18 h. Personnage récurrent : le patron dans son bureau. Les écrans montrés sont dessinés, jamais des captures réelles de documents clients.
 
-- Coins arrondis : 10 px pour les cartes et encadrés, boutons en pilule.
-- Ombres très légères, bordure calcaire de 1 px.
-- Étapes numérotées dans des pastilles jaunes, citations avec un filet jaune à gauche.
-- Illustration : soleil, mer et calanque en aplats simples (voir l'accueil). Pas de photos de banque d'images ; de vraies photos de Hamza et de lieux du 13 quand elles seront disponibles.
+## Ton
 
-## Vidéos (Reels et YouTube)
-
-- Carte de fin : fond bleu nuit, logo blanc avec point jaune, texte « Diagnostic offert - flowka.dev » en blanc, bouton ou soulignement jaune.
-- Sous-titres incrustés : blanc, contour ou bandeau bleu nuit à 80 %, mot clé surligné en jaune soleil.
-- Captures des démos : utiliser les maquettes du repo Flowka-Demo, qui reprennent ces mêmes jetons.
-- Mention « Scène reconstituée » en gris doux, petite taille, quand des proches jouent un rôle.
-
-## Mise à jour
-
-Toute modification de couleur ou de police se fait d'abord dans `assets/charte.css` et dans ce fichier, puis est reportée dans Flowka-Demo.
+Phrases courtes, mots du terrain, pas de jargon. Le site est en français avec une version anglaise. Les mots « gratuit », « offert » et « free » ne sont jamais utilisés.

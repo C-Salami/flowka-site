@@ -1,28 +1,38 @@
 /*
  * Flowka - reglages modifiables a un seul endroit.
- * Pour changer le lien de prise de rendez-vous (Calendly), modifier UNIQUEMENT la ligne "rdv" ci-dessous.
+ * rdv      : lien de prise de rendez-vous (Calendly). Tous les boutons "Reserver" l'utilisent.
+ * telephone: numero au format international, utilise pour WhatsApp.
+ * youtube  : identifiant de la video de demo (ex. "dQw4w9WgXcQ"). Vide = emplacement "Video en preparation".
  */
 window.FLOWKA = {
   rdv: "https://calendly.com/flowka-solutions/booking",
   telephone: "+33630870117",
-  whatsappMessage: "Bonjour Hamza, je souhaite un diagnostic offert pour mon entreprise."
+  whatsappMessage: {
+    fr: "Bonjour Hamza, je souhaite réserver un diagnostic pour mon entreprise.",
+    en: "Hello Hamza, I would like to book a diagnostic for my company."
+  },
+  youtube: ""
 };
 
 (function () {
   var c = window.FLOWKA;
-  function appliquer() {
+  function liens() {
+    var lang = document.documentElement.lang === "en" ? "en" : "fr";
     document.querySelectorAll("[data-lien='rdv']").forEach(function (a) {
       a.href = c.rdv; a.target = "_blank"; a.rel = "noopener";
     });
     document.querySelectorAll("[data-lien='whatsapp']").forEach(function (a) {
-      a.href = "https://wa.me/" + c.telephone.replace(/\D/g, "") + "?text=" + encodeURIComponent(c.whatsappMessage);
+      a.href = "https://wa.me/" + c.telephone.replace(/\D/g, "") + "?text=" + encodeURIComponent(c.whatsappMessage[lang]);
       a.target = "_blank"; a.rel = "noopener";
     });
-    var bouton = document.querySelector(".menu-bouton"), nav = document.getElementById("nav");
-    if (bouton && nav) bouton.addEventListener("click", function () {
-      var ouvert = nav.classList.toggle("ouvert");
-      bouton.setAttribute("aria-expanded", ouvert ? "true" : "false");
-    });
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", appliquer); else appliquer();
+  function video() {
+    var box = document.getElementById("video");
+    if (!box || !c.youtube) return;
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(c.youtube) +
+      '?rel=0" title="Flowka, démonstration" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+  }
+  function go() { liens(); video(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  document.addEventListener("flowka:lang", liens);
 })();

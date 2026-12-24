@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /charte.html
 Sitemap: https://flowka.dev/sitemap.xml

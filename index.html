@@ -3,207 +3,544 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flowka Marseille - Moins de paperasse pour les TPE du 13</title>
-<meta name="description" content="Devis, factures, relances, saisie comptable, planning : Flowka simplifie la gestion des TPE de Marseille et des Bouches-du-Rhône. Diagnostic offert, paiement si l'objectif est atteint.">
+<title>Flowka - Vous avez mieux à faire que la paperasse</title>
+<meta name="description" content="Flowka automatise les tâches administratives répétitives des petites entreprises : factures, devis, relances, planning. Basé à Marseille. Vous payez si l'objectif est atteint.">
 <link rel="canonical" href="https://flowka.dev/">
-<meta property="og:title" content="Flowka Marseille - Moins de paperasse pour les TPE du 13">
-<meta property="og:description" content="Devis, factures, relances, saisie comptable, planning : Flowka simplifie la gestion des TPE de Marseille et des Bouches-du-Rhône. Diagnostic offert, paiement si l'objectif est atteint.">
+<meta property="og:title" content="Flowka - Vous avez mieux à faire que la paperasse">
+<meta property="og:description" content="Factures lues et rangées, devis dictés et envoyés, planning qui s'ajuste. 1 h au lieu de 10. Basé à Marseille.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://flowka.dev/">
+<meta property="og:image" content="https://flowka.dev/assets/og.png">
 <meta property="og:locale" content="fr_FR">
-<meta name="theme-color" content="#0B2E4A">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#164E63">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/flowka.css">
 <script src="assets/config.js" defer></script>
+<script src="assets/i18n.js" defer></script>
+<script src="assets/story.js" defer></script>
 </head>
 <body>
-<a class="lien-evitement" href="#contenu">Aller au contenu</a>
-<header class="entete">
-  <div class="conteneur">
-    <a class="logo" href="index.html" aria-label="Flowka Marseille, accueil"><strong>flowka<i class="point"></i></strong><span>Marseille</span></a>
-    <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Navigation principale">
-      <a href="index.html" aria-current="page">Accueil</a>
-      <a href="index.html#cas">Cas d'usage</a>
-      <a href="tarifs.html">Tarifs</a>
-      <a href="faq.html">FAQ</a>
-      <a href="a-propos.html">À propos</a>
-      <a href="contact.html">Contact</a>
-      <a class="bouton bouton-soleil" href="contact.html" data-lien="rdv">Diagnostic offert</a>
+<a class="skip" href="#contenu" data-i18n="skip">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Flowka">flowka<span>.</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#histoire" data-i18n="nav.how">Comment ça marche</a>
+      <a href="#tarifs" data-i18n="nav.pricing">Tarifs</a>
+      <a href="#fondateur" data-i18n="nav.founder">Fondateur</a>
+      <a href="#faq" data-i18n="nav.faq">Questions</a>
     </nav>
+    <button class="lang" type="button" id="lang" aria-label="Changer de langue / Change language"><b>FR</b> (EN)</button>
+    <a class="btn btn-primary btn-small" href="#contact" data-lien="rdv" data-i18n="cta.short">Réserver</a>
   </div>
 </header>
+
 <main id="contenu">
-<section class="hero">
-  <div class="conteneur">
-    <div>
-      <span class="surtitre">Artisans, PME et transporteurs du 13</span>
-      <h1>Finissez votre journée à 18&nbsp;h, <em>pas à 23&nbsp;h</em>.</h1>
-      <p class="chapo">Devis, factures, relances, tickets, planning&nbsp;: Flowka met en place des outils simples qui font la paperasse à votre place. Je viens chez vous, je regarde comment vous travaillez, et vous ne payez la mise en place que si l'objectif fixé ensemble est atteint.</p>
-      <div class="actions">
-        <a class="bouton bouton-soleil" href="contact.html" data-lien="rdv">Réserver mon diagnostic offert</a>
-        <a class="bouton bouton-contour" href="#cas">Voir les cas concrets</a>
+
+<!-- HISTOIRE ANIMEE : Hook, probleme, solution, produit en action, benefices -->
+<section class="story" id="histoire" aria-label="L'histoire de Flowka">
+  <div class="story-grid">
+    <div class="stage-col">
+      <div class="stage" id="stage" aria-hidden="true" data-scene="0" data-pose="a" data-face="n" data-panel="0">
+        <svg viewBox="30 50 740 520" role="img">
+          <defs>
+            <clipPath id="win"><rect x="482" y="72" width="216" height="166" rx="3"/></clipPath>
+          </defs>
+
+          <g id="room">
+            <!-- mur -->
+            <g class="faint">
+              <path d="M40 60H760M40 100H460M40 140H460M40 180H460M40 220H460M40 260H760M40 300H760"/>
+              <path d="M40 470L20 560M140 470L130 560M240 470L236 560M340 470L340 560M440 470L444 560M540 470L550 560M640 470L656 560M740 470L762 560M30 515H770"/>
+            </g>
+            <path class="ln" d="M30 470H770"/>
+
+            <!-- horloge -->
+            <circle class="ln fw" cx="140" cy="122" r="40"/>
+            <g class="ln thin">
+              <path d="M140 88v6M140 150v6M106 122h6M168 122h6"/>
+            </g>
+            <line id="hHour" class="ln" x1="140" y1="122" x2="140" y2="102" style="stroke-width:3.4"/>
+            <line id="hMin" class="ln" x1="140" y1="122" x2="140" y2="94"/>
+            <circle cx="140" cy="122" r="3.5" class="fink"/>
+            <rect x="104" y="172" width="72" height="26" rx="13" class="fp"/>
+            <text id="clockTxt" x="140" y="190" text-anchor="middle" class="svgt svg-m" style="fill:#164E63">18:00</text>
+
+            <!-- fenetre -->
+            <rect x="470" y="62" width="240" height="186" rx="6" class="ln fw"/>
+            <g clip-path="url(#win)">
+              <rect id="sky" x="482" y="72" width="216" height="166" fill="#FDF1DC"/>
+              <circle id="sun" cx="632" cy="178" r="24" class="fwarm g"/>
+              <g id="stars" fill="#fff"><circle cx="520" cy="100" r="1.6"/><circle cx="560" cy="122" r="1.2"/><circle cx="660" cy="96" r="1.6"/><circle cx="610" cy="140" r="1.2"/></g>
+              <path id="moon" d="M548 108a16 16 0 1 0 18 18a13 13 0 1 1 -18 -18z" fill="#FDF1DC"/>
+              <path d="M482 214Q530 176 572 204Q622 170 700 208V240H482Z" class="ln fw thin"/>
+              <path d="M600 196l8 -10l8 10M520 214l6 -8l6 8" class="ln thin"/>
+            </g>
+            <path class="ln" d="M590 64V246"/>
+            <rect x="460" y="246" width="260" height="10" rx="3" class="ln fw"/>
+
+            <!-- etagere -->
+            <path class="ln" d="M52 262H290" style="stroke-width:3"/>
+            <g class="ln thin">
+              <rect x="64" y="204" width="22" height="58" rx="2" class="fp"/>
+              <rect x="88" y="200" width="22" height="62" rx="2" class="fw"/>
+              <rect x="112" y="208" width="22" height="54" rx="2" class="fas"/>
+              <rect x="136" y="214" width="20" height="48" rx="2" class="fw" transform="rotate(12 146 238)"/>
+              <path d="M70 216h10M94 212h10M118 220h10"/>
+            </g>
+            <path d="M238 262h36l-4 -30h-28z" class="ln fw thin"/>
+            <path d="M256 232c-14 -10 -16 -24 -6 -32M256 232c10 -14 22 -18 30 -14M256 232c0 -18 4 -30 12 -36" class="ln thin" style="stroke:#0F766E"/>
+
+            <!-- chaise et personne -->
+            <rect x="328" y="222" width="144" height="150" rx="20" class="ln fb"/>
+
+            <g class="pose pose-c">
+              <path d="M343 284Q296 248 330 192L348 198Q324 244 360 288Z" class="ln fp"/>
+              <path d="M457 284Q504 248 470 192L452 198Q476 244 440 288Z" class="ln fp"/>
+            </g>
+
+            <path d="M334 372L340 292Q342 268 366 262H434Q458 268 460 292L466 372Z" class="ln fp"/>
+            <path d="M384 262L400 282L416 262" class="ln thin"/>
+            <rect x="390" y="238" width="20" height="26" class="ln fw"/>
+            <ellipse cx="369" cy="214" rx="6" ry="9" class="ln fw thin"/>
+            <ellipse cx="431" cy="214" rx="6" ry="9" class="ln fw thin"/>
+            <ellipse cx="400" cy="210" rx="30" ry="35" class="ln fw"/>
+            <path d="M370 206Q366 170 400 170Q434 170 430 206Q424 186 400 188Q378 188 370 206Z" class="fink"/>
+
+            <g class="face face-n">
+              <circle cx="389" cy="210" r="2.6" class="fink"/><circle cx="411" cy="210" r="2.6" class="fink"/>
+              <path d="M382 200l11 -1M407 199l11 1" class="ln thin"/>
+              <path d="M392 229h16" class="ln thin"/>
+            </g>
+            <g class="face face-s">
+              <path d="M385 211h8M407 211h8" class="ln thin"/>
+              <path d="M382 203l11 -5M407 198l11 5" class="ln thin"/>
+              <path d="M390 232Q400 224 410 232" class="ln thin"/>
+            </g>
+            <g class="face face-h">
+              <path d="M385 211q4 -5 8 0M407 211q4 -5 8 0" class="ln thin"/>
+              <path d="M382 199q6 -5 11 -1M407 198q6 -4 11 1" class="ln thin"/>
+              <path d="M389 225Q400 238 411 225" class="ln thin"/>
+            </g>
+
+            <g class="pose pose-a">
+              <path d="M342 282Q320 322 344 352L364 354Q346 322 358 292Z" class="ln fp"/>
+              <path d="M458 282Q480 322 456 352L436 354Q454 322 442 292Z" class="ln fp"/>
+            </g>
+            <g class="pose pose-b">
+              <path d="M342 286Q316 258 360 226L372 236Q340 262 360 294Z" class="ln fp"/>
+              <path d="M458 286Q484 258 440 226L428 236Q460 262 440 294Z" class="ln fp"/>
+              <circle cx="369" cy="226" r="10" class="ln fw"/><circle cx="431" cy="226" r="10" class="ln fw"/>
+            </g>
+
+            <!-- bulle de pensee -->
+            <g id="thought">
+              <circle cx="452" cy="182" r="4" class="ln fw thin"/>
+              <circle cx="468" cy="164" r="7" class="ln fw thin"/>
+              <rect x="476" y="110" width="118" height="44" rx="22" class="ln fw"/>
+              <text x="535" y="138" text-anchor="middle" class="svgt svg-m" data-i18n="svg.again">Encore…</text>
+            </g>
+
+            <!-- bureau -->
+            <rect x="150" y="358" width="500" height="16" rx="3" class="ln fw"/>
+            <rect x="170" y="374" width="16" height="96" class="ln fw"/>
+            <rect x="520" y="374" width="112" height="96" class="ln fw"/>
+            <path d="M520 406h112M520 438h112M566 390h20M566 422h20M566 454h20" class="ln thin"/>
+
+            <!-- ordinateur portable (dos) -->
+            <circle id="glow" cx="400" cy="320" r="44" class="fas g"/>
+            <path d="M354 354H446L440 286H360Z" class="ln fw"/>
+            <path d="M340 357H460" class="ln" style="stroke-width:3.2"/>
+            <g id="lidLogo">
+              <text x="396" y="328" text-anchor="middle" class="svgt" style="font-size:20px;font-weight:750;fill:#164E63">f</text>
+              <circle cx="407" cy="325" r="3.4" class="fac"/>
+            </g>
+
+            <!-- pile de papiers -->
+            <g id="pile"></g>
+            <!-- courrier -->
+            <g id="mail"></g>
+
+            <!-- tasse -->
+            <path d="M474 332h22v22a4 4 0 0 1 -4 4h-14a4 4 0 0 1 -4 -4z" class="ln fw thin"/>
+            <path d="M496 338h4a5 5 0 0 1 0 10h-4" class="ln thin"/>
+
+            <!-- lampe -->
+            <polygon id="lampLight" points="600,282 650,282 690,358 560,358" fill="#FDEAC4" opacity="0"/>
+            <path d="M588 358h40" class="ln" style="stroke-width:3.2"/>
+            <path d="M606 356L590 312L626 276" class="ln"/>
+            <path d="M610 270l34 -8l8 20l-34 8z" class="ln fw"/>
+
+            <!-- etiquette finale -->
+            <g id="happyTag">
+              <rect x="470" y="150" width="190" height="40" rx="20" class="fac"/>
+              <text x="565" y="175" text-anchor="middle" class="svgt svg-m" style="fill:#fff" data-i18n="svg.saved">9 h gagnées cette semaine</text>
+            </g>
+          </g>
+
+          <!-- PANNEAU 1 : facture vers champs -->
+          <g id="p1" class="panel">
+            <rect x="78" y="78" width="660" height="400" rx="18" class="fp"/>
+            <rect x="70" y="70" width="660" height="400" rx="18" class="ln fw"/>
+            <circle cx="96" cy="94" r="4" class="fb"/><circle cx="110" cy="94" r="4" class="fb"/><circle cx="124" cy="94" r="4" class="fb"/>
+            <text x="146" y="98" class="svgt svg-s" data-i18n="svg.p1">flowka. · Factures fournisseurs</text>
+            <path d="M70 112H730" class="faint"/>
+            <g transform="rotate(-2 220 290)">
+              <rect x="100" y="132" width="246" height="310" rx="4" class="ln fw"/>
+              <text x="120" y="166" class="svgt svg-l" data-i18n="svg.invoice">FACTURE</text>
+              <text x="250" y="166" class="svgt svg-s">N° F-0412</text>
+              <text x="120" y="196" class="svgt svg-m" id="tSup">Matériaux Provence</text>
+              <text x="120" y="224" class="svgt svg-s" data-i18n="svg.f2">Date</text>
+              <text x="160" y="224" class="svgt svg-m" id="tDate">12/01/2027</text>
+              <rect x="120" y="246" width="206" height="6" rx="3" class="fb"/>
+              <rect x="120" y="258" width="170" height="6" rx="3" class="fb"/>
+              <rect x="120" y="264" width="190" height="6" rx="3" class="fb"/>
+              <rect x="120" y="280" width="150" height="6" rx="3" class="fb"/>
+              <path d="M120 312H326" class="faint"/>
+              <text x="120" y="340" class="svgt svg-s" data-i18n="svg.vat">TVA 20 %</text>
+              <text x="326" y="340" text-anchor="end" class="svgt svg-m" id="tVat">208,00 €</text>
+              <text x="120" y="378" class="svgt svg-s" data-i18n="svg.total">Total TTC</text>
+              <text x="326" y="380" text-anchor="end" class="svgt svg-l" id="tTot">1 248,00 €</text>
+              <g id="hl" fill="none" stroke="#14B8A6" stroke-width="2.4">
+                <rect class="hl" x="114" y="178" width="146" height="26" rx="6"/>
+                <rect class="hl" x="154" y="208" width="88" height="24" rx="6"/>
+                <rect class="hl" x="246" y="322" width="86" height="26" rx="6"/>
+                <rect class="hl" x="222" y="358" width="112" height="32" rx="6"/>
+              </g>
+            </g>
+            <g id="links" fill="none" stroke="#14B8A6" stroke-width="2" stroke-dasharray="4 5">
+              <path class="lk" d="M262 190C330 190 340 164 420 164"/>
+              <path class="lk" d="M244 222C320 226 360 234 420 234"/>
+              <path class="lk" d="M334 330C370 320 380 300 420 300"/>
+              <path class="lk" d="M336 370C370 372 380 370 420 370"/>
+            </g>
+            <g class="svgt">
+              <text x="420" y="140" class="svg-s" data-i18n="svg.f1">Fournisseur</text>
+              <rect x="420" y="146" width="280" height="36" rx="8" class="ln thin fa"/>
+              <text x="434" y="170" class="svg-m fv" data-v="Matériaux Provence"></text>
+              <text x="420" y="210" class="svg-s" data-i18n="svg.f2">Date</text>
+              <rect x="420" y="216" width="280" height="36" rx="8" class="ln thin fa"/>
+              <text x="434" y="240" class="svg-m fv" data-v="12/01/2027"></text>
+              <text x="420" y="280" class="svg-s" data-i18n="svg.f3">TVA</text>
+              <rect x="420" y="286" width="280" height="36" rx="8" class="ln thin fa"/>
+              <text x="434" y="310" class="svg-m fv" data-v="208,00 €"></text>
+              <text x="420" y="350" class="svg-s" data-i18n="svg.f4">Montant TTC</text>
+              <rect x="420" y="356" width="280" height="36" rx="8" class="ln thin fa"/>
+              <text x="434" y="380" class="svg-m fv" data-v="1 248,00 €"></text>
+            </g>
+            <g id="ok1" class="fade" opacity="0">
+              <rect x="540" y="412" width="160" height="34" rx="17" class="fas"/>
+              <path d="M560 429l6 6l12 -12" class="ln" style="stroke:#0F766E"/>
+              <text x="586" y="434" class="svgt svg-m" style="fill:#0F766E" data-i18n="svg.saved1">Enregistrée</text>
+            </g>
+          </g>
+
+          <!-- PANNEAU 2 : dictee vers devis envoye -->
+          <g id="p2" class="panel">
+            <rect x="78" y="78" width="660" height="400" rx="18" class="fp"/>
+            <rect x="70" y="70" width="660" height="400" rx="18" class="ln fw"/>
+            <circle cx="96" cy="94" r="4" class="fb"/><circle cx="110" cy="94" r="4" class="fb"/><circle cx="124" cy="94" r="4" class="fb"/>
+            <text x="146" y="98" class="svgt svg-s" data-i18n="svg.p2">flowka. · Nouveau devis</text>
+            <path d="M70 112H730" class="faint"/>
+            <rect x="96" y="134" width="120" height="236" rx="20" class="ln fw"/>
+            <path d="M140 146h32" class="ln thin"/>
+            <g class="wave" fill="#14B8A6">
+              <rect x="118" y="214" width="6" height="34" rx="3"/><rect x="129" y="204" width="6" height="54" rx="3"/><rect x="140" y="196" width="6" height="70" rx="3"/>
+              <rect x="151" y="208" width="6" height="46" rx="3"/><rect x="162" y="200" width="6" height="62" rx="3"/><rect x="173" y="212" width="6" height="38" rx="3"/><rect x="184" y="218" width="6" height="26" rx="3"/>
+            </g>
+            <circle cx="156" cy="320" r="22" class="fac"/>
+            <path d="M156 308v14M150 318a6 6 0 0 0 12 0M156 330v4" class="ln" style="stroke:#fff;stroke-width:2"/>
+            <path d="M236 160l-14 8l14 6" class="ln fw thin"/>
+            <rect x="234" y="132" width="470" height="64" rx="14" class="ln fw thin"/>
+            <text id="dict" x="252" y="158" class="svgt svg-m" data-full-fr="« Devis pour Mme Martin : remplacement du chauffe-eau," data-full2-fr="deux heures de main d'œuvre. »" data-full-en="“Quote for Mrs Martin: replace the water heater," data-full2-en="two hours of labour.”"></text>
+            <text id="dict2" x="252" y="180" class="svgt svg-m"></text>
+            <rect x="234" y="214" width="250" height="226" rx="6" class="ln fw"/>
+            <text x="252" y="244" class="svgt svg-m" data-i18n="svg.quote">DEVIS D-2027-014</text>
+            <text x="252" y="264" class="svgt svg-s" data-i18n="svg.client">Client : Mme Martin</text>
+            <g id="qlines" class="svgt">
+              <g class="ql" opacity="0"><text x="252" y="300" class="svg-s" data-i18n="svg.l1">Chauffe-eau 200 L</text><text x="466" y="300" text-anchor="end" class="svg-m">620,00 €</text></g>
+              <g class="ql" opacity="0"><text x="252" y="326" class="svg-s" data-i18n="svg.l2">Main d'œuvre, 2 h</text><text x="466" y="326" text-anchor="end" class="svg-m">110,00 €</text></g>
+              <g class="ql" opacity="0"><path d="M252 342H466" class="faint"/><text x="252" y="368" class="svg-s" data-i18n="svg.l3">Total HT</text><text x="466" y="370" text-anchor="end" class="svg-l">730,00 €</text></g>
+            </g>
+            <g id="stamp" class="fade g" opacity="0" transform="rotate(-10 400 410)">
+              <rect x="336" y="392" width="118" height="36" rx="6" fill="none" stroke="#0F766E" stroke-width="2.4"/>
+              <text x="395" y="416" text-anchor="middle" class="svgt svg-m" style="fill:#0F766E;letter-spacing:.08em" data-i18n="svg.valid">VALIDÉ</text>
+            </g>
+            <g id="vbtn" class="g">
+              <rect x="512" y="380" width="160" height="44" rx="22" class="fac"/>
+              <text x="592" y="407" text-anchor="middle" class="svgt svg-m" style="fill:#fff" data-i18n="svg.validate">Valider et envoyer</text>
+            </g>
+            <g id="env" opacity="0">
+              <rect x="0" y="0" width="58" height="38" rx="4" class="ln fw"/>
+              <path d="M2 3L29 22L56 3" class="ln thin"/>
+            </g>
+            <g id="sent" class="fade" opacity="0">
+              <path d="M520 262l6 6l12 -12" class="ln" style="stroke:#0F766E"/>
+              <text x="546" y="268" class="svgt svg-m" style="fill:#0F766E" data-i18n="svg.sent">Envoyé à Mme Martin</text>
+              <text x="546" y="288" class="svgt svg-s">18:07</text>
+            </g>
+          </g>
+
+          <!-- PANNEAU 3 : planning qui s'ajuste -->
+          <g id="p3" class="panel">
+            <rect x="78" y="78" width="660" height="400" rx="18" class="fp"/>
+            <rect x="70" y="70" width="660" height="400" rx="18" class="ln fw"/>
+            <circle cx="96" cy="94" r="4" class="fb"/><circle cx="110" cy="94" r="4" class="fb"/><circle cx="124" cy="94" r="4" class="fb"/>
+            <text x="146" y="98" class="svgt svg-s" data-i18n="svg.p3">flowka. · Planning, semaine 3</text>
+            <path d="M70 112H730" class="faint"/>
+            <g class="svgt svg-s" id="days">
+              <text x="232" y="142" data-i18n="svg.d1">Lun</text><text x="328" y="142" data-i18n="svg.d2">Mar</text><text x="424" y="142" data-i18n="svg.d3">Mer</text><text x="520" y="142" data-i18n="svg.d4">Jeu</text><text x="616" y="142" data-i18n="svg.d5">Ven</text>
+            </g>
+            <path d="M210 152V420M306 152V420M402 152V420M498 152V420M594 152V420M690 152V420" class="faint"/>
+            <g class="svgt svg-m">
+              <text x="96" y="190">Yanis</text><text x="96" y="254">Léa</text><text x="96" y="318">Marc</text><text x="96" y="382">Inès</text>
+            </g>
+            <rect class="bar" id="b1" x="214" y="170" width="184" height="30" rx="8" fill="#CDF2EE" stroke="#5FD0C4" stroke-width="1.5"/>
+            <rect class="bar" id="b2" x="310" y="234" width="184" height="30" rx="8" fill="#D8E8FB" stroke="#8FBDF0" stroke-width="1.5"/>
+            <rect class="bar" id="b3" x="406" y="298" width="184" height="30" rx="8" fill="#FDEAC4" stroke="#F3C263" stroke-width="1.5"/>
+            <rect class="bar" id="b4" x="214" y="362" width="280" height="30" rx="8" fill="#E6DEFA" stroke="#B8A2EE" stroke-width="1.5"/>
+            <g id="late" class="fade" opacity="0">
+              <rect x="306" y="196" width="196" height="30" rx="15" fill="#FDEAEA"/>
+              <circle cx="324" cy="211" r="5" fill="#DC2626"/>
+              <text x="336" y="216" class="svgt svg-m" style="fill:#B91C1C" data-i18n="svg.late">Livraison en retard, +1 j</text>
+            </g>
+            <g id="ok3" class="fade" opacity="0">
+              <rect x="500" y="424" width="196" height="34" rx="17" class="fas"/>
+              <path d="M518 441l6 6l12 -12" class="ln" style="stroke:#0F766E"/>
+              <text x="544" y="446" class="svgt svg-m" style="fill:#0F766E" data-i18n="svg.adjusted">Planning ajusté, validé</text>
+            </g>
+          </g>
+        </svg>
+        <div class="dots" id="dots"></div>
       </div>
-      <ul class="reassurance">
-        <li>Diagnostic offert, sans engagement</li>
-        <li>Payé seulement si ça marche</li>
-        <li>Basé à Marseille, je me déplace</li>
-      </ul>
+      <div class="caption" id="caption" aria-hidden="true"></div>
     </div>
-    <div class="hero-visuel"><svg viewBox="0 0 480 360" role="img" aria-label="Soleil au-dessus de la mer et des calanques">
-  <rect width="480" height="360" fill="#E3EEF6"/>
-  <circle cx="330" cy="150" r="62" fill="#F5B700"/>
-  <circle cx="330" cy="150" r="88" fill="#F5B700" opacity=".14"/>
-  <path d="M0 210 L70 150 L120 175 L175 120 L235 185 L260 172 L290 210 Z" fill="#DDD8CF"/>
-  <path d="M0 210 L70 150 L95 165 L60 210 Z" fill="#EEEBE5"/>
-  <path d="M175 120 L205 150 L185 210 L150 210 Z" fill="#EEEBE5"/>
-  <rect y="208" width="480" height="152" fill="#0E5A8A"/>
-  <rect y="208" width="480" height="10" fill="#0B2E4A" opacity=".25"/>
-  <path d="M290 238 h80 M310 258 h60 M300 278 h40" stroke="#F5B700" stroke-width="4" stroke-linecap="round" opacity=".85"/>
-  <path d="M30 255 q20 -8 40 0 t40 0 M120 300 q20 -8 40 0 t40 0 M380 320 q20 -8 40 0 t40 0" stroke="#E3EEF6" stroke-width="3" fill="none" opacity=".5"/>
-  <path d="M210 232 l18 0 l-4 8 l-22 0 z M218 232 v-22 l12 18 z" fill="#FFFFFF"/>
-</svg></div>
+    <div class="steps">
+
+      <div class="step" data-step="0"><div class="card">
+        <div class="kicker" data-i18n="s0.k">18 h 00 · Le bureau</div>
+        <h1 data-i18n="s0.t">18 h. Votre deuxième journée <em>commence.</em></h1>
+        <p data-i18n="s0.p">Le chantier est fini. Restent les factures, les devis, les relances, le planning. Flowka s'en charge, vous gardez les décisions.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contact" data-lien="rdv" data-i18n="cta.book">Réserver un diagnostic</a>
+          <a class="btn btn-ghost" href="#solution" data-i18n="cta.see">Voir comment</a>
+        </div>
+        <div class="scroll-hint"><i></i><span data-i18n="s0.hint">Faites défiler, l'histoire se déroule</span></div>
+      </div></div>
+
+      <div class="step" data-step="1"><div class="card">
+        <div class="kicker" data-i18n="s1.k">Le problème</div>
+        <h2 data-i18n="s1.t">Tous les soirs. <em>Les mêmes tâches.</em></h2>
+        <p data-i18n="s1.p">Ressaisir des factures. Écrire des devis. Relancer les clients. Refaire le planning. Des heures qui ne servent pas votre métier, et une équipe qui râle.</p>
+      </div></div>
+
+      <div class="step" data-step="2" id="solution"><div class="card">
+        <div class="kicker" data-i18n="s2.k">La solution</div>
+        <h2 data-i18n="s2.t">Flowka. <em>Le répétitif pour la machine.</em></h2>
+        <p data-i18n="s2.p">Un espace de gestion qui lit vos documents, comprend le contexte, prépare et envoie. L'intelligence artificielle agit dans les limites que vous fixez. Vous validez.</p>
+      </div></div>
+
+      <div class="step" data-step="3"><div class="card">
+        <div class="kicker" data-i18n="s3.k">En action · Factures</div>
+        <h2 data-i18n="s3.t">Une facture arrive. <em>Tout se range seul.</em></h2>
+        <p data-i18n="s3.p">Fournisseur, date, montant, TVA : chaque information est lue et placée dans le bon champ. Plus de ressaisie.</p>
+      </div></div>
+
+      <div class="step" data-step="4"><div class="card">
+        <div class="kicker" data-i18n="s4.k">En action · Devis</div>
+        <h2 data-i18n="s4.t">Vous dictez. <em>Le devis part.</em></h2>
+        <p data-i18n="s4.p">Dites ce qu'il faut faire, depuis le chantier ou la voiture. C'est transcrit, mis en forme, vous validez d'un geste, le client le reçoit.</p>
+      </div></div>
+
+      <div class="step" data-step="5"><div class="card">
+        <div class="kicker" data-i18n="s5.k">En action · Planning</div>
+        <h2 data-i18n="s5.t">Un imprévu ? <em>Le planning suit.</em></h2>
+        <p data-i18n="s5.p">Une livraison en retard décale tout. Flowka réorganise les tâches et vous propose le nouveau planning. Un clic pour valider.</p>
+      </div></div>
+
+      <div class="step" data-step="6"><div class="card">
+        <div class="kicker" data-i18n="s6.k">Le résultat</div>
+        <h2 data-i18n="s6.t">18 h 30. <em>C'est fini.</em></h2>
+        <p data-i18n="s6.p">1 heure au lieu de 10. Le temps de rentrer, de voir les siens, de penser à la suite de l'entreprise.</p>
+        <p class="note" data-i18n="s6.n">Exemple indicatif. Le gain réel se mesure chez vous, pendant le diagnostic.</p>
+      </div></div>
+
+    </div>
+
   </div>
 </section>
 
-<section class="fond-blanc">
-  <div class="conteneur">
-    <span class="surtitre">Le constat</span>
-    <h2>Le métier se fait la journée. La paperasse, le soir.</h2>
-    <div class="grille grille-3">
-      <div class="carte"><h3>Les devis partent trop tard</h3><p>Vous voyez le client mardi, le devis part jeudi soir. Entre-temps, un concurrent a envoyé son prix et signé le chantier.</p></div>
-      <div class="carte"><h3>L'argent dort chez les clients</h3><p>Relancer est gênant, alors on attend. Et on ne sait plus très bien qui a payé quoi.</p></div>
-      <div class="carte"><h3>Le comptable réclame les pièces</h3><p>Tickets perdus dans les camions, factures dans trois boîtes mail&nbsp;: chaque fin de mois, c'est la chasse.</p></div>
+<!-- VIDEO -->
+<section class="block alt" id="demo">
+  <div class="wrap reveal">
+    <span class="eyebrow" data-i18n="v.k">La démo</span>
+    <h2 data-i18n="v.t">Voyez Flowka en 90 secondes.</h2>
+    <p class="lead" data-i18n="v.p">Une facture lue et rangée, un email transformé en devis, un planning qui s'ajuste, une relance qui part au bon moment. Toujours sous votre contrôle.</p>
+    <div class="video" id="video">
+      <div class="ph">
+        <div class="play"></div>
+        <strong data-i18n="v.ph">Vidéo en préparation</strong>
+        <p data-i18n="v.ph2">Disponible début 2027. En attendant, réservez une démonstration en direct.</p>
+      </div>
     </div>
+    <p class="video-links" data-i18n="v.more">Bientôt aussi : la version courte (45 s) et une mini-vidéo par fonction.</p>
   </div>
 </section>
 
-<section id="cas">
-  <div class="conteneur">
-    <span class="surtitre">Six cas concrets</span>
-    <h2>Ce que Flowka fait pour vous</h2>
-    <p class="chapo">Chaque cas part d'une situation que l'on retrouve dans la plupart des petites entreprises. Vous gardez vos habitudes et vos logiciels&nbsp;; on retire seulement les tâches répétitives.</p>
-    <div class="grille grille-3">
-    <a class="carte" href="cas/devis.html">
-      <span class="numero">1</span>
-      <h3>Devis en 2&nbsp;minutes</h3>
-      <p>Faire le devis sur le chantier et l'envoyer avant de repartir.</p>
-      <span class="lire">Voir le cas</span>
-    </a>
-    <a class="carte" href="cas/factures-relances.html">
-      <span class="numero">2</span>
-      <h3>Factures et relances</h3>
-      <p>La facture part seule, les relances aussi, poliment.</p>
-      <span class="lire">Voir le cas</span>
-    </a>
-    <a class="carte" href="cas/saisie-comptable.html">
-      <span class="numero">3</span>
-      <h3>Saisie comptable</h3>
-      <p>Une photo du ticket, c'est lu, classé et transmis au comptable.</p>
-      <span class="lire">Voir le cas</span>
-    </a>
-    <a class="carte" href="cas/planning-rendez-vous.html">
-      <span class="numero">4</span>
-      <h3>Planning et rendez-vous</h3>
-      <p>Un planning d'équipe partagé et des rappels la veille.</p>
-      <span class="lire">Voir le cas</span>
-    </a>
-    <a class="carte" href="cas/tableau-de-bord.html">
-      <span class="numero">5</span>
-      <h3>Tableau de bord du lundi</h3>
-      <p>Vos chiffres clés de la semaine, chaque lundi à 8&nbsp;h.</p>
-      <span class="lire">Voir le cas</span>
-    </a>
-    <a class="carte" href="cas/bons-de-livraison.html">
-      <span class="numero">6</span>
-      <h3>Lecture des bons de livraison</h3>
-      <p>Le BL photographié, la facture prête le jour même.</p>
-      <span class="lire">Voir le cas</span>
-    </a>
+<!-- CE QU'ON AUTOMATISE / BENEFICES -->
+<section class="block" id="benefices">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="b.k">Ce que Flowka automatise</span>
+      <h2 data-i18n="b.t">Si une tâche revient chaque jour ou chaque semaine, elle peut se faire seule.</h2>
+      <p class="lead" data-i18n="b.p">On commence par une seule tâche : celle qui vous prend le plus de temps. Vous gardez vos outils quand c'est possible.</p>
     </div>
+    <ul class="big-list">
+      <li class="reveal"><span class="n">01</span><h3 data-i18n="b1.t">Lecture des factures</h3><p data-i18n="b1.p">Factures fournisseurs, bons de livraison, tickets : lus, classés, prêts pour la comptabilité.</p></li>
+      <li class="reveal"><span class="n">02</span><h3 data-i18n="b2.t">De l'email au devis</h3><p data-i18n="b2.p">Une demande arrive par email ou par la voix : le devis est préparé, vous validez, il part.</p></li>
+      <li class="reveal"><span class="n">03</span><h3 data-i18n="b3.t">Planning et rendez-vous</h3><p data-i18n="b3.p">Un planning d'équipe qui se réajuste quand un imprévu arrive, et des rappels automatiques.</p></li>
+      <li class="reveal"><span class="n">04</span><h3 data-i18n="b4.t">Relances clients</h3><p data-i18n="b4.p">Les relances partent au bon moment, sur le bon ton. Vous voyez chaque lundi qui doit quoi.</p></li>
+    </ul>
   </div>
 </section>
 
-<section class="fond-blanc">
-  <div class="conteneur">
-    <span class="surtitre">Comment ça se passe</span>
-    <h2>Quatre étapes, sans surprise</h2>
-    <ol class="etapes">
-      <li><strong>Diagnostic offert (1 heure).</strong> Chez vous ou au téléphone. On liste ce qui vous prend du temps et on choisit une seule chose à régler en premier.</li>
-      <li><strong>Un objectif chiffré, écrit noir sur blanc.</strong> Par exemple&nbsp;: 90&nbsp;% des devis envoyés le jour de la visite. C'est sur cet objectif que vous jugerez le résultat.</li>
-      <li><strong>Mise en place en quelques jours.</strong> Je m'occupe de tout&nbsp;: outils, réglages, essais avec vous et votre équipe. Vous n'avez ni serveur ni logiciel à gérer.</li>
-      <li><strong>Vous payez à J+30, si l'objectif est atteint.</strong> Ensuite, un abonnement mensuel couvre l'hébergement, le suivi et les ajustements.</li>
+<!-- PREUVE -->
+<section class="block alt" id="preuve">
+  <div class="wrap reveal">
+    <span class="eyebrow" data-i18n="pr.k">Pourquoi nous faire confiance</span>
+    <h2 data-i18n="pr.t">Une méthode éprouvée chez les industriels, adaptée aux petites entreprises.</h2>
+    <div class="numbers">
+      <div><strong>8</strong><span data-i18n="pr.1">ans à mettre en place des outils de planification</span></div>
+      <div><strong>20+</strong><span data-i18n="pr.2">démonstrateurs livrés à des industriels</span></div>
+      <div><strong>10+</strong><span data-i18n="pr.3">secteurs : pharma, automobile, aéronautique…</span></div>
+      <div><strong>50+</strong><span data-i18n="pr.4">utilisateurs formés sur 4 continents</span></div>
+    </div>
+    <p class="proof-note" data-i18n="pr.n">Les retours de nos premiers clients apparaîtront ici.</p>
+  </div>
+</section>
+
+<!-- APPROCHE -->
+<section class="block" id="approche">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="a.k">L'approche</span>
+      <h2 data-i18n="a.t">Vous payez quand ça marche.</h2>
+    </div>
+    <ol class="steps4">
+      <li class="reveal"><h3 data-i18n="a1.t">Diagnostic</h3><p data-i18n="a1.p">30 minutes, en visio ou chez vous. On repère la tâche qui vous coûte le plus de temps.</p></li>
+      <li class="reveal"><h3 data-i18n="a2.t">Objectif écrit</h3><p data-i18n="a2.p">Un résultat chiffré et un prix fixe, noir sur blanc, avant de commencer.</p></li>
+      <li class="reveal"><h3 data-i18n="a3.t">Mise en place</h3><p data-i18n="a3.p">En quelques jours. Je m'occupe de tout : vous ne gérez ni serveur ni logiciel.</p></li>
+      <li class="reveal"><h3 data-i18n="a4.t">Paiement à J+30</h3><p data-i18n="a4.p">Seulement si l'objectif est atteint. Ensuite, un abonnement mensuel simple.</p></li>
     </ol>
   </div>
 </section>
 
-<section>
-  <div class="conteneur">
-    <div class="grille grille-3">
-      <div class="carte"><span class="chiffre">0&nbsp;€</span><p>pour le diagnostic, et pour la mise en place si l'objectif n'est pas atteint à J+30.</p></div>
-      <div class="carte"><span class="chiffre">490 à 990&nbsp;€</span><p>HT pour la mise en place d'un cas d'usage (Pack Essentiel), selon la complexité.</p></div>
-      <div class="carte"><span class="chiffre">99&nbsp;€/mois</span><p>HT ensuite&nbsp;: hébergement, suivi, petites évolutions. Pas de logiciel à acheter.</p></div>
+<!-- TARIFS -->
+<section class="block alt" id="tarifs">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="t.k">Tarifs</span>
+      <h2 data-i18n="t.t">Des prix clairs, annoncés avant de commencer.</h2>
     </div>
-    <p style="margin-top:20px"><a href="tarifs.html">Voir le détail des tarifs</a></p>
-  </div>
-</section>
-
-<section class="fond-blanc">
-  <div class="conteneur">
-    <div class="profil">
-      <img src="images/portrait.jpg" alt="Hamza Salami, fondateur de Flowka" width="260" height="346" loading="lazy">
-      <div>
-        <span class="surtitre">Qui suis-je</span>
-        <h2>Hamza, architecte solution, installé à Marseille</h2>
-        <p>Pendant plus de six ans, j'ai mis en place des outils de planification de production chez Dassault Systèmes, pour des industriels de la pharma, de l'automobile ou de l'aéronautique. Aujourd'hui je mets cette expérience au service des petites entreprises de la région&nbsp;: des outils simples, qui marchent, et quelqu'un de joignable quand on a une question.</p>
-        <p><a href="a-propos.html">En savoir plus sur mon parcours</a></p>
+    <div class="prices">
+      <div class="price reveal">
+        <div class="tag" data-i18n="t0.tag">Pour commencer</div>
+        <h3 data-i18n="t0.t">Diagnostic</h3>
+        <div class="amount" data-i18n="t0.a">30 min</div>
+        <ul>
+          <li data-i18n="t0.1">Le tour de vos tâches répétitives</li>
+          <li data-i18n="t0.2">Une première tâche choisie ensemble</li>
+          <li data-i18n="t0.3">Un objectif chiffré et un prix fixe</li>
+          <li data-i18n="t0.4">Sans engagement</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact" data-lien="rdv" data-i18n="cta.book">Réserver un diagnostic</a>
+      </div>
+      <div class="price main reveal">
+        <div class="tag" data-i18n="t1.tag">Le plus courant</div>
+        <h3 data-i18n="t1.t">Essentiel</h3>
+        <div class="amount">490 – 990 € <small data-i18n="t.ht1">HT, une fois</small></div>
+        <div class="then">99 € <small data-i18n="t.hm">HT / mois</small></div>
+        <ul>
+          <li data-i18n="t1.1">Une tâche automatisée de bout en bout</li>
+          <li data-i18n="t1.2">Payé à J+30, seulement si l'objectif est atteint</li>
+          <li data-i18n="t1.3">Hébergement, suivi et ajustements inclus</li>
+          <li data-i18n="t1.4">Comptes et données à votre nom</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact" data-lien="rdv" data-i18n="cta.talk">En parler</a>
+      </div>
+      <div class="price reveal">
+        <div class="tag" data-i18n="t2.tag">Plusieurs tâches reliées</div>
+        <h3 data-i18n="t2.t">Pilotage</h3>
+        <div class="amount">1 500 – 2 500 € <small data-i18n="t.ht">HT</small></div>
+        <div class="then">149 – 199 € <small data-i18n="t.hm">HT / mois</small></div>
+        <ul>
+          <li data-i18n="t2.1">De l'email au devis, à la facture, à la relance</li>
+          <li data-i18n="t2.2">Essai sur vos vrais documents avant de signer</li>
+          <li data-i18n="t2.3">50 % au démarrage, 50 % à la validation</li>
+          <li data-i18n="t2.4">Suivi rapproché et évolutions incluses</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact" data-lien="rdv" data-i18n="cta.talk">En parler</a>
       </div>
     </div>
+    <p class="fine" data-i18n="t.fine">Prix hors taxes. Engagement de 6 mois sur l'abonnement, puis sans engagement. Les licences éventuelles sont à votre nom.</p>
   </div>
 </section>
 
-<section class="fond-bleu cta-final">
-  <div class="conteneur-texte">
-    <span class="surtitre">Diagnostic offert</span>
-    <h2>On regarde ensemble ce qui vous prend du temps&nbsp;?</h2>
-    <p>Le diagnostic dure une heure, chez vous ou au téléphone. Il est offert et ne vous engage à rien. Vous repartez avec une liste claire de ce qui peut être simplifié, et de ce qui ne vaut pas la peine.</p>
-    <div class="actions">
-      <a class="bouton bouton-soleil" href="contact.html" data-lien="rdv">Réserver mon diagnostic offert</a>
-      <a class="bouton bouton-clair" href="tel:+33630870117">Appeler le 06 30 87 01 17</a>
-      <a class="bouton bouton-clair" href="contact.html" data-lien="whatsapp">Écrire sur WhatsApp</a>
+<!-- FONDATEUR -->
+<section class="block" id="fondateur">
+  <div class="wrap founder reveal">
+    <img src="images/portrait.jpg" alt="Hamza Salami, fondateur de Flowka" width="300" height="400" loading="lazy">
+    <div>
+      <span class="eyebrow" data-i18n="f.k">Le fondateur</span>
+      <p class="quote" data-i18n="f.q">« Les grands groupes ont des équipes entières pour automatiser leur administratif. Les petites entreprises le font le soir. Flowka existe pour changer ça. »</p>
+      <p data-i18n="f.p1"><strong>Hamza Salami</strong>, architecte solution, certifié APICS CPIM, basé à Marseille. Plus de six ans chez Dassault Systèmes à mettre en place des outils de planification chez des industriels. Il intervient aussi comme consultant pour Visiativ sur des projets d'outils industriels.</p>
+      <p data-i18n="f.p2">Chez Flowka, vous parlez directement à celui qui construit votre solution.</p>
+      <a href="portfolio.html" data-i18n="f.link">Voir le parcours complet</a>
     </div>
   </div>
 </section>
+
+<!-- FAQ -->
+<section class="block alt" id="faq">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="q.k">Questions</span>
+    <h2 data-i18n="q.t">Ce qu'on nous demande le plus.</h2>
+    <div class="faq">
+      <details><summary data-i18n="q1.q">Faut-il changer de logiciel ?</summary><p data-i18n="q1.a">Non. On part de ce que vous utilisez déjà : votre messagerie, votre logiciel de facturation, votre agenda. On ajoute seulement ce qui manque.</p></details>
+      <details><summary data-i18n="q2.q">L'intelligence artificielle agit-elle seule ?</summary><p data-i18n="q2.a">Elle lit, comprend le contexte et prépare, dans des limites que vous fixez. Les actions sensibles, comme envoyer un devis ou une facture, attendent votre validation.</p></details>
+      <details><summary data-i18n="q3.q">Où sont mes données ?</summary><p data-i18n="q3.a">Sur des comptes à votre nom chaque fois que c'est possible. Elles ne servent qu'à faire fonctionner vos outils. Si vous arrêtez, vous gardez tout.</p></details>
+      <details><summary data-i18n="q4.q">Et si l'objectif n'est pas atteint ?</summary><p data-i18n="q4.a">Vous ne payez pas la mise en place. On regarde ensemble ce qui a bloqué, et vous décidez de la suite.</p></details>
+      <details><summary data-i18n="q5.q">Combien de temps pour démarrer ?</summary><p data-i18n="q5.a">En général quelques jours à deux semaines après le diagnostic, selon la tâche choisie.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- APPEL A L'ACTION -->
+<section class="final" id="contact">
+  <div class="wrap reveal">
+    <h2 data-i18n="c.t">Vous avez mieux à faire que la paperasse.</h2>
+    <p data-i18n="c.p">Réservez 30 minutes. On regarde ensemble ce qui peut être automatisé chez vous, et ce qui ne vaut pas la peine.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#contact" data-lien="rdv" data-i18n="cta.book">Réserver un diagnostic</a>
+      <a class="btn btn-ghost" href="tel:+33630870117">06 30 87 01 17</a>
+      <a class="btn btn-ghost" href="#contact" data-lien="whatsapp">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
 </main>
-<footer class="pied">
-  <div class="conteneur">
-    <div>
-      <a class="logo" href="index.html"><strong>flowka<i class="point"></i></strong><span>Marseille</span></a>
-      <p style="margin-top:16px">Des outils simples pour les TPE de Marseille et des Bouches-du-Rhône&nbsp;: moins de paperasse le soir, plus de temps pour le métier.</p>
-      <p><a href="tel:+33630870117">06 30 87 01 17</a> · <a href="contact.html" data-lien="whatsapp">WhatsApp</a></p>
-    </div>
-    <div>
-      <h3>Cas d'usage</h3>
-      <ul>
-<li><a href="cas/devis.html">Devis en 2&nbsp;minutes</a></li>
-<li><a href="cas/factures-relances.html">Factures et relances</a></li>
-<li><a href="cas/saisie-comptable.html">Saisie comptable</a></li>
-<li><a href="cas/planning-rendez-vous.html">Planning et rendez-vous</a></li>
-<li><a href="cas/tableau-de-bord.html">Tableau de bord du lundi</a></li>
-<li><a href="cas/bons-de-livraison.html">Lecture des bons de livraison</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Flowka</h3>
-      <ul>
-        <li><a href="tarifs.html">Tarifs</a></li>
-        <li><a href="faq.html">Questions fréquentes</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="mentions-legales.html">Mentions légales</a></li>
-      </ul>
-    </div>
-    <div class="bas">© 2026 Flowka, marque de Salami Consulting (entreprise individuelle). Marseille.</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="#" style="font-size:1.15rem">flowka<span>.</span></a>
+    <span data-i18n="foot.c">Salami Consulting, Marseille</span>
+    <a href="mentions-legales.html" data-i18n="foot.legal">Mentions légales</a>
+    <a href="portfolio.html" data-i18n="foot.cv">Parcours</a>
+    <span class="right">© 2026 Flowka</span>
   </div>
 </footer>
 </body>

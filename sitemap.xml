@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://flowka.dev/</loc></url>
-  <url><loc>https://flowka.dev/cas/devis.html</loc></url>
-  <url><loc>https://flowka.dev/cas/factures-relances.html</loc></url>
-  <url><loc>https://flowka.dev/cas/saisie-comptable.html</loc></url>
-  <url><loc>https://flowka.dev/cas/planning-rendez-vous.html</loc></url>
-  <url><loc>https://flowka.dev/cas/tableau-de-bord.html</loc></url>
-  <url><loc>https://flowka.dev/cas/bons-de-livraison.html</loc></url>
-  <url><loc>https://flowka.dev/tarifs.html</loc></url>
-  <url><loc>https://flowka.dev/faq.html</loc></url>
-  <url><loc>https://flowka.dev/a-propos.html</loc></url>
-  <url><loc>https://flowka.dev/contact.html</loc></url>
-  <url><loc>https://flowka.dev/mentions-legales.html</loc></url>
+  <url><loc>https://flowka.dev/portfolio.html</loc></url>
 </urlset>

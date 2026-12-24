@@ -1,31 +1,23 @@
-# flowka.dev - site de Flowka Marseille
+# flowka.dev - site de Flowka
 
-Site vitrine de Flowka (Salami Consulting) : outils simples pour les TPE de Marseille et des Bouches-du-Rhône. HTML et CSS statiques, sans compilation ni dépendance.
+Site vitrine de Flowka (Salami Consulting) : automatisation des tâches administratives des petites entreprises. HTML, CSS et JavaScript statiques, sans compilation ni dépendance.
 
 ## Pages
 
 | Fichier | Contenu |
 |---|---|
-| `index.html` | Accueil |
-| `cas/devis.html` | Cas 1 : devis en 2 minutes |
-| `cas/factures-relances.html` | Cas 2 : factures et relances |
-| `cas/saisie-comptable.html` | Cas 3 : saisie comptable |
-| `cas/planning-rendez-vous.html` | Cas 4 : planning et rendez-vous |
-| `cas/tableau-de-bord.html` | Cas 5 : tableau de bord du lundi |
-| `cas/bons-de-livraison.html` | Cas 6 : lecture des bons de livraison |
-| `tarifs.html` | Diagnostic, Pack Essentiel, Pack Pilotage |
-| `faq.html` | Questions fréquentes |
-| `a-propos.html` | Bio de Hamza |
-| `contact.html` | Calendly, téléphone, WhatsApp |
-| `mentions-legales.html` | Mentions légales (adresse à compléter) |
-| `portfolio.html` | Ancien portfolio en anglais (ex-`index.html`), avec `blog.html`, `card.html`, `projects/`, `blog/` |
-| `charte.html` | Aperçu de la charte graphique (non référencé) |
+| `index.html` | Page d'accueil : histoire animée au défilement (18 h, le problème, la solution, 3 scènes produit, le résultat), démo vidéo, ce qu'on automatise, preuves, approche, tarifs, fondateur, questions, contact |
+| `mentions-legales.html` | Mentions légales (adresse et hébergeur à compléter) |
+| `portfolio.html` | Parcours de Hamza (ancien site, en anglais), avec `blog.html`, `card.html`, `projects/`, `blog/` |
+| `404.html` | Page introuvable |
+
+Fichiers techniques : `assets/flowka.css` (styles et couleurs), `assets/story.js` (animation au défilement), `assets/i18n.js` (textes anglais et bouton FR / EN), `assets/config.js` (Calendly, WhatsApp, vidéo), `assets/fonts/` (Inter auto-hébergée), `assets/og.png` (aperçu des liens partagés).
 
 ## Modifier le site
 
-- **Textes** : directement dans les fichiers `.html`. L'en-tête et le pied de page sont répétés dans chaque page.
-- **Lien Calendly, numéro WhatsApp** : uniquement dans `assets/config.js`.
-- **Couleurs et polices** : `assets/charte.css` (voir `CHARTE.md`). Le reste du style est dans `assets/site.css`.
+- **Textes français** : directement dans `index.html`. **Textes anglais** : dans `assets/i18n.js`, même clé que l'attribut `data-i18n` du français.
+- **Lien Calendly, numéro WhatsApp, vidéo YouTube** : uniquement dans `assets/config.js`. Pour afficher la vidéo, mettre son identifiant YouTube dans `youtube: ""`.
+- **Couleurs** : bloc `:root` de `assets/flowka.css` (voir `CHARTE.md`).
 
 ## Comment tester
 
@@ -37,7 +29,7 @@ python3 -m http.server 8000
 
 puis ouvrir http://localhost:8000. Double-cliquer sur `index.html` fonctionne aussi.
 
-Points à vérifier : navigation entre les pages, menu sur téléphone (fenêtre étroite), boutons « Diagnostic offert » qui ouvrent Calendly, bouton WhatsApp, lien téléphone, page 404 (http://localhost:8000/nexiste-pas avec Cloudflare).
+Points à vérifier : l'histoire qui s'anime en faisant défiler (ordinateur et téléphone), le bouton FR (EN), les boutons « Réserver » qui ouvrent Calendly, WhatsApp, le lien téléphone. Version anglaise directe : http://localhost:8000/?lang=en
 
 ## Déploiement
 
