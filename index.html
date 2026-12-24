@@ -62,68 +62,54 @@
     <div class="stage-col">
       <div class="stage" id="stage" aria-hidden="true" data-scene="0" data-pose="a" data-face="n" data-panel="0">
         <svg viewBox="20 40 760 530" role="img">
-  <defs><clipPath id="win"><rect x="442" y="98" width="166" height="170"/></clipPath></defs>
+  <defs><clipPath id="win"><rect x="490" y="94" width="200" height="186"/></clipPath></defs>
 
   <g id="room">
-    <rect x="150" y="60" width="500" height="320" fill="#fff"/>
-    <polygon points="-40,0 150,60 150,380 -40,610" fill="#F1F5F9"/>
-    <polygon points="840,0 650,60 650,380 840,610" fill="#F1F5F9"/>
-    <polygon points="150,380 650,380 840,610 -40,610" fill="#F8FAFC"/>
-    <path class="faint" d="M150 110H650M150 160H430M150 210H430M150 300H650M150 340H650M150 380L-123 560M200 380L-18 560M250 380L86 560M300 380L191 560M350 380L295 560M400 380L400 560M450 380L505 560M500 380L609 560M550 380L714 560M600 380L818 560M650 380L923 560M129 405H671M100 440H700M58 490H742M8 550H792"/>
-    <path class="ln" d="M150 60V380M650 60V380M150 380H650M150 380L-40 610M650 380L840 610"/>
-    <path class="ln thin" d="M150 370H650"/>
-
-    <!-- porte (mur de droite) -->
-    <polygon points="690,190 762,206 762,520 690,428" class="ln fw"/>
-    <polygon points="698,204 754,216 754,500 698,422" class="ln thin fa"/>
-    <circle cx="704" cy="318" r="3.4" class="fink"/>
+    <rect x="20" y="40" width="760" height="530" rx="22" fill="#fff"/>
+    <path d="M20 500H780V548Q780 570 758 570H42Q20 570 20 548Z" fill="#F1F5F9"/>
+    <path d="M20 500H780" class="ln thin"/>
 
     <!-- horloge -->
-    <circle class="ln fw" cx="215" cy="122" r="34"/>
-    <path class="ln thin" d="M215 93v5M215 146v5M186 122h5M239 122h5"/>
-    <line id="hHour" class="ln" x1="215" y1="122" x2="215" y2="105" style="stroke-width:3.2"/>
-    <line id="hMin" class="ln" x1="215" y1="122" x2="215" y2="98"/>
-    <circle cx="215" cy="122" r="3" class="fink"/>
-    <rect x="183" y="166" width="64" height="24" rx="12" class="fp"/>
-    <text id="clockTxt" x="215" y="183" text-anchor="middle" class="svgt svg-m" style="fill:#164E63">18:00</text>
+    <circle class="ln fw" cx="150" cy="130" r="32"/>
+    <path class="ln thin" d="M150 103v5M150 152v5M123 130h5M172 130h5"/>
+    <line id="hHour" class="ln" x1="150" y1="130" x2="150" y2="114" style="stroke-width:3.2"/>
+    <line id="hMin" class="ln" x1="150" y1="130" x2="150" y2="106"/>
+    <circle cx="150" cy="130" r="3" class="fink"/>
+    <rect x="118" y="172" width="64" height="24" rx="12" class="fp"/>
+    <text id="clockTxt" x="150" y="189" text-anchor="middle" class="svgt svg-m" style="fill:#164E63">18:00</text>
     <g id="notesWall" class="night-only">
-      <rect x="262" y="96" width="30" height="30" fill="#FDEAC4" transform="rotate(-6 277 111)"/>
-      <rect x="300" y="110" width="28" height="28" fill="#FDEAC4" transform="rotate(5 314 124)"/>
-      <rect x="268" y="136" width="28" height="28" fill="#E4F6F4" transform="rotate(3 282 150)"/>
-      <path d="M268 106h18M268 112h12M306 120h16M274 148h14" class="ln thin" style="stroke-width:1.2"/>
+      <rect x="214" y="100" width="30" height="30" fill="#FDEAC4" transform="rotate(-6 229 115)"/>
+      <rect x="252" y="112" width="28" height="28" fill="#FDEAC4" transform="rotate(5 266 126)"/>
+      <rect x="222" y="140" width="28" height="28" fill="#E4F6F4" transform="rotate(3 236 154)"/>
+      <path d="M220 110h18M220 116h12M258 122h16M228 152h14" class="ln thin" style="stroke-width:1.2"/>
     </g>
 
-    <!-- etagere et classeurs -->
-    <path class="ln" d="M168 244H372" style="stroke-width:3"/>
+    <!-- etagere -->
+    <path class="ln" d="M120 262H330" style="stroke-width:3"/>
     <g class="ln thin">
-      <rect x="178" y="190" width="20" height="54" rx="2" class="fp"/>
-      <rect x="200" y="186" width="20" height="58" rx="2" class="fw"/>
-      <rect x="222" y="194" width="20" height="50" rx="2" class="fas"/>
-      <rect x="246" y="198" width="18" height="46" rx="2" class="fw" transform="rotate(14 255 221)"/>
-      <path d="M183 202h10M205 198h10M227 206h10"/>
+      <rect x="132" y="208" width="20" height="54" rx="2" class="fp"/>
+      <rect x="154" y="204" width="20" height="58" rx="2" class="fw"/>
+      <rect x="176" y="212" width="20" height="50" rx="2" class="fas"/>
+      <rect x="200" y="216" width="18" height="46" rx="2" class="fw" transform="rotate(12 209 239)"/>
+      <path d="M137 220h10M159 216h10M181 224h10"/>
     </g>
-    <path d="M330 244h30l-4 -22h-22z" class="ln fw thin"/>
-    <g class="sway" style="transform-origin:345px 222px">
-      <path d="M345 222c-10 -8 -14 -20 -6 -28M345 222c8 -12 18 -14 26 -10M345 222c0 -14 4 -24 10 -30" class="ln thin" style="stroke:#0F766E"/>
+    <path d="M286 262h30l-4 -22h-22z" class="ln fw thin"/>
+    <g class="sway" style="transform-origin:301px 240px">
+      <path d="M301 240c-10 -8 -14 -20 -6 -28M301 240c8 -12 18 -14 26 -10M301 240c0 -14 4 -24 10 -30" class="ln thin" style="stroke:#0F766E"/>
     </g>
 
     <!-- fenetre -->
-    <rect x="432" y="88" width="186" height="190" rx="5" class="ln fw"/>
+    <rect x="480" y="84" width="220" height="206" rx="5" class="ln fw"/>
     <g clip-path="url(#win)">
-      <rect id="sky" x="442" y="98" width="166" height="170" fill="#FDF1DC"/>
-      <circle id="sun" cx="580" cy="200" r="22" class="fwarm"/>
-      <g id="stars" fill="#fff"><circle cx="470" cy="120" r="1.6"/><circle cx="500" cy="140" r="1.2"/><circle cx="590" cy="115" r="1.6"/><circle cx="560" cy="150" r="1.2"/></g>
-      <path id="moon" d="M488 122a14 14 0 1 0 16 16a11 11 0 1 1 -16 -16z" fill="#FDF1DC"/>
-      <path d="M442 234Q480 206 515 226Q560 198 610 226V270H442Z" class="ln fw thin"/>
-      <rect x="442" y="252" width="166" height="18" fill="#E2E8F0"/>
-      <g class="plane"><path d="M0 0l22 -2l6 -6h4l-3 7l10 1l3 -4h3l-2 5l2 5h-3l-3 -4l-10 1l3 7h-4l-6 -6z" class="fink" transform="translate(0 128) scale(.8)"/><circle class="blink" cx="2" cy="128" r="1.8" fill="#DC2626"/></g>
-      <g class="birds"><path class="flap ln thin" d="M0 0q5 -5 9 0q4 -5 9 0" transform="translate(0 150)"/><path class="flap ln thin" d="M0 0q4 -4 7 0q3 -4 7 0" transform="translate(24 140)"/></g>
-      <g class="walker-out">
-        <circle cx="0" cy="238" r="4.5" class="fink"/><path d="M-4 244h8l2 12h-12z" fill="#164E63"/><path class="legs-out ln thin" d="M-3 256l-2 10M3 256l2 10"/>
-      </g>
+      <rect id="sky" x="490" y="94" width="200" height="186" fill="#FDF1DC"/>
+      <circle id="sun" cx="648" cy="178" r="20" class="fwarm"/>
+      <g id="stars" fill="#fff"><circle cx="512" cy="112" r="1.6"/><circle cx="560" cy="140" r="1.2"/><circle cx="668" cy="110" r="1.6"/><circle cx="620" cy="150" r="1.2"/></g>
+      <path id="moon" d="M532 118a14 14 0 1 0 16 16a11 11 0 1 1 -16 -16z" fill="#FDF1DC"/>
+      <g id="birds"></g>
+      <path d="M490 280V238h28v-18h24v30h22v-40h32v26h28v-14h30v22h26V280Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
     </g>
-    <path class="ln" d="M525 90V276"/>
-    <rect x="424" y="276" width="202" height="9" rx="3" class="ln fw"/>
+    <path class="ln" d="M590 86V288"/>
+    <rect x="472" y="288" width="236" height="9" rx="3" class="ln fw"/>
 
     <!-- grande plante au sol -->
     <path d="M70 548h64l-8 -58h-48z" class="ln fw"/>
@@ -136,142 +122,95 @@
       <path d="M80 352v40M146 380l-12 22M106 322v48" class="ln thin" style="stroke:#0F766E"/>
     </g>
 
-    <!-- chat -->
-    <g id="catSit" class="cat">
-      <path d="M612 540c-4 -26 4 -46 22 -50c18 -2 26 14 24 50z" class="ln fw"/>
-      <path d="M622 494l-4 -16l12 9M646 490l8 -14l2 16" class="ln fw"/>
-      <circle cx="630" cy="502" r="1.8" class="fink"/><circle cx="644" cy="501" r="1.8" class="fink"/>
-      <path d="M636 508l1 2l2 -2" class="ln thin"/>
-      <path class="tail ln" d="M656 536c22 4 30 -10 20 -26" style="transform-origin:656px 536px"/>
-    </g>
-    <g id="catSleep" class="cat">
-      <ellipse cx="200" cy="548" rx="46" ry="9" class="fb"/>
-      <path d="M164 544c0 -22 18 -30 36 -30c22 0 36 10 34 30z" class="ln fw"/>
-      <path d="M168 528l-2 -12l10 8" class="ln fw"/>
-      <path d="M172 534q4 2 8 0" class="ln thin"/>
-      <path d="M232 540c-10 4 -40 6 -52 0" class="ln thin"/>
-      <text class="zz svgt svg-m" x="214" y="500" style="fill:#64748B">z</text>
-      <text class="zz z2 svgt svg-s" x="226" y="488" style="fill:#64748B">z</text>
-    </g>
 
-    <!-- personnage debout (fin) -->
-    <g id="walker" class="ln">
-      <g class="wleg l"><path d="M-8 -86v74h-2l-12 6h22z" fill="#123F50"/></g>
-      <g class="wleg r"><path d="M8 -86v74h2l12 6h-22z" fill="#123F50"/></g>
-      <path d="M-26 -84L-22 -160Q-20 -176 -2 -178H2Q20 -176 22 -160L26 -84Z" class="fp"/>
-      <path d="M-8 -178L0 -166L8 -178" class="thin"/>
-      <g class="warm l"><path d="M-22 -160Q-34 -120 -26 -92L-18 -94Q-24 -122 -14 -150Z" class="fp"/></g>
-      <g class="warm r"><path d="M22 -160Q34 -120 26 -92L18 -94Q24 -122 14 -150Z" class="fp"/></g>
-      <path d="M26 -100h18v-20h-18z" class="fw thin"/>
-      <rect x="-8" y="-196" width="16" height="18" class="fw"/>
-      <ellipse cx="0" cy="-214" rx="22" ry="25" class="fw"/>
-      <path d="M-22 -218Q-24 -244 0 -244Q24 -244 22 -218Q16 -232 0 -232Q-16 -232 -22 -218Z" fill="#123F50"/>
-      <path d="M-8 -214q3 -4 6 0M4 -214q3 -4 6 0M-7 -202Q0 -194 7 -202" class="thin"/>
-    </g>
+    <!-- chaise -->
+    <rect x="344" y="222" width="112" height="160" rx="24" class="ln fb"/>
+    <path d="M352 546h96M400 532V546" class="ln"/>
+    <circle cx="356" cy="550" r="5" class="ln fw thin"/><circle cx="444" cy="550" r="5" class="ln fw thin"/><circle cx="400" cy="550" r="5" class="ln fw thin"/>
 
-    <!-- chaise et personnage assis -->
+    <!-- personnage -->
     <g id="seated">
-      <rect x="346" y="234" width="108" height="140" rx="20" class="ln fb"/>
-      <rect x="360" y="226" width="80" height="16" rx="8" class="ln fb"/>
-      <g id="body">
-        <g class="pose pose-relax">
-          <path d="M352 300Q310 270 336 226L352 232Q334 268 364 306Z" class="ln fp"/>
-          <path d="M448 300Q490 270 464 226L448 232Q466 268 436 306Z" class="ln fp"/>
-        </g>
-        <path d="M346 376L352 304Q354 284 376 278H424Q446 284 448 304L454 376Z" class="ln fp"/>
-        <path d="M386 278L400 294L414 278" class="ln thin"/>
-        <rect x="391" y="258" width="18" height="22" class="ln fw"/>
-        <ellipse cx="372" cy="242" rx="5" ry="8" class="ln fw thin"/>
-        <ellipse cx="428" cy="242" rx="5" ry="8" class="ln fw thin"/>
-        <ellipse cx="400" cy="238" rx="27" ry="31" class="ln fw"/>
-        <path d="M373 234Q369 202 400 202Q431 202 427 234Q421 216 400 218Q380 218 373 234Z" class="fink"/>
+     <g id="body">
+      <path style="fill:#123F50" d="M368 396h26v136h-26zM406 396h26v136h-26z" class="ln"/>
+      <path d="M362 532h34v10h-38zM404 532h34l4 10h-38z" class="ln fink"/>
+      <rect style="fill:#123F50" x="356" y="396" width="88" height="16" rx="6" class="ln"/>
+      <g class="pose pose-relax"><path d="M354 304Q324 290 332 252L384 228" class="limb-o"/><path d="M354 304Q324 290 332 252L384 228" class="limb-i"/><path d="M446 304Q476 290 468 252L416 228" class="limb-o"/><path d="M446 304Q476 290 468 252L416 228" class="limb-i"/></g>
+      <path d="M344 384L348 318Q350 296 374 292H426Q450 296 452 318L456 384Z" class="ln fp"/>
+      <path d="M386 292L400 308L414 292" class="ln thin"/>
+      <rect x="391" y="268" width="18" height="26" class="ln fw"/>
+      <ellipse cx="373" cy="250" rx="5" ry="8" class="ln fw thin"/>
+      <ellipse cx="427" cy="250" rx="5" ry="8" class="ln fw thin"/>
+      <ellipse cx="400" cy="246" rx="26" ry="30" class="ln fw"/>
+      <path d="M374 242Q370 210 400 210Q430 210 426 242Q420 224 400 226Q380 226 374 242Z" class="fink"/>
+      <g transform="translate(0 6)">
         <g class="face face-n"><circle cx="390" cy="240" r="2.4" class="fink"/><circle cx="410" cy="240" r="2.4" class="fink"/><path d="M383 231l10 -1M407 230l10 1" class="ln thin"/><path d="M393 256h14" class="ln thin"/></g>
         <g class="face face-t"><circle cx="390" cy="240" r="2.4" class="fink"/><circle cx="410" cy="240" r="2.4" class="fink"/><path d="M383 230l10 -2M407 228l10 2" class="ln thin"/><ellipse class="talk fink" cx="400" cy="256" rx="5" ry="3"/></g>
         <g class="face face-s"><path d="M386 241h8M406 241h8" class="ln thin"/><path d="M383 233l10 -5M407 228l10 5" class="ln thin"/><path d="M392 259Q400 252 408 259" class="ln thin"/></g>
         <g class="face face-c"><path d="M385 242q4 3 8 0M407 242q4 3 8 0" class="ln thin"/><path d="M383 232l10 -3M407 229l10 3" class="ln thin"/><ellipse cx="400" cy="257" rx="4" ry="5" class="ln fw thin"/></g>
         <g class="face face-h"><path d="M386 242q4 -5 8 0M406 242q4 -5 8 0" class="ln thin"/><path d="M383 229q5 -4 10 -1M407 228q5 -3 10 1" class="ln thin"/><path d="M390 252Q400 264 410 252" class="ln thin"/></g>
-        <g class="pose pose-type">
-          <path d="M350 302Q334 342 362 372L380 372Q360 342 366 308Z" class="ln fp"/>
-          <path d="M450 302Q466 342 438 372L420 372Q440 342 434 308Z" class="ln fp"/>
-          <ellipse class="hand h1 ln fw" cx="374" cy="372" rx="8" ry="6"/><ellipse class="hand h2 ln fw" cx="426" cy="372" rx="8" ry="6"/>
-        </g>
-        <g class="pose pose-phone">
-          <path d="M350 302Q334 342 362 372L380 372Q360 342 366 308Z" class="ln fp"/>
-          <path d="M450 302Q480 286 446 250L436 260Q462 290 438 312Z" class="ln fp"/>
-          <rect x="419" y="226" width="11" height="26" rx="3" class="fink"/>
-          <ellipse cx="438" cy="252" rx="8" ry="7" class="ln fw"/>
-        </g>
-        <g class="pose pose-sort">
-          <path d="M450 302Q466 342 438 372L420 372Q440 342 434 308Z" class="ln fp"/>
-          <path d="M350 302Q318 330 290 352L298 364Q328 342 364 314Z" class="ln fp"/>
-          <g class="sheet-move"><rect x="262" y="330" width="40" height="30" rx="2" class="ln fw thin" transform="rotate(-8 282 345)"/><path d="M268 340h24M268 347h18" class="ln thin" style="stroke-width:1"/></g>
-          <ellipse cx="294" cy="358" rx="8" ry="6" class="ln fw"/>
-        </g>
-        <g class="pose pose-head">
-          <path d="M350 304Q326 282 370 256L380 264Q350 286 366 310Z" class="ln fp"/>
-          <path d="M450 304Q474 282 430 256L420 264Q450 286 434 310Z" class="ln fp"/>
-          <circle cx="377" cy="256" r="9" class="ln fw"/><circle cx="423" cy="256" r="9" class="ln fw"/>
-        </g>
+        <g class="face face-r"><circle cx="390" cy="243" r="2.2" class="fink"/><circle cx="410" cy="243" r="2.2" class="fink"/><path d="M383 232l10 1M407 233l10 -1" class="ln thin"/><path d="M394 256h12" class="ln thin"/></g>
       </g>
+      <g class="pose pose-type"><g class="tapL"><path d="M352 306Q332 336 340 362L378 376" class="limb-o"/><path d="M352 306Q332 336 340 362L378 376" class="limb-i"/></g><g class="tapR"><path d="M448 306Q468 336 460 362L422 376" class="limb-o"/><path d="M448 306Q468 336 460 362L422 376" class="limb-i"/></g></g>
+      <g class="pose pose-phone"><g class="tapL"><path d="M352 306Q332 336 340 362L378 376" class="limb-o"/><path d="M352 306Q332 336 340 362L378 376" class="limb-i"/></g>
+        <path d="M448 306Q472 330 470 352L436 270" class="limb-o"/><path d="M448 306Q472 330 470 352L436 270" class="limb-i"/>
+        <rect x="419" y="234" width="12" height="38" rx="4" class="fink" transform="rotate(-8 425 253)"/>
+        <circle cx="436" cy="266" r="8" class="ln fw"/></g>
+      <g class="pose pose-head"><path d="M352 306Q330 346 346 374L378 240" class="limb-o"/><path d="M352 306Q330 346 346 374L378 240" class="limb-i"/><path d="M448 306Q470 346 454 374L422 240" class="limb-o"/><path d="M448 306Q470 346 454 374L422 240" class="limb-i"/>
+        <circle cx="378" cy="238" r="8" class="ln fw"/><circle cx="422" cy="238" r="8" class="ln fw"/></g>
+     </g>
       <g id="sigh">
-        <path d="M448 226q14 -4 20 -16" class="ln thin" style="stroke:#94A3B8"/>
-        <rect x="456" y="176" width="70" height="30" rx="15" class="ln fw thin"/>
-        <text x="491" y="196" text-anchor="middle" class="svgt svg-m" data-i18n="svg.sigh">Pfff…</text>
+        <path d="M452 232q12 -6 16 -16" class="ln thin" style="stroke:#94A3B8"/>
+        <rect x="460" y="184" width="70" height="30" rx="15" class="ln fw thin"/>
+        <text x="495" y="204" text-anchor="middle" class="svgt svg-m" data-i18n="svg.sigh">Pfff…</text>
       </g>
     </g>
 
-    <!-- bureau en perspective -->
-    <polygon points="205,404 595,404 566,368 234,368" class="ln fw"/>
-    <rect x="205" y="404" width="390" height="14" class="ln fw"/>
-    <path d="M242 380V470" class="ln thin"/>
-    <rect x="215" y="418" width="12" height="104" class="ln fw"/>
-    <polygon points="585,418 596,410 596,508 585,518" class="ln fa"/>
-    <rect x="470" y="418" width="115" height="100" class="ln fw"/>
-    <path d="M470 452h115M470 486h115M516 432h22M516 466h22M516 500h22" class="ln thin"/>
+    <!-- bureau -->
+    <polygon id="lampLight" points="556,286 580,310 566,380 462,380" fill="#FDEAC4" opacity=".9"/>
+    <rect x="196" y="380" width="448" height="14" rx="3" class="ln fw"/>
+    <rect x="212" y="394" width="12" height="154" class="ln fw"/>
+    <rect x="520" y="394" width="108" height="154" class="ln fw"/>
+    <path d="M520 446h108M520 498h108M562 418h24M562 470h24M562 522h24" class="ln thin"/>
 
-    <!-- petite plante sur le bureau -->
-    <path d="M244 386h22l-3 -16h-16z" class="ln fw thin"/>
-    <g class="sway" style="transform-origin:255px 370px"><path d="M255 370c-2 -10 -10 -14 -14 -12c0 6 6 12 14 12zM255 370c2 -12 10 -16 16 -14c0 8 -8 14 -16 14zM255 370v-16" class="ln thin fas" style="stroke:#0F766E"/></g>
+    <!-- telephone fixe, tasse -->
+    <path d="M214 380l4 -16h40l4 16z" class="ln fw thin"/>
+    <rect id="deskPhone" x="218" y="356" width="40" height="10" rx="5" class="fink"/>
+    <path d="M552 356h18v20a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" class="ln fw thin"/>
+    <path d="M570 361h3a5 5 0 0 1 0 10h-3" class="ln thin"/>
 
     <!-- piles -->
     <g id="pileA"></g><g id="pileB"></g><g id="pileC"></g>
-    <g id="balls" class="night-only">
-      <circle cx="300" cy="520" r="7" class="ln fw thin"/><circle cx="330" cy="536" r="6" class="ln fw thin"/><circle cx="268" cy="548" r="7" class="ln fw thin"/>
-      <path d="M296 516l6 6M327 533l5 4M264 545l6 5" class="ln thin" style="stroke-width:1"/>
-    </g>
     <g id="mail"></g>
 
-    <!-- ordinateur (vu de dos) -->
-    <circle id="glow" cx="400" cy="334" r="52" class="fas"/>
-    <g id="lid" style="transform-origin:400px 374px">
-      <path d="M356 372L444 372L447 300Q447 292 439 292L361 292Q353 292 353 300Z" fill="#E9EEF3" class="ln"/>
-      <path d="M362 366L438 366L440 302Q440 298 436 298L364 298Q360 298 360 302Z" fill="none" stroke="#fff" stroke-width="1.5"/>
-      <rect id="noteLid" class="night-only" x="420" y="300" width="20" height="20" fill="#FDEAC4" transform="rotate(8 430 310)"/>
-      <g id="lidLogo"><text x="400" y="338" text-anchor="middle" class="svgt" style="font-size:15px;font-weight:750;fill:#164E63;letter-spacing:-.03em">flowka<tspan style="fill:#14B8A6">.</tspan></text></g>
+    <!-- ordinateur (dos de l'ecran) -->
+    <circle id="glow" cx="400" cy="348" r="46" class="fas"/>
+    <g id="lid">
+      <path style="fill:#CDD6E0" d="M352 380L355 318Q356 311 363 311H437Q444 311 445 318L448 380Z" class="ln"/>
+      <rect id="noteLid" class="night-only" x="420" y="318" width="20" height="20" fill="#FDEAC4" transform="rotate(8 430 328)"/>
+      <g id="lidLogo"><text x="400" y="352" text-anchor="middle" class="svgt" style="font-size:15px;font-weight:750;fill:#164E63;letter-spacing:-.03em">flowka<tspan style="fill:#14B8A6">.</tspan></text></g>
     </g>
-    <polygon points="342,372 458,372 462,380 338,380" fill="#CBD5E1" class="ln thin"/>
+    <path style="fill:#CBD5E1" d="M334 380H466L470 386H330Z" class="ln thin"/>
 
-    <!-- telephone et tasse -->
-    <rect id="deskPhone" x="462" y="380" width="26" height="12" rx="3" class="fink" transform="skewX(-20)" style="transform-box:fill-box"/>
-    <path d="M500 362h18v18a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" class="ln fw thin"/>
-    <path d="M518 367h3a5 5 0 0 1 0 10h-3" class="ln thin"/>
+    <!-- lecture d'une feuille (devant l'ecran) -->
+    <g class="pose pose-read front">
+      <path d="M352 306Q328 336 344 356L366 340" class="limb-o"/><path d="M352 306Q328 336 344 356L366 340" class="limb-i"/><path d="M448 306Q472 336 456 356L434 340" class="limb-o"/><path d="M448 306Q472 336 456 356L434 340" class="limb-i"/>
+      <g class="readsheet"><rect x="358" y="292" width="84" height="66" rx="2" class="ln fw thin" transform="rotate(-3 400 325)"/>
+      <path d="M368 306h50M368 315h62M368 324h44M368 333h58M368 342h36" class="ln thin" style="stroke-width:1;stroke:#94A3B8" transform="rotate(-3 400 325)"/></g>
+      <circle cx="364" cy="338" r="8" class="ln fw"/><circle cx="436" cy="336" r="8" class="ln fw"/>
+    </g>
 
-    <!-- lampe d'architecte -->
-    <polygon id="lampLight" points="566,300 600,290 640,404 500,404" fill="#FDEAC4"/>
-    <ellipse cx="552" cy="378" rx="20" ry="5" class="ln fw"/>
-    <rect x="547" y="366" width="10" height="10" rx="2" class="ln fw thin"/>
-    <path d="M550 368L524 304M556 368L530 302" class="ln thin"/>
-    <path d="M528 300L570 268M532 306L574 274" class="ln thin"/>
-    <path d="M537 340l-6 -3M541 332l-6 -3M545 324l-6 -3" class="ln thin" style="stroke-width:1"/>
-    <circle cx="528" cy="303" r="5" class="ln fw"/>
-    <circle cx="572" cy="271" r="4" class="ln fw"/>
-    <path d="M564 262L588 254L606 290L574 302Z" class="ln fw"/>
-    <ellipse id="bulb" cx="590" cy="297" rx="12" ry="4" class="ln fw thin"/>
+    <!-- lampe de bureau, tournee vers le personnage -->
+    <ellipse cx="616" cy="378" rx="22" ry="5" class="ln fw"/>
+    <path d="M616 374L638 318L598 276" class="ln" style="stroke-width:5"/>
+    <path d="M616 374L638 318L598 276" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="638" cy="318" r="5" class="ln fw"/>
+    <polygon points="598,264 612,280 582,312 552,284" class="ln fw"/>
+    <ellipse id="bulb" cx="568" cy="298" rx="15" ry="3.5" transform="rotate(45 568 298)" class="ln fw thin"/>
 
     <!-- etiquette finale -->
     <g id="happyTag">
-      <rect x="440" y="150" width="190" height="38" rx="19" class="fac"/>
-      <text x="535" y="174" text-anchor="middle" class="svgt svg-m" style="fill:#fff" data-i18n="svg.saved">9 h gagnées cette semaine</text>
+      <rect x="305" y="150" width="190" height="36" rx="18" class="fac"/>
+      <text x="400" y="173" text-anchor="middle" class="svgt svg-m" style="fill:#fff" data-i18n="svg.saved">9 h gagnées cette semaine</text>
     </g>
   </g>
 
@@ -392,7 +331,7 @@
     <path d="M196 150V428M296 150V428M396 150V428M496 150V428M596 150V428M696 150V428" class="faint"/>
     <path d="M336 150V428" stroke="#14B8A6" stroke-width="1.5" stroke-dasharray="3 3"/>
     <text x="340" y="158" class="svgt" style="font-size:9px;fill:#0F766E" data-i18n="svg.today">aujourd'hui</text>
-    <text x="96" y="178" class="svgt svg-m">Yanis</text><g class="task"><rect x="198" y="160" width="186" height="26" rx="6" fill="#CDF2EE" stroke="#5FD0C4" stroke-width="1.5"/><text x="206" y="177" class="svgt" style="font-size:10.5px;font-weight:550">Chantier Vidal</text></g><g class="task"><rect x="398" y="160" width="86" height="26" rx="6" fill="#E6DEFA" stroke="#B8A2EE" stroke-width="1.5"/><text x="406" y="177" class="svgt" style="font-size:10.5px;font-weight:550">SAV Roux</text></g><g class="task"><rect x="498" y="160" width="46" height="26" rx="6" fill="#FDEAC4" stroke="#F3C263" stroke-width="1.5"/><text x="506" y="177" class="svgt" style="font-size:10.5px;font-weight:550">Visite devis</text></g><text x="96" y="222" class="svgt svg-m">Marc</text><g class="task" id="dlv"><rect x="258" y="204" width="76" height="26" rx="6" fill="#FFF" stroke="#64748B" stroke-width="1.5"/><text x="266" y="221" class="svgt" style="font-size:10.5px;font-weight:550">Livraison</text></g><g class="task" id="sh1"><rect x="348" y="204" width="186" height="26" rx="6" fill="#D8E8FB" stroke="#8FBDF0" stroke-width="1.5"/><text x="356" y="221" class="svgt" style="font-size:10.5px;font-weight:550">Carrelage SdB</text></g><text x="96" y="266" class="svgt svg-m">Léa</text><g class="task" id="sh2"><rect x="348" y="248" width="196" height="26" rx="6" fill="#FDEAC4" stroke="#F3C263" stroke-width="1.5"/><text x="356" y="265" class="svgt" style="font-size:10.5px;font-weight:550">Pose cuisine Martin</text></g><g class="task" id="sh3"><rect x="558" y="248" width="96" height="26" rx="6" fill="#E3EDF1" stroke="#79A9BB" stroke-width="1.5"/><text x="566" y="265" class="svgt" style="font-size:10.5px;font-weight:550">Finitions</text></g><text x="96" y="310" class="svgt svg-m">Inès</text><g class="task"><rect x="198" y="292" width="236" height="26" rx="6" fill="#E4F6F4" stroke="#5FD0C4" stroke-width="1.5"/><text x="206" y="309" class="svgt" style="font-size:10.5px;font-weight:550">Plomberie Durand</text></g><g class="task"><rect x="458" y="292" width="126" height="26" rx="6" fill="#D8E8FB" stroke="#8FBDF0" stroke-width="1.5"/><text x="466" y="309" class="svgt" style="font-size:10.5px;font-weight:550">Chauffe-eau</text></g><text x="96" y="354" class="svgt svg-m">Karim</text><g class="task"><rect x="198" y="336" width="456" height="26" rx="6" fill="#E6DEFA" stroke="#B8A2EE" stroke-width="1.5"/><text x="206" y="353" class="svgt" style="font-size:10.5px;font-weight:550">Électricité bât. B</text></g><text x="96" y="398" class="svgt svg-m">Sofia</text><g class="task"><rect x="398" y="380" width="276" height="26" rx="6" fill="#FDEAEA" stroke="#F3A6A6" stroke-width="1.5"/><text x="406" y="397" class="svgt" style="font-size:10.5px;font-weight:550">Peinture Vidal</text></g>
+    <text x="96" y="178" class="svgt svg-m">Yanis</text><g class="task"><rect x="198" y="160" width="186" height="26" rx="6" fill="#CDF2EE" stroke="#5FD0C4" stroke-width="1.5"/><text x="206" y="177" class="svgt" style="font-size:10.5px;font-weight:550">Chantier Vidal</text></g><g class="task"><rect x="398" y="160" width="86" height="26" rx="6" fill="#E6DEFA" stroke="#B8A2EE" stroke-width="1.5"/><text x="406" y="177" class="svgt" style="font-size:10.5px;font-weight:550">SAV Roux</text></g><g class="task"><rect x="498" y="160" width="46" height="26" rx="6" fill="#FDEAC4" stroke="#F3C263" stroke-width="1.5"/><text x="506" y="177" class="svgt" style="font-size:10.5px;font-weight:550">Visite devis</text></g><text x="96" y="222" class="svgt svg-m">Marc</text><g class="task" id="dlv"><rect x="258" y="204" width="76" height="26" rx="6" fill="#FFF" stroke="#64748B" stroke-width="1.5"/><text x="266" y="221" class="svgt" style="font-size:10.5px;font-weight:550">Livraison carrelage</text></g><g class="task" id="sh1"><rect x="348" y="204" width="186" height="26" rx="6" fill="#D8E8FB" stroke="#8FBDF0" stroke-width="1.5"/><text x="356" y="221" class="svgt" style="font-size:10.5px;font-weight:550">Carrelage SdB</text></g><text x="96" y="266" class="svgt svg-m">Léa</text><g class="task" id="sh2"><rect x="348" y="248" width="196" height="26" rx="6" fill="#FDEAC4" stroke="#F3C263" stroke-width="1.5"/><text x="356" y="265" class="svgt" style="font-size:10.5px;font-weight:550">Pose cuisine Martin</text></g><g class="task" id="sh3"><rect x="558" y="248" width="96" height="26" rx="6" fill="#E3EDF1" stroke="#79A9BB" stroke-width="1.5"/><text x="566" y="265" class="svgt" style="font-size:10.5px;font-weight:550">Finitions</text></g><text x="96" y="310" class="svgt svg-m">Inès</text><g class="task"><rect x="198" y="292" width="236" height="26" rx="6" fill="#E4F6F4" stroke="#5FD0C4" stroke-width="1.5"/><text x="206" y="309" class="svgt" style="font-size:10.5px;font-weight:550">Plomberie Durand</text></g><g class="task"><rect x="458" y="292" width="126" height="26" rx="6" fill="#D8E8FB" stroke="#8FBDF0" stroke-width="1.5"/><text x="466" y="309" class="svgt" style="font-size:10.5px;font-weight:550">Chauffe-eau</text></g><text x="96" y="354" class="svgt svg-m">Karim</text><g class="task"><rect x="198" y="336" width="456" height="26" rx="6" fill="#E6DEFA" stroke="#B8A2EE" stroke-width="1.5"/><text x="206" y="353" class="svgt" style="font-size:10.5px;font-weight:550">Électricité bât. B</text></g><text x="96" y="398" class="svgt svg-m">Sofia</text><g class="task"><rect x="398" y="380" width="276" height="26" rx="6" fill="#FDEAEA" stroke="#F3A6A6" stroke-width="1.5"/><text x="406" y="397" class="svgt" style="font-size:10.5px;font-weight:550">Peinture Vidal</text></g>
     <path id="dep" d="M338 217C346 217 341 250 348 262" fill="none" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 3"/>
     <g id="late" opacity="0">
       <rect x="346" y="190" width="150" height="24" rx="12" fill="#FDEAEA"/>
@@ -439,7 +378,7 @@
       <div class="step" data-step="0"><div class="card">
         <div class="kicker" data-i18n="s0.k">18 h 00 · Le bureau</div>
         <h1 data-i18n="s0.t">18 h. Votre deuxième journée <em>commence.</em></h1>
-        <p data-i18n="s0.p">Le chantier est fini. Restent les factures, les devis, les relances, le planning. Flowka s'en charge, vous gardez les décisions.</p>
+        <p data-i18n="s0.p">Le chantier est fini. Il reste les factures, les devis, les relances et le planning.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#contact" data-lien="rdv" data-i18n="cta.book">Réserver un créneau</a>
           <a class="btn btn-ghost" href="#solution" data-i18n="cta.see">Voir comment</a>
@@ -449,44 +388,44 @@
 
       <div class="step" data-step="1"><div class="card">
         <div class="kicker" data-i18n="s1.k">Le problème</div>
-        <h2 data-i18n="s1.t">Tous les soirs. <em>Les mêmes tâches.</em></h2>
-        <p data-i18n="s1.p">Ressaisir des factures. Écrire des devis. Relancer les clients. Refaire le planning. Des heures qui ne servent pas votre métier, et une équipe qui râle.</p>
+        <h2 data-i18n="s1.t">Tous les soirs, <em>les mêmes tâches.</em></h2>
+        <p data-i18n="s1.p">Ressaisir des factures, écrire des devis, relancer les clients, refaire le planning. Des heures prises sur votre métier.</p>
       </div></div>
 
       <div class="step" data-step="2" id="solution"><div class="card">
         <div class="kicker" data-i18n="s2.k">La solution</div>
-        <h2 data-i18n="s2.t">Flowka. <em>Le répétitif pour la machine.</em></h2>
-        <p data-i18n="s2.p">Un espace de gestion qui lit vos documents, comprend le contexte, prépare et envoie. L'intelligence artificielle agit dans les limites que vous fixez. Vous validez.</p>
+        <h2 data-i18n="s2.t">Flowka <em>prend le relais.</em></h2>
+        <p data-i18n="s2.p">Flowka lit vos documents et prépare les devis, les relances et le planning. Vous validez avant chaque envoi.</p>
       </div></div>
 
       <div class="step" data-step="3"><div class="card">
         <div class="kicker" data-i18n="s3.k">En action · Factures</div>
-        <h2 data-i18n="s3.t">Une facture arrive. <em>Tout se range seul.</em></h2>
-        <p data-i18n="s3.p">Fournisseur, date, montant, TVA : chaque information est lue et placée dans le bon champ. Plus de ressaisie.</p>
+        <h2 data-i18n="s3.t">Une facture arrive, <em>elle est saisie.</em></h2>
+        <p data-i18n="s3.p">Fournisseur, date, TVA, montant : chaque information va dans le bon champ.</p>
       </div></div>
 
       <div class="step" data-step="4"><div class="card">
         <div class="kicker" data-i18n="s4.k">En action · Devis</div>
-        <h2 data-i18n="s4.t">Vous dictez. <em>Le devis part.</em></h2>
-        <p data-i18n="s4.p">Dites ce qu'il faut faire, depuis le chantier ou la voiture. C'est transcrit, mis en forme, vous validez d'un geste, le client le reçoit.</p>
+        <h2 data-i18n="s4.t">Vous dictez le devis, <em>il part.</em></h2>
+        <p data-i18n="s4.p">Vous dites ce qu'il faut faire. Flowka rédige le devis, vous le validez, le client le reçoit.</p>
       </div></div>
 
       <div class="step" data-step="5"><div class="card">
         <div class="kicker" data-i18n="s5.k">En action · Planning</div>
-        <h2 data-i18n="s5.t">Un imprévu ? <em>Le planning suit.</em></h2>
-        <p data-i18n="s5.p">Une livraison en retard décale tout. Flowka réorganise les tâches et vous propose le nouveau planning. Un clic pour valider.</p>
+        <h2 data-i18n="s5.t">Un retard ? <em>Le planning se recale.</em></h2>
+        <p data-i18n="s5.p">Une livraison arrive un jour plus tard. Flowka décale les tâches liées et vous propose le nouveau planning.</p>
       </div></div>
 
       <div class="step" data-step="6"><div class="card">
         <div class="kicker" data-i18n="s6r.k">En action · Relances</div>
-        <h2 data-i18n="s6r.t">Une facture en retard ? <em>La relance part seule.</em></h2>
-        <p data-i18n="s6r.p">Un e-mail courtois à J+7, un SMS à J+15, au bon moment et sur le bon ton. Vous voyez qui doit quoi, et le paiement arrive sans que vous ayez écrit une ligne.</p>
+        <h2 data-i18n="s6r.t">Une facture impayée ? <em>Flowka relance.</em></h2>
+        <p data-i18n="s6r.p">Un e-mail à J+7, un SMS à J+15. Vous voyez qui doit quoi, sans écrire une ligne.</p>
       </div></div>
 
       <div class="step" data-step="7"><div class="card">
         <div class="kicker" data-i18n="s6.k">Le résultat</div>
         <h2 data-i18n="s6.t">17 h 30. <em>C'est fini.</em></h2>
-        <p data-i18n="s6.p">1 heure au lieu de 10. Il ferme l'ordinateur et rentre chez lui. Le reste attendra demain, ou se fera tout seul.</p>
+        <p data-i18n="s6.p">Il ferme l'ordinateur et rentre chez lui.</p>
         <p class="note" data-i18n="s6.n">Exemple indicatif. Le gain réel se mesure chez vous, pendant le diagnostic.</p>
       </div></div>
 
@@ -499,16 +438,15 @@
 <section class="block alt" id="demo">
   <div class="wrap reveal">
     <span class="eyebrow" data-i18n="v.k">La démo</span>
-    <h2 data-i18n="v.t">Voyez Flowka en 90 secondes.</h2>
-    <p class="lead" data-i18n="v.p">Une facture lue et rangée, un e-mail transformé en devis, un planning qui s'ajuste, une relance qui part au bon moment. Toujours sous votre contrôle.</p>
+    <h2 data-i18n="v.t">La démo en 90 secondes.</h2>
+    <p class="lead" data-i18n="v.p">Une facture, un devis, un planning et une relance, dans l'application.</p>
     <div class="video" id="video">
       <div class="ph">
         <div class="play"></div>
         <strong data-i18n="v.ph">Vidéo en préparation</strong>
-        <p data-i18n="v.ph2">Disponible début 2027. En attendant, réservez une démonstration en direct.</p>
+        <p data-i18n="v.ph2">Disponible début 2027. En attendant, je vous la montre en direct.</p>
       </div>
     </div>
-    <p class="video-links" data-i18n="v.more">Bientôt aussi : la version courte (45 s) et une mini-vidéo par fonction.</p>
   </div>
 </section>
 
@@ -517,14 +455,14 @@
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow" data-i18n="b.k">Ce que Flowka automatise</span>
-      <h2 data-i18n="b.t">Si une tâche revient chaque jour ou chaque semaine, elle peut se faire seule.</h2>
-      <p class="lead" data-i18n="b.p">On commence par une seule tâche : celle qui vous prend le plus de temps. Vous gardez vos outils quand c'est possible.</p>
+      <h2 data-i18n="b.t">Si une tâche revient chaque semaine, elle peut être automatisée.</h2>
+      <p class="lead" data-i18n="b.p">On commence par celle qui vous prend le plus de temps. Vous gardez vos outils quand c'est possible.</p>
     </div>
     <ul class="big-list">
-      <li class="reveal"><span class="n">01</span><h3 data-i18n="b1.t">Lecture des factures</h3><p data-i18n="b1.p">Factures fournisseurs, bons de livraison, tickets : lus, classés, prêts pour la comptabilité.</p></li>
-      <li class="reveal"><span class="n">02</span><h3 data-i18n="b2.t">De l'email au devis</h3><p data-i18n="b2.p">Une demande arrive par email ou par la voix : le devis est préparé, vous validez, il part.</p></li>
-      <li class="reveal"><span class="n">03</span><h3 data-i18n="b3.t">Planning et rendez-vous</h3><p data-i18n="b3.p">Un planning d'équipe qui se réajuste quand un imprévu arrive, et des rappels automatiques.</p></li>
-      <li class="reveal"><span class="n">04</span><h3 data-i18n="b4.t">Relances clients</h3><p data-i18n="b4.p">Les relances partent au bon moment, sur le bon ton. Vous voyez chaque lundi qui doit quoi.</p></li>
+      <li class="reveal"><span class="n">01</span><h3 data-i18n="b1.t">Lecture des factures</h3><p data-i18n="b1.p">Factures fournisseurs, bons de livraison, tickets : lus et classés pour la comptabilité.</p></li>
+      <li class="reveal"><span class="n">02</span><h3 data-i18n="b2.t">De l'e-mail au devis</h3><p data-i18n="b2.p">Une demande arrive par e-mail ou par la voix, le devis est prêt à valider.</p></li>
+      <li class="reveal"><span class="n">03</span><h3 data-i18n="b3.t">Planning et rendez-vous</h3><p data-i18n="b3.p">Le planning se recale quand un imprévu arrive. Les rappels partent seuls.</p></li>
+      <li class="reveal"><span class="n">04</span><h3 data-i18n="b4.t">Relances clients</h3><p data-i18n="b4.p">Les relances partent à date fixe. Chaque lundi, vous voyez qui doit quoi.</p></li>
     </ul>
   </div>
 </section>
@@ -532,8 +470,8 @@
 <!-- PREUVE -->
 <section class="block alt" id="preuve">
   <div class="wrap reveal">
-    <span class="eyebrow" data-i18n="pr.k">Pourquoi nous faire confiance</span>
-    <h2 data-i18n="pr.t">Une méthode éprouvée chez les industriels, adaptée aux petites entreprises.</h2>
+    <span class="eyebrow" data-i18n="pr.k">Le parcours</span>
+    <h2 data-i18n="pr.t">Des années à automatiser la planification chez des industriels.</h2>
     <div class="numbers">
       <div><strong>8</strong><span data-i18n="pr.1">ans à mettre en place des outils de planification</span></div>
       <div><strong>20+</strong><span data-i18n="pr.2">démonstrateurs livrés à des industriels</span></div>
@@ -549,13 +487,13 @@
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow" data-i18n="a.k">L'approche</span>
-      <h2 data-i18n="a.t">Quatre étapes, un calendrier clair.</h2>
+      <h2 data-i18n="a.t">Quatre étapes.</h2>
     </div>
     <ol class="steps4">
-      <li class="reveal"><h3 data-i18n="a1.t">Diagnostic</h3><p data-i18n="a1.p">En visio ou chez vous. On repère la tâche répétitive qui vous coûte le plus de temps.</p></li>
-      <li class="reveal"><h3 data-i18n="a2.t">Objectif écrit</h3><p data-i18n="a2.p">Un résultat chiffré et un prix fixe, noir sur blanc, avant de commencer.</p></li>
-      <li class="reveal"><h3 data-i18n="a3.t">Mise en place</h3><p data-i18n="a3.p">En quelques jours. Je m'occupe de tout : vous ne gérez ni serveur ni logiciel.</p></li>
-      <li class="reveal"><h3 data-i18n="a4.t">Paiement à J+30</h3><p data-i18n="a4.p">Après vérification ensemble de l'objectif fixé au départ. Ensuite, un abonnement mensuel simple.</p></li>
+      <li class="reveal"><h3 data-i18n="a1.t">Diagnostic</h3><p data-i18n="a1.p">En visio ou chez vous, on choisit la tâche qui vous coûte le plus de temps.</p></li>
+      <li class="reveal"><h3 data-i18n="a2.t">Objectif écrit</h3><p data-i18n="a2.p">Un résultat chiffré et un prix fixe, écrits avant de commencer.</p></li>
+      <li class="reveal"><h3 data-i18n="a3.t">Mise en place</h3><p data-i18n="a3.p">En quelques jours. Je m'occupe de tout, vous n'avez rien à installer.</p></li>
+      <li class="reveal"><h3 data-i18n="a4.t">Paiement à J+30</h3><p data-i18n="a4.p">Après vérification de l'objectif avec vous. Ensuite, un abonnement mensuel.</p></li>
     </ol>
   </div>
 </section>
@@ -565,7 +503,7 @@
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow" data-i18n="t.k">Tarifs</span>
-      <h2 data-i18n="t.t">Des prix clairs, annoncés avant de commencer.</h2>
+      <h2 data-i18n="t.t">Les prix sont fixés avant de commencer.</h2>
     </div>
     <div class="prices">
       <div class="price reveal">
@@ -617,9 +555,8 @@
     <img src="images/portrait.jpg" alt="Hamza Salami, fondateur de Flowka" width="300" height="400" loading="lazy">
     <div>
       <span class="eyebrow" data-i18n="f.k">Le fondateur</span>
-      <p class="quote" data-i18n="f.q">« Les grands groupes ont des équipes entières pour automatiser leur administratif. Les petites entreprises le font le soir. Flowka existe pour changer ça. »</p>
       <p data-i18n="f.p1"><strong>Hamza Salami</strong>, architecte solution, certifié APICS CPIM, basé à Marseille. Plus de six ans chez Dassault Systèmes à mettre en place des outils de planification chez des industriels. Il intervient aussi comme consultant pour Visiativ sur des projets d'outils industriels.</p>
-      <p data-i18n="f.p2">Chez Flowka, vous parlez directement à celui qui construit votre solution.</p>
+      <p data-i18n="f.p2">Vous parlez directement à celui qui construit votre solution.</p>
       <a href="portfolio.html" data-i18n="f.link">Voir le parcours complet</a>
     </div>
   </div>
@@ -629,13 +566,13 @@
 <section class="block alt" id="faq">
   <div class="wrap">
     <span class="eyebrow" data-i18n="q.k">Questions</span>
-    <h2 data-i18n="q.t">Ce qu'on nous demande le plus.</h2>
+    <h2 data-i18n="q.t">Questions fréquentes.</h2>
     <div class="faq">
-      <details><summary data-i18n="q1.q">Faut-il changer de logiciel ?</summary><p data-i18n="q1.a">Non. On part de ce que vous utilisez déjà : votre messagerie, votre logiciel de facturation, votre agenda. On ajoute seulement ce qui manque.</p></details>
-      <details><summary data-i18n="q2.q">L'intelligence artificielle agit-elle seule ?</summary><p data-i18n="q2.a">Elle lit, comprend le contexte et prépare, dans des limites que vous fixez. Les actions sensibles, comme envoyer un devis ou une facture, attendent votre validation.</p></details>
-      <details><summary data-i18n="q3.q">Où sont mes données ?</summary><p data-i18n="q3.a">Sur des comptes à votre nom chaque fois que c'est possible. Elles ne servent qu'à faire fonctionner vos outils. Si vous arrêtez, vous gardez tout.</p></details>
-      <details><summary data-i18n="q4.q">Comment l'objectif est-il vérifié ?</summary><p data-i18n="q4.a">Il est écrit avant de commencer, avec un chiffre simple à mesurer. À J+30, on regarde ensemble le résultat, puis la mise en place est facturée.</p></details>
-      <details><summary data-i18n="q5.q">Combien de temps pour démarrer ?</summary><p data-i18n="q5.a">En général quelques jours à deux semaines après le diagnostic, selon la tâche choisie.</p></details>
+      <details><summary data-i18n="q1.q">Faut-il changer de logiciel ?</summary><p data-i18n="q1.a">Non. On part de ce que vous utilisez déjà : messagerie, logiciel de facturation, agenda.</p></details>
+      <details><summary data-i18n="q2.q">L'intelligence artificielle agit-elle seule ?</summary><p data-i18n="q2.a">Elle lit et prépare, dans les limites que vous fixez. Les envois de devis ou de factures attendent votre validation.</p></details>
+      <details><summary data-i18n="q3.q">Où sont mes données ?</summary><p data-i18n="q3.a">Sur des comptes à votre nom quand c'est possible. Si vous arrêtez, vous gardez tout.</p></details>
+      <details><summary data-i18n="q4.q">Comment l'objectif est-il vérifié ?</summary><p data-i18n="q4.a">L'objectif est écrit avant de commencer, avec un chiffre simple. À J+30, on regarde le résultat ensemble, puis la mise en place est facturée.</p></details>
+      <details><summary data-i18n="q5.q">Combien de temps pour démarrer ?</summary><p data-i18n="q5.a">En général quelques jours à deux semaines après le diagnostic.</p></details>
     </div>
   </div>
 </section>
@@ -643,8 +580,8 @@
 <!-- APPEL A L'ACTION -->
 <section class="final" id="contact">
   <div class="wrap reveal">
-    <p class="pre" data-i18n="c.t">Fini le répétitif. Fini le temps perdu.</p>
-    <h2 data-i18n="c.big">Parlons-en.</h2>
+    <p class="pre" data-i18n="c.t">Fini le répétitif.</p>
+    <h2 data-i18n="c.big">Let's talk.</h2>
     <div class="actions">
       <a class="btn btn-primary" href="#contact" data-lien="rdv">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>

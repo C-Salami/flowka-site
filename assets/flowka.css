@@ -135,74 +135,56 @@ p { margin: 0 0 1em; }
 .fade { transition: opacity .6s var(--ease); }
 #room { transition: opacity .6s var(--ease), filter .6s; }
 #sky { transition: fill 1.2s; }
-#sun, #moon, #stars, #lampLight, #bulb, #lidLogo, #glow, #happyTag, #sigh, .night-only, .cat, #walker, #seated { transition: opacity .7s var(--ease); }
-#moon, #stars, #lampLight, #lidLogo, #glow, #happyTag, #sigh, .night-only, #catSleep, #walker { opacity: 0; }
+#sun, #moon, #stars, #lampLight, #bulb, #lidLogo, #glow, #happyTag, #sigh, .night-only, #seated { transition: opacity .7s var(--ease); }
+#moon, #stars, #lampLight, #lidLogo, #glow, #happyTag, #sigh, .night-only { opacity: 0; }
 .night-on #moon, .night-on #stars, .night-on #lampLight, .night-on .night-only { opacity: 1; }
-.cat-sleep #catSleep { opacity: 1; } .cat-sleep #catSit { opacity: 0; }
 .night-on #bulb { fill: var(--warm); }
 .night-on #sun { opacity: 0; }
 .logo-on #lidLogo { opacity: 1; }
 .logo-on #glow { opacity: .8; animation: pulse 2.4s infinite var(--ease); transform-box: fill-box; transform-origin: center; }
 .happy-tag #happyTag { opacity: 1; }
 .sighing #sigh { opacity: 1; }
-.sighing #body { animation: sigh 3s ease-in-out infinite; }
+.sighing #body, .sighing .front { animation: sigh 3s ease-in-out infinite; }
 @keyframes sigh { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-5px); } 70% { transform: translateY(3px); } }
 @keyframes pulse { 50% { transform: scale(1.1); opacity: .45; } }
 .dim #room { opacity: .14; filter: blur(1px); }
 
-.pose, .face { opacity: 0; transition: opacity .3s; }
-[data-pose="type"] .pose-type, [data-pose="phone"] .pose-phone, [data-pose="sort"] .pose-sort, [data-pose="head"] .pose-head, [data-pose="relax"] .pose-relax { opacity: 1; }
-[data-face="n"] .face-n, [data-face="t"] .face-t, [data-face="s"] .face-s, [data-face="c"] .face-c, [data-face="h"] .face-h { opacity: 1; }
+.pose, .face { opacity: 0; transition: opacity .35s; }
+[data-pose="type"] .pose-type, [data-pose="phone"] .pose-phone, [data-pose="read"] .pose-read, [data-pose="head"] .pose-head, [data-pose="relax"] .pose-relax { opacity: 1; }
+[data-face="n"] .face-n, [data-face="t"] .face-t, [data-face="s"] .face-s, [data-face="c"] .face-c, [data-face="h"] .face-h, [data-face="r"] .face-r { opacity: 1; }
 [data-pose="phone"] #deskPhone { opacity: 0; }
-.hand { animation: tap .35s infinite alternate ease-in-out; transform-box: fill-box; transform-origin: center; }
-.h2 { animation-delay: -.17s; }
-@keyframes tap { to { transform: translateY(-3px); } }
+.limb-o { fill: none; stroke: var(--ink); stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; }
+.limb-i { fill: none; stroke: var(--primary-soft); stroke-width: 12.4; stroke-linecap: round; stroke-linejoin: round; }
+.tapL, .tapR { animation: tap .32s infinite alternate ease-in-out; }
+.tapR { animation-delay: -.16s; }
+@keyframes tap { to { transform: translateY(-2px); } }
 .talk { animation: talk .28s infinite alternate; transform-box: fill-box; transform-origin: center; }
 @keyframes talk { to { transform: scaleY(.3); } }
-.sheet-move { animation: sortpaper 2.4s infinite ease-in-out; }
-@keyframes sortpaper { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-30px, 10px); } }
-#seated { transform-box: view-box; transform-origin: 400px 380px; transition: transform .9s var(--ease), opacity .4s; }
-.swivel #seated { transform: scaleX(.82) skewY(-2deg); }
+.readsheet { animation: read 3s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 400px 340px; }
+@keyframes read { to { transform: rotate(2deg) translateY(-2px); } }
 
-/* vie autour du personnage */
+/* oiseaux */
+#birds { transition: opacity .8s; }
+.night-on #birds { opacity: 0; }
+.bird { animation: fly var(--d, 10s) linear forwards; }
+@keyframes fly { from { transform: translateX(470px); } to { transform: translateX(730px); } }
+.bird .bob { animation: bob 2.8s ease-in-out infinite alternate; }
+@keyframes bob { from { transform: translateY(4px); } to { transform: translateY(-6px); } }
+.bird .wing { transform-box: fill-box; transform-origin: center; animation: flap var(--f, .45s) ease-in-out infinite alternate; }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-.45); } }
 .sway { animation: sway 5s ease-in-out infinite alternate; }
 .sway.slow { animation-duration: 7s; }
-@keyframes sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
-.plane { animation: plane 22s linear infinite; }
-@keyframes plane { from { transform: translateX(420px); } to { transform: translateX(640px); } }
-.blink { animation: blink 1s steps(2) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.birds { animation: birds 15s linear infinite; animation-delay: -5s; }
-@keyframes birds { from { transform: translate(640px, 0); } to { transform: translate(400px, -20px); } }
-.flap { animation: flap .5s infinite alternate ease-in-out; transform-box: fill-box; transform-origin: center; }
-@keyframes flap { to { transform: scaleY(-.6); } }
-.walker-out { animation: stroll 18s linear infinite; animation-delay: -9s; }
-@keyframes stroll { from { transform: translateX(430px); } to { transform: translateX(630px); } }
-.legs-out { animation: legs .4s infinite alternate; transform-box: fill-box; transform-origin: top; }
-@keyframes legs { to { transform: scaleX(-1); } }
-.tail { animation: tail 2.6s ease-in-out infinite alternate; }
-@keyframes tail { to { transform: rotate(-22deg); } }
-.zz { animation: zz 3s ease-in-out infinite; }
-.z2 { animation-delay: -1.5s; }
-@keyframes zz { 0% { opacity: 0; transform: translateY(6px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
+@keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
 
-/* fin : il range et s'en va */
-#lid { transform-box: view-box; transform-origin: 400px 374px; transition: transform .9s var(--ease); }
-.lid-closed #lid { transform: scaleY(.08); }
+/* fin : il ferme l'ordinateur et s'en va */
+#lid { transform-box: view-box; transform-origin: 400px 380px; transition: transform .9s var(--ease); }
+.lid-closed #lid { transform: scaleY(.06); }
 .lid-closed #lidLogo, .lid-closed #glow { opacity: 0 !important; animation: none; }
-.stand #seated .pose, .stand #seated .face, .stand #body, .stand #sigh { opacity: 0 !important; }
-.stand #walker { opacity: 1; }
-#walker { transform: translate(400px, 404px); }
-#pileA, #pileB, #pileC, #mail { transform-box: view-box; transform-origin: 400px 334px; transition: transform .9s var(--ease), opacity .9s var(--ease); }
-#pileA path, #pileB path, #pileC path, #mail g { transition: opacity .35s; }
+#body, .front { transition: opacity .8s var(--ease); }
+.gone #body, .gone .front { opacity: 0 !important; }
+#pileA, #pileB, #pileC, #mail { transform-box: view-box; transform-origin: 400px 346px; transition: transform .9s var(--ease), opacity .9s var(--ease); }
+#pileA > *, #pileB > *, #pileC > *, #mail > * { transition: opacity .35s; }
 .absorb { transform: scale(.15); opacity: 0; }
-.walking #walker { transform: translate(724px, 452px) scale(.84); transition: transform 3.6s linear, opacity .5s; }
-.gone #walker { opacity: 0; }
-.walking .wleg.l, .walking .warm.r { animation: swing .45s infinite alternate ease-in-out; }
-.walking .wleg.r, .walking .warm.l { animation: swing .45s infinite alternate-reverse ease-in-out; }
-.wleg, .warm { transform-box: fill-box; transform-origin: top center; }
-@keyframes swing { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
-.lights-off #lampLight { opacity: 0 !important; }
 
 /* panneaux */
 .panel { opacity: 0; transform: translateY(18px) scale(.97); pointer-events: none; transition: opacity .55s var(--ease), transform .65s var(--ease); transform-box: fill-box; transform-origin: center; }

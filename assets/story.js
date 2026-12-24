@@ -9,38 +9,56 @@
   var NS = "http://www.w3.org/2000/svg";
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Piles de papiers (dessinees une fois, affichees selon l'avancement)
-  function sheets(id, x, y, w, n, step) {
+  // Piles de papiers et cartons (dessines une fois, affiches selon l'avancement)
+  function make(id, n, draw) {
     var g = $(id);
-    for (var i = 0; i < n; i++) {
-      var p = document.createElementNS(NS, "path"), dx = ((i * 7) % 5) - 2, yy = y - i * step;
-      p.setAttribute("d", "M" + (x + dx) + " " + yy + "h" + w + "l6 -" + step + "h-" + w + "z");
-      p.setAttribute("class", "ln fw thin");
-      g.appendChild(p);
-    }
+    for (var i = 0; i < n; i++) { var el = document.createElementNS(NS, "g"); el.innerHTML = draw(i); g.appendChild(el); }
     return g;
   }
+  var sheet = function (x, base, w) {
+    return function (i) {
+      var dx = [0, 2, -1, 1, -2, 0, 1][i % 7];
+      return '<rect x="' + (x + dx) + '" y="' + (base - (i + 1) * 4.4) + '" width="' + w + '" height="4.4" rx="1" class="ln fw thin"/>';
+    };
+  };
   var piles = [
-    { g: sheets("pileA", 262, 382, 62, 26, 5), n: 26 },
-    { g: sheets("pileB", 330, 566, 74, 22, 6), n: 22 },
-    { g: sheets("pileC", 470, 566, 70, 30, 6), n: 30 }
+    { g: make("pileA", 26, sheet(266, 380, 60)), n: 26 },
+    { g: make("pileB", 22, sheet(480, 380, 62)), n: 22 },
+    { g: make("pileC", 4, function (i) {
+        var y = 548 - (i + 1) * 34, x = 646 + (i % 2 ? 4 : 0);
+        return '<rect x="' + x + '" y="' + y + '" width="80" height="34" rx="2" class="ln fw"/><rect x="' + (x + 26) + '" y="' + (y + 10) + '" width="28" height="12" rx="2" class="ln fa thin"/>';
+      }), n: 4 }
   ];
-  var mail = $("mail"), MAILS = 7;
-  for (var j = 0; j < MAILS; j++) {
-    var e = document.createElementNS(NS, "g");
-    e.setAttribute("transform", "translate(" + (470 + (j % 2) * 5) + " " + (392 - j * 6) + ") rotate(" + ((j % 2) ? 4 : -3) + ")");
-    e.innerHTML = '<rect width="34" height="18" rx="2" class="ln fw thin"/><path d="M1 1L17 10L33 1" class="ln thin"/>';
-    mail.appendChild(e);
-  }
+  var MAILS = 6, mail = make("mail", MAILS, function (j) {
+    var x = 470 + (j % 2) * 4, y = 364 - j * 5;
+    return '<rect x="' + x + '" y="' + y + '" width="34" height="16" rx="2" class="ln fw thin"/><path d="M' + (x + 1) + ' ' + (y + 1) + 'l16 8l16 -8" class="ln thin"/>';
+  });
   var show = function (g, n) {
     for (var k = 0; k < g.children.length; k++) g.children[k].style.opacity = k < n ? 1 : 0;
   };
 
+  // Oiseaux : petits vols de 2, 3, 1 puis 4 oiseaux
+  var birds = $("birds"), FLOCKS = [2, 3, 1, 4], flock = 0;
+  function spawn() {
+    if (document.hidden || !birds) return;
+    var n = FLOCKS[flock++ % FLOCKS.length], y0 = 112 + Math.random() * 70, d = 9 + Math.random() * 3;
+    for (var k = 0; k < n; k++) {
+      var b = document.createElementNS(NS, "g"), s = .7 + Math.random() * .3;
+      b.setAttribute("class", "bird");
+      b.style.setProperty("--d", (d + Math.random() * .6) + "s");
+      b.style.animationDelay = (k * .25) + "s";
+      b.innerHTML = '<g transform="translate(' + (-k * 18 - Math.random() * 6) + ' ' + (y0 + (k % 2 ? -1 : 1) * Math.ceil(k / 2) * 7) + ') scale(' + s + ')"><g class="bob" style="animation-delay:' + (-Math.random() * 3) + 's"><path class="wing ln thin" d="M-10 0q5 -6 10 0q5 -6 10 0" style="--f:' + (.36 + Math.random() * .14) + 's"/></g></g>';
+      b.addEventListener("animationend", function (e) { if (e.target === this) this.remove(); });
+      birds.appendChild(b);
+    }
+  }
+  if (!still) { spawn(); setInterval(spawn, 7000); }
+
   // Horloge : minutes depuis minuit
   var setClock = function (m) {
     m = Math.round(m);
-    $("hMin").setAttribute("transform", "rotate(" + (m % 60) * 6 + " 215 122)");
-    $("hHour").setAttribute("transform", "rotate(" + (m % 720) / 2 + " 215 122)");
+    $("hMin").setAttribute("transform", "rotate(" + (m % 60) * 6 + " 150 130)");
+    $("hHour").setAttribute("transform", "rotate(" + (m % 720) / 2 + " 150 130)");
     var h = Math.floor(m / 60) % 24, mm = m % 60;
     $("clockTxt").textContent = h + ":" + (mm < 10 ? "0" : "") + mm;
   };
@@ -52,14 +70,13 @@
 
   // Boucles de vie par scene : [pose, visage, duree en ms, classes]
   var LOOPS = {
-    0: [["type", "n", 3200], ["phone", "t", 3600], ["sort", "n", 2800], ["type", "n", 1800, "swivel"], ["relax", "n", 2200]],
-    1: [["type", "s", 2800], ["head", "s", 3200], ["type", "c", 3400, "sighing"], ["sort", "s", 2600], ["head", "c", 3000, "sighing"]],
-    2: [["type", "h", 3000], ["relax", "h", 2600], ["phone", "t", 2400]],
-    p: [["type", "h", 4000], ["relax", "h", 2000]],
-    7: [["relax", "h", 2400], ["relax", "h", 1300, "lid-closed"], ["relax", "h", 700, "lid-closed stand"],
-        ["relax", "h", 3900, "lid-closed stand walking"], ["relax", "h", 2400, "lid-closed stand walking gone lights-off"]]
+    0: [["type", "n", 3400], ["phone", "t", 3800], ["type", "n", 1600], ["read", "r", 3400]],
+    1: [["type", "s", 2800], ["head", "s", 3200], ["read", "s", 3000], ["type", "c", 3200, "sighing"], ["head", "c", 3000, "sighing"]],
+    2: [["type", "h", 3200], ["read", "r", 2800], ["relax", "h", 2600]],
+    p: [["type", "h", 4000], ["relax", "h", 2200]],
+    7: [["relax", "h", 2800], ["type", "h", 1800], ["relax", "h", 1300, "lid-closed"], ["relax", "h", 3000, "lid-closed gone"]]
   };
-  var LOOP_CLASSES = ["swivel", "sighing", "lid-closed", "stand", "walking", "gone", "lights-off"];
+  var LOOP_CLASSES = ["sighing", "lid-closed", "gone"];
   var loopKey = null, loopTimer = 0, loopIdx = 0;
   function applyBeat(b) {
     stage.dataset.pose = b[0]; stage.dataset.face = b[1];
@@ -70,7 +87,6 @@
     if (key === loopKey) return;
     loopKey = key; clearTimeout(loopTimer); loopIdx = 0;
     var list = LOOPS[key];
-    if (key === 7) { cls("walking", false); cls("stand", false); }
     var beat = function () {
       var b = list[loopIdx % list.length];
       applyBeat(b);
@@ -90,13 +106,13 @@
 
   function render(i, t) {
     stage.dataset.scene = i;
-    var night = false, panel = 0, absorb = false, logo = false, happy = false, dim = false, sleep = false;
+    var night = false, panel = 0, absorb = false, logo = false, happy = false, dim = false;
     var fill = .15, mails = 2, minutes = 18 * 60;
 
     if (i === 0) { minutes = 18 * 60 + 6 * t; fill = .15 + t * .1; }
     else if (i === 1) {
       minutes = 18 * 60 + 10 + 277 * t; fill = .25 + t * .75; mails = 2 + Math.round(t * 5);
-      night = t > .3; sleep = t > .45;
+      night = t > .3;
     } else if (i === 2) { minutes = 18 * 60 + 2 * t; fill = 1; mails = MAILS; logo = true; absorb = t > .25; }
     else if (i >= 3 && i <= 6) { minutes = 16 * 60 + 40 + (i - 3) * 12 + t * 10; logo = true; absorb = true; dim = true; panel = i - 2; }
     else if (i === 7) { minutes = 17 * 60 + 30; logo = true; absorb = true; happy = true; fill = 0; mails = 0; }
@@ -106,7 +122,7 @@
     piles.forEach(function (p) { show(p.g, Math.round(p.n * fill)); p.g.classList.toggle("absorb", absorb); });
     show(mail, mails); mail.classList.toggle("absorb", absorb);
     $("sky").setAttribute("fill", night ? "#1E3A4A" : "#FDF1DC");
-    cls("night-on", night); cls("cat-sleep", sleep); cls("logo-on", logo); cls("happy-tag", happy); cls("dim", dim);
+    cls("night-on", night); cls("logo-on", logo); cls("happy-tag", happy); cls("dim", dim);
     stage.dataset.panel = panel;
 
     // Panneau 1 : facture lue champ par champ
