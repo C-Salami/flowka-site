@@ -162,6 +162,12 @@
         <circle cx="378" cy="238" r="8" class="ln fw"/><circle cx="422" cy="238" r="8" class="ln fw"/></g>
       <g class="pose pose-think"><g class="tapL"><path d="M352 306Q332 336 340 362L378 376" class="limb-o"/><path d="M352 306Q332 336 340 362L378 376" class="limb-i"/></g>
         <path d="M448 306Q470 340 460 372L416 282" class="limb-o"/><path d="M448 306Q470 340 460 372L416 282" class="limb-i"/><circle cx="414" cy="276" r="8" class="ln fw"/></g>
+      <g class="pose pose-drink"><g class="tapL"><path d="M352 306Q332 336 340 362L378 376" class="limb-o"/><path d="M352 306Q332 336 340 362L378 376" class="limb-i"/></g>
+        <path d="M448 306Q474 344 458 356L428 278" class="limb-o"/><path d="M448 306Q474 344 458 356L428 278" class="limb-i"/>
+        <path d="M410 254h18v20a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" class="ln fw thin"/><path d="M428 259h3a5 5 0 0 1 0 10h-3" class="ln thin"/>
+        <circle cx="432" cy="272" r="7" class="ln fw"/></g>
+      <g class="pose pose-stretch"><path d="M352 304Q334 252 354 196" class="limb-o"/><path d="M352 304Q334 252 354 196" class="limb-i"/><path d="M448 304Q466 252 446 196" class="limb-o"/><path d="M448 304Q466 252 446 196" class="limb-i"/>
+        <circle cx="356" cy="190" r="8" class="ln fw"/><circle cx="444" cy="190" r="8" class="ln fw"/></g>
       <g class="pose pose-phone2"><path d="M352 306Q326 330 330 354L366 272" class="limb-o"/><path d="M352 306Q326 330 330 354L366 272" class="limb-i"/>
         <rect x="369" y="234" width="12" height="38" rx="4" class="fink" transform="rotate(8 375 253)"/>
         <circle cx="364" cy="266" r="8" class="ln fw"/>
@@ -179,25 +185,6 @@
       </g>
     </g>
 
-    <!-- personnage debout (va chercher un classeur) -->
-    <g id="stander"><g class="st-in">
-      <g class="leg l"><path d="M368 298h28v232h-28z" class="ln" style="fill:#123F50"/><path d="M362 530h34v10h-38z" class="ln fink"/></g>
-      <g class="leg r"><path d="M404 298h28v232h-28z" class="ln" style="fill:#123F50"/><path d="M404 530h34l4 10h-38z" class="ln fink"/></g>
-      <g class="st-arms-down"><path d="M352 190Q336 240 342 288" class="limb-o"/><path d="M352 190Q336 240 342 288" class="limb-i"/><circle cx="342" cy="294" r="8" class="ln fw"/></g>
-      <g class="st-arms-down r"><path d="M448 190Q464 240 458 288" class="limb-o"/><path d="M448 190Q464 240 458 288" class="limb-i"/><circle cx="458" cy="294" r="8" class="ln fw"/></g>
-      <path d="M344 304L348 200Q350 178 374 174H426Q450 178 452 200L456 304Z" class="ln fp"/>
-      <path d="M386 174L400 190L414 174" class="ln thin"/>
-      <rect x="391" y="150" width="18" height="26" class="ln fw"/>
-      <ellipse cx="373" cy="132" rx="5" ry="8" class="ln fw thin"/><ellipse cx="427" cy="132" rx="5" ry="8" class="ln fw thin"/>
-      <ellipse cx="400" cy="128" rx="26" ry="30" class="ln fw"/>
-      <path d="M374 124Q370 92 400 92Q430 92 426 124Q420 106 400 108Q380 108 374 124Z" class="fink"/>
-      <circle cx="390" cy="130" r="2.4" class="fink"/><circle cx="410" cy="130" r="2.4" class="fink"/><path d="M383 121l10 -1M407 120l10 1" class="ln thin"/><path d="M393 146h14" class="ln thin"/>
-      <g class="st-reach"><path d="M352 190Q330 200 324 214" class="limb-o"/><path d="M352 190Q330 200 324 214" class="limb-i"/><circle cx="322" cy="218" r="8" class="ln fw"/></g>
-      <g class="st-carry"><path d="M352 192Q332 236 368 250" class="limb-o"/><path d="M352 192Q332 236 368 250" class="limb-i"/><path d="M448 192Q468 236 432 250" class="limb-o"/><path d="M448 192Q468 236 432 250" class="limb-i"/>
-        <rect x="380" y="206" width="40" height="64" rx="3" class="ln fw" transform="rotate(-6 400 238)"/><path d="M388 222h14" class="ln thin" transform="rotate(-6 400 238)"/>
-        <circle cx="370" cy="248" r="8" class="ln fw"/><circle cx="430" cy="248" r="8" class="ln fw"/></g>
-    </g></g>
-
     <!-- bureau -->
     <polygon id="lampLight" points="556,286 580,310 566,380 462,380" fill="#FDEAC4" opacity=".9"/>
     <rect x="196" y="380" width="448" height="14" rx="3" class="ln fw"/>
@@ -208,8 +195,8 @@
     <!-- telephone fixe, tasse -->
     <path d="M214 380l4 -16h40l4 16z" class="ln fw thin"/>
     <rect id="deskPhone" x="218" y="356" width="40" height="10" rx="5" class="fink"/>
-    <path d="M552 356h18v20a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" class="ln fw thin"/>
-    <path d="M570 361h3a5 5 0 0 1 0 10h-3" class="ln thin"/>
+    <g id="deskMug"><path d="M552 356h18v20a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" class="ln fw thin"/>
+    <path d="M570 361h3a5 5 0 0 1 0 10h-3" class="ln thin"/></g>
 
     <!-- piles -->
     <g id="pileA"></g><g id="pileB"></g><g id="pileC"></g>

@@ -92,15 +92,14 @@
   // Boucles de vie par scene : [pose, visage, duree en ms, classes]
   var LOOPS = {
     0: [["type", "n", 2800], ["think", "u", 2800, "thinking"], ["type", "n", 1800], ["phone", "t", 3000],
-        ["phone2", "t", 3400, "lean"], ["type", "n", 1600], ["none", "n", 700, "up"], ["none", "n", 1900, "up shelf walking"],
-        ["none", "n", 1200, "up shelf reach took"], ["none", "n", 600, "up shelf carry took"], ["none", "n", 1900, "up carry took walking"],
-        ["read", "r", 3200]],
+        ["phone2", "t", 3400, "lean"], ["type", "n", 2000], ["drink", "n", 2600], ["type", "n", 1800],
+        ["read", "r", 3200], ["stretch", "h", 2400]],
     1: [["type", "s", 2800], ["head", "s", 3200], ["read", "s", 3000], ["type", "c", 3200, "sighing"], ["head", "c", 3000, "sighing"]],
     2: [["type", "h", 3200], ["read", "r", 2800], ["relax", "h", 2600]],
     p: [["type", "h", 4000], ["relax", "h", 2200]],
     7: [["relax", "h", 2800], ["type", "h", 1800], ["relax", "h", 1300, "lid-closed"], ["relax", "h", 3000, "lid-closed gone"]]
   };
-  var LOOP_CLASSES = ["sighing", "lid-closed", "gone", "thinking", "lean", "up", "shelf", "walking", "reach", "carry", "took"];
+  var LOOP_CLASSES = ["sighing", "lid-closed", "gone", "thinking", "lean"];
   var loopKey = null, loopTimer = 0, loopIdx = 0;
   function applyBeat(b) {
     stage.dataset.pose = b[0]; stage.dataset.face = b[1];

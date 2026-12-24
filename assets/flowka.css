@@ -150,8 +150,10 @@ p { margin: 0 0 1em; }
 .dim #room { opacity: .14; filter: blur(1px); }
 
 .pose, .face { opacity: 0; transition: opacity .35s; }
-[data-pose="type"] .pose-type, [data-pose="phone"] .pose-phone, [data-pose="read"] .pose-read, [data-pose="head"] .pose-head, [data-pose="relax"] .pose-relax { opacity: 1; }
-[data-face="n"] .face-n, [data-face="t"] .face-t, [data-face="s"] .face-s, [data-face="c"] .face-c, [data-face="h"] .face-h, [data-face="r"] .face-r { opacity: 1; }
+[data-pose="type"] .pose-type, [data-pose="phone"] .pose-phone, [data-pose="read"] .pose-read, [data-pose="head"] .pose-head, [data-pose="relax"] .pose-relax, [data-pose="think"] .pose-think, [data-pose="phone2"] .pose-phone2, [data-pose="drink"] .pose-drink, [data-pose="stretch"] .pose-stretch { opacity: 1; }
+[data-pose="drink"] #deskMug { opacity: 0; }
+#deskMug { transition: opacity .3s; }
+[data-face="n"] .face-n, [data-face="t"] .face-t, [data-face="s"] .face-s, [data-face="c"] .face-c, [data-face="h"] .face-h, [data-face="r"] .face-r, [data-face="u"] .face-u { opacity: 1; }
 [data-pose="phone"] #deskPhone { opacity: 0; }
 .limb-o { fill: none; stroke: var(--ink); stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; }
 .limb-i { fill: none; stroke: var(--primary-soft); stroke-width: 12.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -183,22 +185,6 @@ p { margin: 0 0 1em; }
 @keyframes gest { to { transform: rotate(-9deg); } }
 #chair, #seated { transform-box: view-box; transform-origin: 400px 546px; transition: transform .9s var(--ease), opacity .5s; }
 .lean #chair, .lean #seated { transform: translateX(-6px) rotate(-4deg); }
-#stander { opacity: 0; transition: opacity .35s; }
-.up #stander { opacity: 1; }
-.up #body, .up #thought { opacity: 0 !important; transition: opacity .25s; }
-.st-in { transition: transform 1.8s ease-in-out; }
-.shelf .st-in { transform: translateX(-150px); }
-.walking #stander { animation: stbob .45s ease-in-out infinite alternate; }
-@keyframes stbob { to { transform: translateY(-3px); } }
-.walking .leg.l { animation: lift .45s ease-in-out infinite alternate; }
-.walking .leg.r { animation: lift .45s ease-in-out infinite alternate-reverse; }
-@keyframes lift { from { transform: translateY(0); } to { transform: translateY(-7px); } }
-.st-reach, .st-carry { opacity: 0; }
-.reach .st-reach, .carry .st-carry { opacity: 1; }
-.reach .st-arms-down:not(.r), .carry .st-arms-down { opacity: 0; }
-#bk2 { transition: opacity .2s; }
-.took #bk2 { opacity: 0; }
-
 /* chat */
 #cat { opacity: 0; transform: translate(-60px, 548px); transition: transform 5s linear, opacity .5s; }
 .cat-on #cat { opacity: 1; }
