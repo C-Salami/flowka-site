@@ -168,10 +168,54 @@ p { margin: 0 0 1em; }
 .night-on #birds { opacity: 0; }
 .bird { animation: fly var(--d, 10s) linear forwards; }
 @keyframes fly { from { transform: translateX(470px); } to { transform: translateX(730px); } }
-.bird .bob { animation: bob 2.8s ease-in-out infinite alternate; }
-@keyframes bob { from { transform: translateY(4px); } to { transform: translateY(-6px); } }
-.bird .wing { transform-box: fill-box; transform-origin: center; animation: flap var(--f, .45s) ease-in-out infinite alternate; }
-@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-.45); } }
+.bird .bob { animation: bob 3.2s ease-in-out infinite alternate; }
+@keyframes bob { from { transform: translateY(5px); } to { transform: translateY(-5px); } }
+.bird .fr { fill: #334155; opacity: 0; animation: fr var(--f, .5s) step-end infinite; }
+@keyframes fr { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
+
+/* gestes supplementaires */
+#thought { opacity: 0; transition: opacity .4s; }
+.thinking #thought { opacity: 1; }
+#thought .dot { animation: dots 1.2s ease-in-out infinite; }
+#thought .d2 { animation-delay: .2s; } #thought .d3 { animation-delay: .4s; }
+@keyframes dots { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+.gesture { transform-box: view-box; transform-origin: 448px 306px; animation: gest 1.1s ease-in-out infinite alternate; }
+@keyframes gest { to { transform: rotate(-9deg); } }
+#chair, #seated { transform-box: view-box; transform-origin: 400px 546px; transition: transform .9s var(--ease), opacity .5s; }
+.lean #chair, .lean #seated { transform: translateX(-6px) rotate(-4deg); }
+#stander { opacity: 0; transition: opacity .35s; }
+.up #stander { opacity: 1; }
+.up #body, .up #thought { opacity: 0 !important; transition: opacity .25s; }
+.st-in { transition: transform 1.8s ease-in-out; }
+.shelf .st-in { transform: translateX(-150px); }
+.walking #stander { animation: stbob .45s ease-in-out infinite alternate; }
+@keyframes stbob { to { transform: translateY(-3px); } }
+.walking .leg.l { animation: lift .45s ease-in-out infinite alternate; }
+.walking .leg.r { animation: lift .45s ease-in-out infinite alternate-reverse; }
+@keyframes lift { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+.st-reach, .st-carry { opacity: 0; }
+.reach .st-reach, .carry .st-carry { opacity: 1; }
+.reach .st-arms-down:not(.r), .carry .st-arms-down { opacity: 0; }
+#bk2 { transition: opacity .2s; }
+.took #bk2 { opacity: 0; }
+
+/* chat */
+#cat { opacity: 0; transform: translate(-60px, 548px); transition: transform 5s linear, opacity .5s; }
+.cat-on #cat { opacity: 1; }
+#cat.in { transform: translate(178px, 548px); }
+#cat.left .cat-flip { transform: scaleX(-1); }
+.cat-sit { opacity: 0; transition: opacity .3s; }
+.cat-walk { transition: opacity .3s; }
+#cat.sit .cat-sit { opacity: 1; }
+#cat.sit .cat-walk { opacity: 0; }
+.cleg { transform-box: fill-box; transform-origin: top center; }
+#cat.moving .cleg.a { animation: cleg .5s ease-in-out infinite alternate; }
+#cat.moving .cleg.b { animation: cleg .5s ease-in-out infinite alternate-reverse; }
+@keyframes cleg { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+#cat.moving .cat-walk { animation: cbob .25s ease-in-out infinite alternate; }
+@keyframes cbob { to { transform: translateY(-1.5px); } }
+.ctail { transform-box: fill-box; transform-origin: 0 100%; animation: ctail 2.4s ease-in-out infinite alternate; }
+@keyframes ctail { to { transform: rotate(10deg); } }
 .sway { animation: sway 5s ease-in-out infinite alternate; }
 .sway.slow { animation-duration: 7s; }
 @keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }

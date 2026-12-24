@@ -39,20 +39,41 @@
 
   // Oiseaux : petits vols de 2, 3, 1 puis 4 oiseaux
   var birds = $("birds"), FLOCKS = [2, 3, 1, 4], flock = 0;
+  var WING_UP = "M-1 -1C-4 -6 -8 -11 -13 -13C-10 -8 -7 -3 -3 1ZM2 -1C4 -6 7 -10 11 -12C9 -7 6 -3 3 1Z";
+  var WING_MID = "M-1 -1C-5 -3 -10 -3 -15 -1C-10 1 -6 1 -2 1ZM2 -1C5 -3 9 -3 13 -1C9 1 6 1 3 1Z";
+  var WING_DOWN = "M-1 0C-4 3 -8 7 -12 10C-9 5 -6 2 -3 0ZM2 0C4 3 7 6 10 9C8 5 6 2 3 0Z";
   function spawn() {
     if (document.hidden || !birds) return;
-    var n = FLOCKS[flock++ % FLOCKS.length], y0 = 112 + Math.random() * 70, d = 9 + Math.random() * 3;
+    var n = FLOCKS[flock++ % FLOCKS.length], y0 = 112 + Math.random() * 60, d = 11 + Math.random() * 3;
     for (var k = 0; k < n; k++) {
-      var b = document.createElementNS(NS, "g"), s = .7 + Math.random() * .3;
+      var b = document.createElementNS(NS, "g"), s = .8 + Math.random() * .25;
       b.setAttribute("class", "bird");
       b.style.setProperty("--d", (d + Math.random() * .6) + "s");
       b.style.animationDelay = (k * .25) + "s";
-      b.innerHTML = '<g transform="translate(' + (-k * 18 - Math.random() * 6) + ' ' + (y0 + (k % 2 ? -1 : 1) * Math.ceil(k / 2) * 7) + ') scale(' + s + ')"><g class="bob" style="animation-delay:' + (-Math.random() * 3) + 's"><path class="wing ln thin" d="M-10 0q5 -6 10 0q5 -6 10 0" style="--f:' + (.36 + Math.random() * .14) + 's"/></g></g>';
+      var T = (.42 + Math.random() * .16).toFixed(2), fr = function (d, k) {
+        return '<path class="fr" style="--f:' + T + 's;animation-delay:' + (-k * T / 4).toFixed(3) + 's" d="' + d + '"/>';
+      };
+      b.innerHTML = '<g transform="translate(' + (-k * 20 - Math.random() * 8) + ' ' + (y0 + (k % 2 ? -1 : 1) * Math.ceil(k / 2) * 8) + ') scale(' + s + ')"><g class="bob" style="animation-delay:' + (-Math.random() * 3) + 's">' +
+        '<ellipse cx="1" cy="0" rx="5" ry="2" fill="#334155"/><path d="M5 -1l4 -1l-3 2z" fill="#334155"/>' +
+        fr(WING_UP, 0) + fr(WING_MID, 1) + fr(WING_DOWN, 2) + fr(WING_MID, 3) + '</g></g>';
       b.addEventListener("animationend", function (e) { if (e.target === this) this.remove(); });
       birds.appendChild(b);
     }
   }
   if (!still) { spawn(); setInterval(spawn, 7000); }
+
+  // Chat : il entre, s'assoit pres de la plante, puis repart
+  var cat = $("cat");
+  function catCycle() {
+    var c = cat.classList, at = function (ms, f) { setTimeout(f, ms); };
+    cat.style.transition = "none"; c.remove("in", "left", "sit", "moving"); void cat.getBoundingClientRect(); cat.style.transition = "";
+    at(4000, function () { c.add("moving", "in"); });
+    at(9000, function () { c.remove("moving"); c.add("sit"); });
+    at(19000, function () { c.remove("sit"); c.add("left", "moving"); c.remove("in"); });
+    at(24000, function () { c.remove("moving"); });
+    at(30000, catCycle);
+  }
+  if (cat && !still) catCycle();
 
   // Horloge : minutes depuis minuit
   var setClock = function (m) {
@@ -70,13 +91,16 @@
 
   // Boucles de vie par scene : [pose, visage, duree en ms, classes]
   var LOOPS = {
-    0: [["type", "n", 3400], ["phone", "t", 3800], ["type", "n", 1600], ["read", "r", 3400]],
+    0: [["type", "n", 2800], ["think", "u", 2800, "thinking"], ["type", "n", 1800], ["phone", "t", 3000],
+        ["phone2", "t", 3400, "lean"], ["type", "n", 1600], ["none", "n", 700, "up"], ["none", "n", 1900, "up shelf walking"],
+        ["none", "n", 1200, "up shelf reach took"], ["none", "n", 600, "up shelf carry took"], ["none", "n", 1900, "up carry took walking"],
+        ["read", "r", 3200]],
     1: [["type", "s", 2800], ["head", "s", 3200], ["read", "s", 3000], ["type", "c", 3200, "sighing"], ["head", "c", 3000, "sighing"]],
     2: [["type", "h", 3200], ["read", "r", 2800], ["relax", "h", 2600]],
     p: [["type", "h", 4000], ["relax", "h", 2200]],
     7: [["relax", "h", 2800], ["type", "h", 1800], ["relax", "h", 1300, "lid-closed"], ["relax", "h", 3000, "lid-closed gone"]]
   };
-  var LOOP_CLASSES = ["sighing", "lid-closed", "gone"];
+  var LOOP_CLASSES = ["sighing", "lid-closed", "gone", "thinking", "lean", "up", "shelf", "walking", "reach", "carry", "took"];
   var loopKey = null, loopTimer = 0, loopIdx = 0;
   function applyBeat(b) {
     stage.dataset.pose = b[0]; stage.dataset.face = b[1];
@@ -122,7 +146,7 @@
     piles.forEach(function (p) { show(p.g, Math.round(p.n * fill)); p.g.classList.toggle("absorb", absorb); });
     show(mail, mails); mail.classList.toggle("absorb", absorb);
     $("sky").setAttribute("fill", night ? "#1E3A4A" : "#FDF1DC");
-    cls("night-on", night); cls("logo-on", logo); cls("happy-tag", happy); cls("dim", dim);
+    cls("night-on", night); cls("cat-on", i === 0); cls("logo-on", logo); cls("happy-tag", happy); cls("dim", dim);
     stage.dataset.panel = panel;
 
     // Panneau 1 : facture lue champ par champ
