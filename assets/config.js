@@ -2,7 +2,9 @@
  * Flowka - reglages modifiables a un seul endroit.
  * rdv      : lien de prise de rendez-vous (Calendly). Tous les boutons "Reserver" l'utilisent.
  * telephone: numero au format international, utilise pour WhatsApp.
- * youtube  : identifiant de la video de demo (ex. "dQw4w9WgXcQ"). Vide = emplacement "Video en preparation".
+ * email    : adresse de contact (boutons e-mail et pied de page).
+ * video    : fichier de la video de demo. Pour la remplacer, deposer le nouveau fichier
+ *            dans assets/video/ et changer ce nom (affiche : assets/video/poster.jpg).
  */
 window.FLOWKA = {
   rdv: "https://calendly.com/flowka-solutions/booking",
@@ -11,13 +13,20 @@ window.FLOWKA = {
     fr: "Bonjour Hamza, je souhaite réserver un diagnostic pour mon entreprise.",
     en: "Hello Hamza, I would like to book a diagnostic for my company."
   },
-  youtube: ""
+  email: "consulting.salami@gmail.com",
+  video: "assets/video/flowka-demo.mp4"
 };
 
 (function () {
   var c = window.FLOWKA;
   function liens() {
     var lang = document.documentElement.lang === "en" ? "en" : "fr";
+    document.querySelectorAll("[data-lien='email']").forEach(function (a) {
+      a.href = "mailto:" + c.email;
+      if (a.hasAttribute("data-lien-texte")) a.textContent = c.email;
+    });
+    var vb = document.querySelector(".vplay");
+    if (vb) vb.setAttribute("aria-label", lang === "en" ? "Play the video" : "Lire la vidéo");
     document.querySelectorAll("[data-lien='rdv']").forEach(function (a) {
       a.href = c.rdv; a.target = "_blank"; a.rel = "noopener";
     });
@@ -27,10 +36,16 @@ window.FLOWKA = {
     });
   }
   function video() {
-    var box = document.getElementById("video");
-    if (!box || !c.youtube) return;
-    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(c.youtube) +
-      '?rel=0" title="Flowka, démonstration" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+    var box = document.getElementById("video"), btn = box && box.querySelector(".vplay");
+    if (!btn || !c.video) return;
+    btn.addEventListener("click", function () {
+      var v = document.createElement("video");
+      v.src = c.video; v.controls = true; v.autoplay = true; v.playsInline = true;
+      v.poster = "assets/video/poster.jpg";
+      v.setAttribute("title", "Flowka");
+      box.innerHTML = ""; box.appendChild(v);
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
   }
   function go() { liens(); video(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();

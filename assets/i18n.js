@@ -4,7 +4,7 @@
     "title": "Flowka - Repetitive tasks, automated",
     "skip": "Skip to content",
     "nav.how": "How it works", "nav.pricing": "Pricing", "nav.founder": "Founder", "nav.faq": "Questions",
-    "cta.short": "Book", "cta.book": "Book a slot", "cta.see": "See how", "cta.talk": "Let's talk",
+    "cta.short": "Book", "cta.book": "Book a slot", "cta.see": "Watch the demo", "cta.talk": "Let's talk",
 
     "s0.k": "6:00 pm · The office",
     "s0.t": "6 pm. Your second shift <em>begins.</em>",
@@ -46,7 +46,7 @@
     "svg.overdue": "Overdue", "svg.paid": "Paid", "svg.r1": "9 Jan · polite email", "svg.r2": "17 Jan · SMS reminder", "svg.r3": "19 Jan · payment received", "svg.cal": "January 2027",
 
     "v.k": "The demo", "v.t": "The demo in 90 seconds.",
-    "v.p": "An invoice, a quote, a schedule and a reminder, in the app.",
+    "v.p": "An invoice, a quote, a schedule and a reminder, in the app. The video is in French.",
     "v.ph": "Video in production", "v.ph2": "Available early 2027. Until then, I'll show it to you live.",
 
     "b.k": "What Flowka automates",
@@ -96,7 +96,7 @@
 
     "ml.t": "Legal notice", "ml.back": "Back to home",
     "ml.h1": "Publisher", "ml.h2": "Hosting", "ml.h3": "Personal data", "ml.h4": "Intellectual property",
-    "ml.p1": "Flowka is a brand of Salami Consulting, sole proprietorship of Hamza Salami.<br>SIRET: 924 914 757 00035<br>Address: <span class=\"todo\">[TO COMPLETE: registered address]</span><br>Phone: 06 30 87 01 17<br>Publication director: Hamza Salami",
+    "ml.p1": "Flowka is a brand of Salami Consulting, sole proprietorship of Hamza Salami.<br>SIRET: 924 914 757 00035<br>Address: <span class=\"todo\">[TO COMPLETE: registered address]</span><br>Phone: 06 30 87 01 17<br>Email: consulting.salami@gmail.com<br>Publication director: Hamza Salami",
     "ml.p2": "<span class=\"todo\">[TO CONFIRM at launch: GitHub Pages (GitHub, Inc.) or Cloudflare Pages (Cloudflare, Inc.)]</span>",
     "ml.p3": "This site sets no tracking or advertising cookies and has no form. Appointments are handled by Calendly and WhatsApp conversations by WhatsApp, under their own privacy policies. For any question about your data, contact Hamza Salami at 06 30 87 01 17.",
     "ml.p4": "The texts, drawings and graphic elements of this site belong to Salami Consulting unless stated otherwise. Reproduction without permission is prohibited."

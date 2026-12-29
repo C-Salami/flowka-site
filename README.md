@@ -34,3 +34,11 @@ Points à vérifier : l'histoire qui s'anime en faisant défiler (ordinateur et 
 ## Déploiement
 
 Voir [DEPLOIEMENT.md](DEPLOIEMENT.md). Attention : tant que GitHub Pages est actif, toute fusion dans `main` publie le site sur flowka.dev.
+
+## Vidéo de démo
+
+- Fichier servi par le site : `assets/video/flowka-demo.mp4` (720p, environ 8 Mo, chargé seulement au clic).
+- Image d'aperçu : `assets/video/poster.jpg`.
+- Pour la remplacer : compresser la nouvelle version avec
+  `ffmpeg -i source.mp4 -vf "scale=1280:-2,fps=30" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart assets/video/flowka-demo.mp4`,
+  puis, si le nom change, mettre à jour `video` dans `assets/config.js`.
