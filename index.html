@@ -22,6 +22,7 @@
 <script src="assets/config.js" defer></script>
 <script src="assets/i18n.js" defer></script>
 <script src="assets/story.js" defer></script>
+<script type="module" src="assets/scene3d.js"></script>
 </head>
 <body>
 <a class="skip" href="#contenu" data-i18n="skip">Aller au contenu</a>
@@ -61,199 +62,8 @@
   <div class="story-grid">
     <div class="stage-col">
       <div class="stage" id="stage" aria-hidden="true" data-scene="0" data-pose="a" data-face="n" data-panel="0">
-        <svg viewBox="20 40 760 530" role="img">
+        <div class="scene-wrap"><div id="scene3d"></div><svg viewBox="20 40 760 530" role="img">
   <defs><clipPath id="sceneClip"><rect x="20" y="40" width="760" height="530" rx="22"/></clipPath><clipPath id="win"><rect x="490" y="94" width="200" height="186"/></clipPath></defs>
-
-  <g id="room">
-    <rect x="20" y="40" width="760" height="530" rx="22" fill="#fff"/>
-    <path d="M20 500H780V548Q780 570 758 570H42Q20 570 20 548Z" fill="#F1F5F9"/>
-    <path d="M20 500H780" class="ln thin"/>
-
-    <!-- horloge -->
-    <circle class="ln fw" cx="150" cy="130" r="32"/>
-    <path class="ln thin" d="M150 103v5M150 152v5M123 130h5M172 130h5"/>
-    <line id="hHour" class="ln" x1="150" y1="130" x2="150" y2="114" style="stroke-width:3.2"/>
-    <line id="hMin" class="ln" x1="150" y1="130" x2="150" y2="106"/>
-    <circle cx="150" cy="130" r="3" class="fink"/>
-    <rect x="118" y="172" width="64" height="24" rx="12" class="fp"/>
-    <text id="clockTxt" x="150" y="189" text-anchor="middle" class="svgt svg-m" style="fill:#164E63">18:00</text>
-    <g id="notesWall" class="night-only">
-      <rect x="214" y="100" width="30" height="30" fill="#FDEAC4" transform="rotate(-6 229 115)"/>
-      <rect x="252" y="112" width="28" height="28" fill="#FDEAC4" transform="rotate(5 266 126)"/>
-      <rect x="222" y="140" width="28" height="28" fill="#E4F6F4" transform="rotate(3 236 154)"/>
-      <path d="M220 110h18M220 116h12M258 122h16M228 152h14" class="ln thin" style="stroke-width:1.2"/>
-    </g>
-
-    <!-- etagere -->
-    <path class="ln" d="M120 262H330" style="stroke-width:3"/>
-    <g class="ln thin">
-      <rect x="132" y="208" width="20" height="54" rx="2" class="fp"/>
-      <rect x="176" y="212" width="20" height="50" rx="2" class="fas"/>
-      <rect x="200" y="216" width="18" height="46" rx="2" class="fw" transform="rotate(12 209 239)"/>
-      <path d="M137 220h10M181 224h10"/>
-    </g>
-    <g id="bk2" class="ln thin"><rect x="154" y="204" width="20" height="58" rx="2" class="fw"/><path d="M159 216h10"/></g>
-    <path d="M286 262h30l-4 -22h-22z" class="ln fw thin"/>
-    <g class="sway" style="transform-origin:301px 240px">
-      <path d="M301 240c-10 -8 -14 -20 -6 -28M301 240c8 -12 18 -14 26 -10M301 240c0 -14 4 -24 10 -30" class="ln thin" style="stroke:#0F766E"/>
-    </g>
-
-    <!-- fenetre -->
-    <rect x="480" y="84" width="220" height="206" rx="5" class="ln fw"/>
-    <g clip-path="url(#win)">
-      <rect id="sky" x="490" y="94" width="200" height="186" fill="#FDF1DC"/>
-      <circle id="sun" cx="648" cy="178" r="20" class="fwarm"/>
-      <g id="stars" fill="#fff"><circle cx="512" cy="112" r="1.6"/><circle cx="560" cy="140" r="1.2"/><circle cx="668" cy="110" r="1.6"/><circle cx="620" cy="150" r="1.2"/></g>
-      <path id="moon" d="M532 118a14 14 0 1 0 16 16a11 11 0 1 1 -16 -16z" fill="#FDF1DC"/>
-      <g id="birds"></g>
-      <path d="M490 280V238h28v-18h24v30h22v-40h32v26h28v-14h30v22h26V280Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
-    </g>
-    <path class="ln" d="M590 86V288"/>
-    <rect x="472" y="288" width="236" height="9" rx="3" class="ln fw"/>
-
-    <!-- grande plante au sol -->
-    <path d="M70 548h64l-8 -58h-48z" class="ln fw"/>
-    <path d="M80 504h44" class="ln thin"/>
-    <g class="sway slow" style="transform-origin:102px 490px">
-      <path d="M102 490C100 440 96 410 84 380M102 490C108 450 120 420 140 404M102 490C102 440 110 400 106 360" class="ln" style="stroke:#0F766E"/>
-      <ellipse cx="80" cy="372" rx="16" ry="30" transform="rotate(-24 80 372)" class="ln fas"/>
-      <ellipse cx="146" cy="396" rx="14" ry="28" transform="rotate(48 146 396)" class="ln fas"/>
-      <ellipse cx="106" cy="346" rx="15" ry="30" transform="rotate(6 106 346)" class="ln fas"/>
-      <path d="M80 352v40M146 380l-12 22M106 322v48" class="ln thin" style="stroke:#0F766E"/>
-    </g>
-
-
-    <g id="chair">
-    <!-- chaise -->
-    <rect x="344" y="222" width="112" height="160" rx="24" class="ln fb"/>
-    <path d="M352 546h96M400 532V546" class="ln"/>
-    <circle cx="356" cy="550" r="5" class="ln fw thin"/><circle cx="444" cy="550" r="5" class="ln fw thin"/><circle cx="400" cy="550" r="5" class="ln fw thin"/>
-    </g>
-
-    <!-- personnage -->
-    <g id="seated">
-     <g id="body">
-      <path style="fill:#123F50" d="M368 396h26v136h-26zM406 396h26v136h-26z" class="ln"/>
-      <path d="M362 532h34v10h-38zM404 532h34l4 10h-38z" class="ln fink"/>
-      <rect style="fill:#123F50" x="356" y="396" width="88" height="16" rx="6" class="ln"/>
-      <g class="pose pose-relax"><path d="M354 304Q324 290 332 252L384 228" class="limb-o"/><path d="M354 304Q324 290 332 252L384 228" class="limb-i"/><path d="M446 304Q476 290 468 252L416 228" class="limb-o"/><path d="M446 304Q476 290 468 252L416 228" class="limb-i"/></g>
-      <path d="M344 384L348 318Q350 296 374 292H426Q450 296 452 318L456 384Z" class="ln fp"/>
-      <path d="M386 292L400 308L414 292" class="ln thin"/>
-      <rect x="391" y="268" width="18" height="26" class="ln fw"/>
-      <ellipse cx="373" cy="250" rx="5" ry="8" class="ln fw thin"/>
-      <ellipse cx="427" cy="250" rx="5" ry="8" class="ln fw thin"/>
-      <ellipse cx="400" cy="246" rx="26" ry="30" class="ln fw"/>
-      <path d="M374 242Q370 210 400 210Q430 210 426 242Q420 224 400 226Q380 226 374 242Z" class="fink"/>
-      <g transform="translate(0 6)">
-        <g class="face face-n"><circle cx="390" cy="240" r="2.4" class="fink"/><circle cx="410" cy="240" r="2.4" class="fink"/><path d="M383 231l10 -1M407 230l10 1" class="ln thin"/><path d="M393 256h14" class="ln thin"/></g>
-        <g class="face face-t"><circle cx="390" cy="240" r="2.4" class="fink"/><circle cx="410" cy="240" r="2.4" class="fink"/><path d="M383 230l10 -2M407 228l10 2" class="ln thin"/><ellipse class="talk fink" cx="400" cy="256" rx="5" ry="3"/></g>
-        <g class="face face-s"><path d="M386 241h8M406 241h8" class="ln thin"/><path d="M383 233l10 -5M407 228l10 5" class="ln thin"/><path d="M392 259Q400 252 408 259" class="ln thin"/></g>
-        <g class="face face-c"><path d="M385 242q4 3 8 0M407 242q4 3 8 0" class="ln thin"/><path d="M383 232l10 -3M407 229l10 3" class="ln thin"/><ellipse cx="400" cy="257" rx="4" ry="5" class="ln fw thin"/></g>
-        <g class="face face-h"><path d="M386 242q4 -5 8 0M406 242q4 -5 8 0" class="ln thin"/><path d="M383 229q5 -4 10 -1M407 228q5 -3 10 1" class="ln thin"/><path d="M390 252Q400 264 410 252" class="ln thin"/></g>
-        <g class="face face-u"><circle cx="393" cy="236" r="2.2" class="fink"/><circle cx="413" cy="236" r="2.2" class="fink"/><path d="M383 226l10 -2M407 224l10 2" class="ln thin"/><path d="M395 256q5 2 10 0" class="ln thin"/></g>
-        <g class="face face-r"><circle cx="390" cy="243" r="2.2" class="fink"/><circle cx="410" cy="243" r="2.2" class="fink"/><path d="M383 232l10 1M407 233l10 -1" class="ln thin"/><path d="M394 256h12" class="ln thin"/></g>
-      </g>
-      <g class="pose pose-type"><g class="tapL"><path d="M352 306Q332 336 340 362L378 376" class="limb-o"/><path d="M352 306Q332 336 340 362L378 376" class="limb-i"/></g><g class="tapR"><path d="M448 306Q468 336 460 362L422 376" class="limb-o"/><path d="M448 306Q468 336 460 362L422 376" class="limb-i"/></g></g>
-      <g class="pose pose-phone"><g class="tapL"><path d="M352 306Q332 336 340 362L378 376" class="limb-o"/><path d="M352 306Q332 336 340 362L378 376" class="limb-i"/></g>
-        <path d="M448 306Q472 330 470 352L436 270" class="limb-o"/><path d="M448 306Q472 330 470 352L436 270" class="limb-i"/>
-        <rect x="419" y="234" width="12" height="38" rx="4" class="fink" transform="rotate(-8 425 253)"/>
-        <circle cx="436" cy="266" r="8" class="ln fw"/></g>
-      <g class="pose pose-head"><path d="M352 306Q330 346 346 374L378 240" class="limb-o"/><path d="M352 306Q330 346 346 374L378 240" class="limb-i"/><path d="M448 306Q470 346 454 374L422 240" class="limb-o"/><path d="M448 306Q470 346 454 374L422 240" class="limb-i"/>
-        <circle cx="378" cy="238" r="8" class="ln fw"/><circle cx="422" cy="238" r="8" class="ln fw"/></g>
-      <g class="pose pose-think"><g class="tapL"><path d="M352 306Q332 336 340 362L378 376" class="limb-o"/><path d="M352 306Q332 336 340 362L378 376" class="limb-i"/></g>
-        <path d="M448 306Q470 340 460 372L416 282" class="limb-o"/><path d="M448 306Q470 340 460 372L416 282" class="limb-i"/><circle cx="414" cy="276" r="8" class="ln fw"/></g>
-      <g class="pose pose-drink"><g class="tapL"><path d="M352 306Q332 336 340 362L378 376" class="limb-o"/><path d="M352 306Q332 336 340 362L378 376" class="limb-i"/></g>
-        <path d="M448 306Q474 344 458 356L428 278" class="limb-o"/><path d="M448 306Q474 344 458 356L428 278" class="limb-i"/>
-        <path d="M410 254h18v20a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" class="ln fw thin"/><path d="M428 259h3a5 5 0 0 1 0 10h-3" class="ln thin"/>
-        <circle cx="432" cy="272" r="7" class="ln fw"/></g>
-      <g class="pose pose-stretch"><path d="M352 304Q334 252 354 196" class="limb-o"/><path d="M352 304Q334 252 354 196" class="limb-i"/><path d="M448 304Q466 252 446 196" class="limb-o"/><path d="M448 304Q466 252 446 196" class="limb-i"/>
-        <circle cx="356" cy="190" r="8" class="ln fw"/><circle cx="444" cy="190" r="8" class="ln fw"/></g>
-      <g class="pose pose-phone2"><path d="M352 306Q326 330 330 354L366 272" class="limb-o"/><path d="M352 306Q326 330 330 354L366 272" class="limb-i"/>
-        <rect x="369" y="234" width="12" height="38" rx="4" class="fink" transform="rotate(8 375 253)"/>
-        <circle cx="364" cy="266" r="8" class="ln fw"/>
-        <g class="gesture"><path d="M448 306Q478 318 486 300L500 268" class="limb-o"/><path d="M448 306Q478 318 486 300L500 268" class="limb-i"/><circle cx="502" cy="263" r="8" class="ln fw"/></g></g>
-     </g>
-      <g id="thought">
-        <circle cx="440" cy="214" r="3" class="ln fw thin"/><circle cx="452" cy="200" r="4.5" class="ln fw thin"/>
-        <rect x="458" y="160" width="58" height="30" rx="15" class="ln fw thin"/>
-        <circle class="dot d1 fink" cx="474" cy="175" r="2.6"/><circle class="dot d2 fink" cx="487" cy="175" r="2.6"/><circle class="dot d3 fink" cx="500" cy="175" r="2.6"/>
-      </g>
-      <g id="sigh">
-        <path d="M452 232q12 -6 16 -16" class="ln thin" style="stroke:#94A3B8"/>
-        <rect x="460" y="184" width="70" height="30" rx="15" class="ln fw thin"/>
-        <text x="495" y="204" text-anchor="middle" class="svgt svg-m" data-i18n="svg.sigh">Pfff…</text>
-      </g>
-    </g>
-
-    <!-- bureau -->
-    <polygon id="lampLight" points="556,286 580,310 566,380 462,380" fill="#FDEAC4" opacity=".9"/>
-    <rect x="196" y="380" width="448" height="14" rx="3" class="ln fw"/>
-    <rect x="212" y="394" width="12" height="154" class="ln fw"/>
-    <rect x="520" y="394" width="108" height="154" class="ln fw"/>
-    <path d="M520 446h108M520 498h108M562 418h24M562 470h24M562 522h24" class="ln thin"/>
-
-    <!-- telephone fixe, tasse -->
-    <path d="M214 380l4 -16h40l4 16z" class="ln fw thin"/>
-    <rect id="deskPhone" x="218" y="356" width="40" height="10" rx="5" class="fink"/>
-    <g id="deskMug"><path d="M552 356h18v20a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" class="ln fw thin"/>
-    <path d="M570 361h3a5 5 0 0 1 0 10h-3" class="ln thin"/></g>
-
-    <!-- piles -->
-    <g id="pileA"></g><g id="pileB"></g><g id="pileC"></g>
-    <g id="mail"></g>
-
-    <!-- ordinateur (dos de l'ecran) -->
-    <circle id="glow" cx="400" cy="348" r="46" class="fas"/>
-    <g id="lid">
-      <path style="fill:#CDD6E0" d="M352 380L355 318Q356 311 363 311H437Q444 311 445 318L448 380Z" class="ln"/>
-      <rect id="noteLid" class="night-only" x="420" y="318" width="20" height="20" fill="#FDEAC4" transform="rotate(8 430 328)"/>
-      <g id="lidLogo"><text x="400" y="352" text-anchor="middle" class="svgt" style="font-size:15px;font-weight:750;fill:#164E63;letter-spacing:-.03em">flowka<tspan style="fill:#14B8A6">.</tspan></text></g>
-    </g>
-    <path style="fill:#CBD5E1" d="M334 380H466L470 386H330Z" class="ln thin"/>
-
-    <!-- lecture d'une feuille (devant l'ecran) -->
-    <g class="pose pose-read front">
-      <path d="M352 306Q328 336 344 356L366 340" class="limb-o"/><path d="M352 306Q328 336 344 356L366 340" class="limb-i"/><path d="M448 306Q472 336 456 356L434 340" class="limb-o"/><path d="M448 306Q472 336 456 356L434 340" class="limb-i"/>
-      <g class="readsheet"><rect x="358" y="292" width="84" height="66" rx="2" class="ln fw thin" transform="rotate(-3 400 325)"/>
-      <path d="M368 306h50M368 315h62M368 324h44M368 333h58M368 342h36" class="ln thin" style="stroke-width:1;stroke:#94A3B8" transform="rotate(-3 400 325)"/></g>
-      <circle cx="364" cy="338" r="8" class="ln fw"/><circle cx="436" cy="336" r="8" class="ln fw"/>
-    </g>
-
-    <!-- lampe de bureau, tournee vers le personnage -->
-    <ellipse cx="616" cy="378" rx="22" ry="5" class="ln fw"/>
-    <path d="M616 374L638 318L598 276" class="ln" style="stroke-width:5"/>
-    <path d="M616 374L638 318L598 276" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="638" cy="318" r="5" class="ln fw"/>
-    <polygon points="598,264 612,280 582,312 552,284" class="ln fw"/>
-    <ellipse id="bulb" cx="568" cy="298" rx="15" ry="3.5" transform="rotate(45 568 298)" class="ln fw thin"/>
-
-    <!-- chat -->
-    <g clip-path="url(#sceneClip)"><g id="cat"><g class="cat-flip">
-      <g class="cat-walk">
-        <g class="cleg a"><path d="M-14 -12V0" class="ln" style="stroke-width:4.5"/></g><g class="cleg b"><path d="M-6 -12V0" class="ln" style="stroke-width:4.5"/></g>
-        <g class="cleg b"><path d="M12 -12V0" class="ln" style="stroke-width:4.5"/></g><g class="cleg a"><path d="M19 -12V0" class="ln" style="stroke-width:4.5"/></g>
-        <path class="ctail" d="M-22 -24C-36 -28 -40 -46 -32 -54" style="fill:none;stroke:#0F172A;stroke-width:3.2;stroke-linecap:round"/>
-        <ellipse cx="0" cy="-21" rx="25" ry="11" class="ln fw"/>
-        <path d="M18 -40l2 -12l7 8M30 -42l6 -10l1 11" class="ln fw" style="stroke-width:2"/>
-        <circle cx="28" cy="-34" r="11" class="ln fw"/>
-        <circle cx="33" cy="-35" r="1.6" class="fink"/><path d="M38 -31l1 1" class="ln thin"/>
-      </g>
-      <g class="cat-sit">
-        <path d="M-12 0C-22 4 -30 -2 -26 -10" class="ln" style="fill:none"/>
-        <path d="M-14 0C-18 -22 -10 -38 4 -40C16 -40 18 -22 16 0Z" class="ln fw"/>
-        <path d="M-2 -54l1 -12l8 7M10 -58l7 -9l0 12" class="ln fw" style="stroke-width:2"/>
-        <circle cx="6" cy="-48" r="11" class="ln fw"/>
-        <path d="M2 -48q2 2 4 0M10 -48q2 2 4 0" class="ln thin"/>
-        <path d="M-4 0v-10M8 0v-10" class="ln thin"/>
-      </g>
-    </g></g></g>
-
-    <!-- etiquette finale -->
-    <g id="happyTag">
-      <rect x="305" y="150" width="190" height="36" rx="18" class="fac"/>
-      <text x="400" y="173" text-anchor="middle" class="svgt svg-m" style="fill:#fff" data-i18n="svg.saved">9 h gagnées cette semaine</text>
-    </g>
-  </g>
 
 
   <g id="p1" class="panel">
@@ -409,7 +219,7 @@
     <text x="357" y="146" text-anchor="middle" class="svgt svg-s">L</text><text x="411" y="146" text-anchor="middle" class="svgt svg-s">M</text><text x="465" y="146" text-anchor="middle" class="svgt svg-s">M</text><text x="519" y="146" text-anchor="middle" class="svgt svg-s">J</text><text x="573" y="146" text-anchor="middle" class="svgt svg-s">V</text><text x="627" y="146" text-anchor="middle" class="svgt svg-s">S</text><text x="681" y="146" text-anchor="middle" class="svgt svg-s">D</text><rect x="548" y="162" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="554" y="177" class="svgt" style="font-size:10px;fill:#64748B">1</text><rect x="602" y="162" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="608" y="177" class="svgt" style="font-size:10px;fill:#64748B">2</text><circle cx="642" cy="173" r="4" fill="#DC2626"/><rect x="656" y="162" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="662" y="177" class="svgt" style="font-size:10px;fill:#64748B">3</text><rect x="332" y="208" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="338" y="223" class="svgt" style="font-size:10px;fill:#64748B">4</text><rect x="386" y="208" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="392" y="223" class="svgt" style="font-size:10px;fill:#64748B">5</text><rect x="440" y="208" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="446" y="223" class="svgt" style="font-size:10px;fill:#64748B">6</text><rect x="494" y="208" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="500" y="223" class="svgt" style="font-size:10px;fill:#64748B">7</text><rect x="548" y="208" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="554" y="223" class="svgt" style="font-size:10px;fill:#64748B">8</text><rect x="602" y="208" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="608" y="223" class="svgt" style="font-size:10px;fill:#64748B">9</text><g id="m1" opacity="0"><rect x="602" y="208" width="50" height="42" rx="6" fill="#E4F6F4" stroke="#14B8A6" stroke-width="1.8"/><text x="608" y="223" class="svgt" style="font-size:10px;font-weight:700;fill:#14B8A6">9</text><rect x="616" y="228" width="22" height="14" rx="2" class="ln fw thin"/><path d="M617 229l10 7l10 -7" class="ln thin" style="stroke-width:1"/></g><rect x="656" y="208" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="662" y="223" class="svgt" style="font-size:10px;fill:#64748B">10</text><rect x="332" y="254" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="338" y="269" class="svgt" style="font-size:10px;fill:#64748B">11</text><rect x="386" y="254" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="392" y="269" class="svgt" style="font-size:10px;fill:#64748B">12</text><rect x="440" y="254" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="446" y="269" class="svgt" style="font-size:10px;fill:#64748B">13</text><rect x="494" y="254" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="500" y="269" class="svgt" style="font-size:10px;fill:#64748B">14</text><rect x="548" y="254" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="554" y="269" class="svgt" style="font-size:10px;fill:#64748B">15</text><rect x="602" y="254" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="608" y="269" class="svgt" style="font-size:10px;fill:#64748B">16</text><rect x="656" y="254" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="662" y="269" class="svgt" style="font-size:10px;fill:#64748B">17</text><g id="m2" opacity="0"><rect x="656" y="254" width="50" height="42" rx="6" fill="#E4F6F4" stroke="#14B8A6" stroke-width="1.8"/><text x="662" y="269" class="svgt" style="font-size:10px;font-weight:700;fill:#14B8A6">17</text><rect x="670" y="274" width="22" height="14" rx="2" class="ln fw thin"/><path d="M671 275l10 7l10 -7" class="ln thin" style="stroke-width:1"/></g><rect x="332" y="300" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="338" y="315" class="svgt" style="font-size:10px;fill:#64748B">18</text><rect x="386" y="300" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="392" y="315" class="svgt" style="font-size:10px;fill:#64748B">19</text><g id="m3" opacity="0"><rect x="386" y="300" width="50" height="42" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.8"/><text x="392" y="315" class="svgt" style="font-size:10px;font-weight:700;fill:#15803D">19</text><path d="M400 326l5 5l10 -10" class="ln" style="stroke:#15803D;stroke-width:2"/></g><rect x="440" y="300" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="446" y="315" class="svgt" style="font-size:10px;fill:#64748B">20</text><rect x="494" y="300" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="500" y="315" class="svgt" style="font-size:10px;fill:#64748B">21</text><rect x="548" y="300" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="554" y="315" class="svgt" style="font-size:10px;fill:#64748B">22</text><rect x="602" y="300" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="608" y="315" class="svgt" style="font-size:10px;fill:#64748B">23</text><rect x="656" y="300" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="662" y="315" class="svgt" style="font-size:10px;fill:#64748B">24</text><rect x="332" y="346" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="338" y="361" class="svgt" style="font-size:10px;fill:#64748B">25</text><rect x="386" y="346" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="392" y="361" class="svgt" style="font-size:10px;fill:#64748B">26</text><rect x="440" y="346" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="446" y="361" class="svgt" style="font-size:10px;fill:#64748B">27</text><rect x="494" y="346" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="500" y="361" class="svgt" style="font-size:10px;fill:#64748B">28</text><rect x="548" y="346" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="554" y="361" class="svgt" style="font-size:10px;fill:#64748B">29</text><rect x="602" y="346" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="608" y="361" class="svgt" style="font-size:10px;fill:#64748B">30</text><rect x="656" y="346" width="50" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="662" y="361" class="svgt" style="font-size:10px;fill:#64748B">31</text>
     <text x="330" y="420" class="svgt svg-s" data-i18n="svg.cal">Janvier 2027</text>
   </g>
-</svg>
+</svg></div>
         <div class="dots" id="dots"></div>
       </div>
       <div class="caption" id="caption" aria-hidden="true"></div>

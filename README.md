@@ -42,3 +42,11 @@ Voir [DEPLOIEMENT.md](DEPLOIEMENT.md). Attention : tant que GitHub Pages est act
 - Pour la remplacer : compresser la nouvelle version avec
   `ffmpeg -i source.mp4 -vf "scale=1280:-2,fps=30" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart assets/video/flowka-demo.mp4`,
   puis, si le nom change, mettre à jour `video` dans `assets/config.js`.
+
+## Décor 3D de l'histoire
+
+- Source : `src/scene3d.js` (Three.js 0.188, même décor que la vidéo de démo).
+- Fichier servi : `assets/scene3d.js`, compilé et minifié (environ 160 Ko compressé). Il se charge après la page ; en attendant, ou sans WebGL, l'image `assets/video/scene-poster.jpg` s'affiche.
+- Recompiler après une modification :
+  `npm i three@0.188.0 esbuild` dans un dossier de travail, puis
+  `NODE_PATH=<dossier>/node_modules npx esbuild src/scene3d.js --bundle --minify --format=esm --target=es2020 --outfile=assets/scene3d.js`

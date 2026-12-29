@@ -93,7 +93,11 @@ p { margin: 0 0 1em; }
 .stage-col { position: relative; order: 2; }
 .steps { order: 1; }
 .stage { position: sticky; top: 64px; height: calc(100vh - 64px); display: flex; align-items: center; justify-content: center; }
-.stage svg { width: 100%; height: auto; max-height: calc(100vh - 120px); overflow: visible; }
+.scene-wrap { position: relative; width: 100%; max-width: calc((100vh - 130px) * 1.434); aspect-ratio: 760 / 530; }
+#scene3d { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; background: #EEF4F6 url("video/scene-poster.jpg") center / cover no-repeat; transition: opacity .6s var(--ease), filter .6s; }
+#scene3d canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
+#scene3d.ready canvas { opacity: 1; }
+.scene-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .dots { position: absolute; right: -8px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; }
 .dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: var(--border-strong); cursor: pointer; transition: background .3s, transform .3s; }
 .dots button.on { background: var(--accent); transform: scale(1.35); }
@@ -107,7 +111,7 @@ p { margin: 0 0 1em; }
   .story-grid { display: block; padding: 0; }
   .stage-col { position: sticky; top: 64px; height: calc(100vh - 64px); height: calc(100svh - 64px); z-index: 3; background: var(--bg); display: flex; flex-direction: column; }
   .stage { position: relative; top: 0; height: auto; flex: 1 1 auto; min-height: 0; padding: 4px 8px 0; }
-  .stage svg { max-height: 100%; }
+  .scene-wrap { max-width: 100%; max-height: 100%; }
   .dots { display: none; }
   .caption { display: block; flex: 0 0 auto; padding: 4px 20px 22px; transition: opacity .35s var(--ease); }
   .caption.swap { opacity: 0; }
@@ -147,7 +151,7 @@ p { margin: 0 0 1em; }
 .sighing #body, .sighing .front { animation: sigh 3s ease-in-out infinite; }
 @keyframes sigh { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-5px); } 70% { transform: translateY(3px); } }
 @keyframes pulse { 50% { transform: scale(1.1); opacity: .45; } }
-.dim #room { opacity: .14; filter: blur(1px); }
+.dim #scene3d { opacity: .16; filter: blur(1.5px); }
 
 .pose, .face { opacity: 0; transition: opacity .35s; }
 [data-pose="type"] .pose-type, [data-pose="phone"] .pose-phone, [data-pose="read"] .pose-read, [data-pose="head"] .pose-head, [data-pose="relax"] .pose-relax, [data-pose="think"] .pose-think, [data-pose="phone2"] .pose-phone2, [data-pose="drink"] .pose-drink, [data-pose="stretch"] .pose-stretch { opacity: 1; }

@@ -1,0 +1,272 @@
+/* Flowka - decor de l'histoire en 3D (meme decor que la video de demo).
+ * Vue depuis la chaise : bureau, portable, fenetre, horloge, lampe. Le defilement
+ * fait passer du jour a la nuit, empile les papiers, puis Flowka range tout.
+ * Source : src/scene3d.js. Compile en assets/scene3d.js (voir README). */
+import * as T from 'three';
+import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
+import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
+
+const host = document.getElementById('scene3d');
+if (host) start(host);
+
+function start(host) {
+  // ---------- outils
+  const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), seg = (t, a, b) => cl((t - a) / (b - a)), mix = (a, b, k) => a + (b - a) * k;
+  const io = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, out = k => 1 - Math.pow(1 - k, 4), ins = k => k * k * (3 - 2 * k);
+  let seed = 7; const R = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }, rr = (a, b) => a + R() * (b - a);
+  const col = (a, b, k) => '#' + new T.Color(a).lerp(new T.Color(b), k).getHexString();
+  const INK = '#123F50';
+
+  // ---------- rendu
+  let r;
+  try { r = new T.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+  r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
+  r.setClearColor('#eef4f6', 1);
+  host.appendChild(r.domElement);
+  const sc = new T.Scene(), cam = new T.PerspectiveCamera(44, 1.43, .1, 120);
+  const mats = [];
+  const lm = (w = 2.6, c = INK) => { const m = new LineMaterial({ color: c, linewidth: w }); mats.push(m); return m; };
+  const ink = lm(), thin = lm(1.6);
+  const mat = (c, o = {}) => new T.MeshLambertMaterial({ color: c, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2, ...o });
+  const add = (p, o) => (p.add(o), o);
+  const edges = (g, a = 28, m = ink) => new LineSegments2(new LineSegmentsGeometry().fromEdgesGeometry(new T.EdgesGeometry(g, a)), m);
+  function solid(g, m, { line = ink, angle = 28, p = sc, pos, rot, cast = true } = {}) { const o = new T.Mesh(g, m); o.castShadow = cast; o.receiveShadow = true; if (line) o.add(edges(g, angle, line)); if (pos) o.position.set(...pos); if (rot) o.rotation.set(...rot); p.add(o); return o; }
+  const box = (w, h, d, c, o) => solid(new T.BoxGeometry(w, h, d), mat(c), o);
+
+  // lumieres
+  const hemi = add(sc, new T.HemisphereLight('#ffffff', '#e7eef1', 2.2));
+  const sun = add(sc, new T.DirectionalLight('#fff3dc', 1.3)); sc.add(sun.target); sun.position.set(-9, 17, 12); sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 13, bottom: -10, far: 50 }); sun.shadow.radius = 4; sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
+  const lamp = add(sc, new T.SpotLight('#ffd58a', 0, 40, .62, .55, 0)); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -.0006; lamp.shadow.normalBias = .03; lamp.shadow.radius = 5;
+
+  // ---------- textures dessinees
+  const C = (w, h, f, s = 2) => { const c = document.createElement('canvas'); c.width = w * s; c.height = h * s; const x = c.getContext('2d'); x.scale(s, s); f(x, w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; t.c = x; return t; };
+  const tx = (x, s, px, py, sz, w = 400, c = '#0F172A', al = 'left') => { x.font = `${w} ${sz}px Inter, system-ui, sans-serif`; x.fillStyle = c; x.textAlign = al; x.fillText(s, px, py); };
+  const bar = (x, a, b, w, h, c = '#d5dfe4') => { x.fillStyle = c; x.beginPath(); x.roundRect(a, b, w, h, h / 2); x.fill(); };
+  function docTex(kind, who, num, total, accent = '#164E63') {
+    return C(420, 594, (x, w, h) => {
+      x.fillStyle = '#fff'; x.fillRect(0, 0, w, h);
+      tx(x, who, 34, 58, 17, 700, '#164E63'); bar(x, 34, 72, 120, 7); bar(x, 34, 86, 90, 7);
+      tx(x, kind, w - 34, 64, kind.length > 9 ? 25 : 34, 800, accent, 'right'); tx(x, num, w - 34, 88, 13, 500, '#475569', 'right');
+      bar(x, 34, 140, 64, 7, '#aebfc7'); bar(x, 34, 156, 130, 7); bar(x, 34, 172, 104, 7); bar(x, w - 164, 140, 130, 7); bar(x, w - 134, 156, 100, 7);
+      x.fillStyle = '#E3EDF1'; x.fillRect(34, 212, w - 68, 28);
+      for (let i = 0; i < 6; i++) { const y = 262 + i * 32; bar(x, 44, y, 110 + ((i * 67 + num.length * 31) % 90), 7); bar(x, 250, y, 34, 7); bar(x, w - 94, y, 50, 7, '#aebfc7'); x.fillStyle = '#E2E8F0'; x.fillRect(34, y + 18, w - 68, 1.5); }
+      tx(x, 'Total', w - 170, 498, 16, 700, '#0F172A', 'right'); tx(x, total, w - 34, 498, 20, 800, '#0F172A', 'right');
+    }, 1);
+  }
+  const docs = [docTex('FACTURE', 'Garrigue Matériaux', 'N° F-20418', '2 340,00 €'), docTex('DEVIS', 'Vidal Rénovation', 'N° D-0112', '7 815,60 €', '#0F766E'), docTex('BON DE LIVRAISON', 'Sud Carrelage', 'N° BL-3057', '48 m²'), docTex('RELANCE', 'Vidal Rénovation', '3e rappel', '3 996,00 €', '#B45309'), docTex('FACTURE', 'Électro Huveaune', 'N° 7731', '418,90 €'), docTex('DEVIS', 'Vidal Rénovation', 'N° D-0113', '12 480,00 €', '#0F766E'), docTex('PLANNING', 'Vidal Rénovation', 'Semaine 52', 'à refaire', '#B45309')];
+  const env = C(440, 220, (x, w, h) => { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.strokeStyle = INK; x.lineWidth = 3; x.beginPath(); x.moveTo(0, 0); x.lineTo(w / 2, h * .56); x.lineTo(w, 0); x.stroke(); }, 1);
+  const side = C(256, 64, (x, w, h) => { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.fillStyle = '#b9c9d0'; for (let y = 7; y < h; y += 9) x.fillRect((y * 37) % 23, y, w - (y * 53) % 31, 1.6); }, 1);
+
+  // ---------- piece
+  const wall = new T.Mesh(new T.PlaneGeometry(70, 40), mat('#eef4f6')); wall.position.set(0, 6, -7); wall.receiveShadow = true; sc.add(wall);
+  // fenetre et ciel
+  const sky = C(900, 640, () => {}, 1); const win = new T.Group(); win.position.set(.5, 5.5, -6.95); sc.add(win);
+  const WX = 8.4, WY = 5.9; win.add(new T.Mesh(new T.PlaneGeometry(WX, WY), new T.MeshBasicMaterial({ map: sky })));
+  const bl = [[0, 130, 210], [130, 100, 280], [230, 150, 180], [380, 90, 250], [470, 130, 160], [600, 110, 230], [710, 90, 300], [800, 100, 200]];
+  let birdsT = 0;
+  function drawSky(n) {
+    const x = sky.c, w = 900, h = 640;
+    x.fillStyle = n < .5 ? col('#FDEAC4', '#e9a77c', n * 2) : col('#e9a77c', '#15384a', (n - .5) * 2); x.fillRect(0, 0, w, h);
+    x.fillStyle = '#F3C263'; x.strokeStyle = INK; x.lineWidth = 4; x.beginPath(); x.arc(650, mix(210, 700, ins(cl(n * 1.5))), 62, 0, 7); x.fill(); x.stroke();
+    x.globalAlpha = cl((n - .7) * 4); x.fillStyle = '#fff';
+    for (const [a, b] of [[90, 80], [210, 150], [330, 60], [520, 110], [700, 70], [820, 170], [600, 210], [420, 190]]) { x.beginPath(); x.arc(a, b, 3.2, 0, 7); x.fill(); }
+    x.beginPath(); x.arc(190, 120, 34, 0, 7); x.fillStyle = '#FDF1DC'; x.fill(); x.globalAlpha = 1;
+    // oiseaux le jour
+    if (n < .45) {
+      x.globalAlpha = 1 - n / .45; x.fillStyle = '#334155';
+      const base = (birdsT * 38) % 1300 - 200;
+      [[0, 0], [-34, 14], [-62, -8]].forEach(([dx, dy], k) => {
+        const bx = base + dx, by = 170 + dy + Math.sin(birdsT * 1.3 + k) * 8, f = Math.sin(birdsT * 9 + k * 1.7);
+        x.beginPath(); x.moveTo(bx - 14, by - 7 * f); x.quadraticCurveTo(bx - 6, by - 4 * f - 2, bx, by); x.quadraticCurveTo(bx + 6, by - 4 * f - 2, bx + 14, by - 7 * f); x.quadraticCurveTo(bx + 6, by - 1, bx, by + 2.5); x.quadraticCurveTo(bx - 6, by - 1, bx - 14, by - 7 * f); x.fill();
+      });
+      x.globalAlpha = 1;
+    }
+    bl.forEach(([a, bw, bh], i) => {
+      x.fillStyle = col(i % 2 ? '#dfe9ed' : '#cbd9df', '#0f2c3b', n); x.beginPath(); x.rect(a, h - bh, bw, bh + 9); x.fill(); x.lineWidth = 3.4; x.strokeStyle = INK; x.stroke();
+      for (let u = 0; u < 3; u++) for (let v = 0; v < Math.floor(bh / 52); v++) { const on = ((i * 7 + u * 3 + v * 5) % 4) < 2; x.fillStyle = on ? col('#f8fafc', '#F3C263', cl(n * 1.6 - .5)) : col('#f8fafc', '#1c4455', n); x.fillRect(a + bw * (.17 + u * .27), h - bh + 20 + v * 50, bw * .14, 22); }
+    });
+    sky.needsUpdate = true;
+  }
+  for (const [w, h, x, y] of [[WX + .5, .26, 0, WY / 2], [WX + .5, .26, 0, -WY / 2], [.26, WY - .1, -WX / 2, 0], [.26, WY - .1, WX / 2, 0], [.2, WY - .1, 0, 0]]) box(w, h, w > 1 ? .42 : .26, '#ffffff', { p: win, pos: [x, y, .12] });
+  box(WX + 1.3, .22, .9, '#ffffff', { p: win, pos: [0, -WY / 2 - .24, .35] });
+  // horloge
+  const CK = [-6.9, 7.1, -6.8]; const clock = new T.Group(); clock.position.set(...CK); sc.add(clock);
+  const disc = (r1, h, c, z, o = {}) => solid(new T.CylinderGeometry(r1, r1, h, 64), mat(c), { p: clock, pos: [0, 0, z], rot: [Math.PI / 2, 0, 0], ...o });
+  disc(1.32, .3, '#164E63', .1); disc(1.14, .06, '#ffffff', .26, { cast: false });
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, l = i % 3 ? .12 : .24; const m = new T.Mesh(new T.BoxGeometry(i % 3 ? .035 : .06, l, .02), new T.MeshBasicMaterial({ color: INK })); m.position.set(Math.sin(a) * (1.02 - l / 2), Math.cos(a) * (1.02 - l / 2), .31); m.rotation.z = -a; clock.add(m); }
+  const hand = (w, l, c, z) => { const g = new T.Group(); const s = new T.Shape(); s.absarc(0, 0, w / 2, Math.PI, 0, false); s.absarc(0, l, w / 2, 0, Math.PI, false); g.add(new T.Mesh(new T.ShapeGeometry(s, 12), new T.MeshBasicMaterial({ color: c }))); g.position.z = z; clock.add(g); return g; };
+  const hh = hand(.11, .55, INK, .33), mh = hand(.08, .82, INK, .35), sh = hand(.032, .9, '#14B8A6', .37);
+  { const m = new T.Mesh(new T.CircleGeometry(.085, 24), new T.MeshBasicMaterial({ color: '#14B8A6' })); m.position.z = .39; clock.add(m); }
+  // etagere
+  box(4.4, .2, 1.1, '#ffffff', { pos: [8.3, 6.2, -6.4] });
+  [['#164E63', 1.7, .42], ['#ffffff', 1.5, .36], ['#14B8A6', 1.62, .3], ['#dbe6ea', 1.4, .46], ['#ffffff', 1.66, .34]].reduce((x, [c, h, w]) => (box(w, h, .85, c, { pos: [x + w / 2, 6.3 + h / 2, -6.4], line: thin }), x + w + .03), 6.7);
+  // plante
+  { const pot = solid(new T.CylinderGeometry(.75, .6, 1.4, 40), mat('#ffffff'), { pos: [-8.4, .7, 1.0], angle: 40 });
+    const lf = mat('#9fded5');
+    [[-.5, 2.4, .2, .5], [.45, 2.7, -.1, -.45], [0, 3.1, 0, 0], [-.2, 2.0, .5, .9], [.4, 2.1, .4, -.9]].forEach(([dx, y, dz, rz]) => solid(new T.SphereGeometry(.42, 20, 12), lf, { pos: [-8.4 + dx, y, 1.0 + dz], rot: [0, 0, rz], line: thin }).scale.set(.7, 1.7, .35));
+  }
+  // bureau
+  box(23, .42, 8.6, '#dde8ec', { pos: [0, -.21, .4] });
+  // portable
+  const lap = new T.Group(); lap.position.set(0, 0, 2.1); sc.add(lap); box(4, .16, 2.6, '#cbd9df', { p: lap, pos: [0, .09, 0] });
+  const keys = C(400, 240, (x, w, h) => { x.fillStyle = '#e8eff2'; x.fillRect(0, 0, w, h); x.fillStyle = '#164E63'; for (let j = 0; j < 4; j++) for (let i = 0; i < 12; i++) { x.beginPath(); x.roundRect(20 + i * 30.3, 18 + j * 31, 25, 25, 5); x.fill(); } x.fillStyle = '#cbd9df'; x.beginPath(); x.roundRect(140, 155, 120, 70, 8); x.fill(); }, 1);
+  { const k = new T.Mesh(new T.PlaneGeometry(3.7, 2.3), new T.MeshLambertMaterial({ map: keys })); k.rotation.x = -Math.PI / 2; k.position.y = .176; k.receiveShadow = true; lap.add(k); }
+  const lid = new T.Group(); lid.position.set(0, .16, -1.28); lid.rotation.x = -.3; lap.add(lid); box(4, 2.6, .12, '#164E63', { p: lid, pos: [0, 1.3, -.06] });
+  const scr = C(760, 480, () => {}, 1); const sm = new T.Mesh(new T.PlaneGeometry(3.78, 2.38), new T.MeshBasicMaterial({ map: scr })); sm.position.set(0, 1.3, .012); lid.add(sm);
+  const RowsD = ['Garrigue Matériaux|F-20418|2 340,00', 'Sud Carrelage|F-1187|1 195,20', 'Électro Huveaune|7731|418,90', 'Prado Peinture|FA-0932|864,00', 'Calanques Bois|22-618|3 120,50', 'Garrigue Matériaux|F-20431|259,00', 'Sud Carrelage|F-1192|67,20', 'Électro Huveaune|7758|1 903,68', 'Prado Peinture|FA-0947|540,00', 'Calanques Bois|22-640|712,30'];
+  function drawSheet(typed, blink) {
+    const x = scr.c, w = 760, h = 480; x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.fillStyle = '#164E63'; x.fillRect(0, 0, w, 44); tx(x, 'achats_decembre.xls', 22, 30, 19, 600, '#fff');
+    x.fillStyle = '#E3EDF1'; x.fillRect(0, 44, w, 34); tx(x, 'Fournisseur', 50, 67, 16, 600, '#475569'); tx(x, 'Numéro', 390, 67, 16, 600, '#475569'); tx(x, 'Montant', w - 24, 67, 16, 600, '#475569', 'right');
+    let k = typed;
+    for (let i = 0; i < 10; i++) {
+      const y = 78 + i * 40; x.fillStyle = '#E2E8F0'; x.fillRect(0, y + 39, w, 1.5); x.fillRect(38, y, 1.5, 40); x.fillRect(374, y, 1.5, 40); x.fillRect(560, y, 1.5, 40); tx(x, String(i + 2), 19, y + 26, 14, 500, '#94a3b8', 'center');
+      RowsD[i].split('|').forEach((v, j) => {
+        const n2 = cl(Math.floor(k), 0, v.length), act = k >= 0 && k < v.length, px = [50, 386, w - 24][j];
+        tx(x, v.slice(0, n2), px, y + 27, 18, 500, '#0F172A', j == 2 ? 'right' : 'left');
+        if (act) { x.strokeStyle = '#0F766E'; x.lineWidth = 3; x.strokeRect([39, 375, 561][j], y + 1, [335, 185, 198][j], 37); if (blink) { x.fillStyle = '#0F172A'; const tw = x.measureText(v.slice(0, n2)).width; x.fillRect(j == 2 ? px + 3 : px + tw + 2, y + 10, 2, 21); } }
+        k -= v.length + 2;
+      });
+    }
+    scr.needsUpdate = true;
+  }
+  function drawFlowka(k) {
+    const x = scr.c, w = 760, h = 480; x.fillStyle = '#F8FAFC'; x.fillRect(0, 0, w, h);
+    x.fillStyle = '#164E63'; x.fillRect(0, 0, 170, h); tx(x, 'flowka', 24, 44, 26, 750, '#fff'); tx(x, '.', 104, 44, 26, 750, '#14B8A6');
+    ['Accueil', 'Documents', 'Devis', 'Planning', 'Relances'].forEach((s, i) => { if (i == 1) { x.fillStyle = 'rgba(255,255,255,.12)'; x.beginPath(); x.roundRect(12, 78 + i * 40, 146, 32, 8); x.fill(); } tx(x, s, 26, 100 + i * 40, 15, 500, i == 1 ? '#fff' : '#C5DCE4'); });
+    tx(x, 'À traiter', 196, 50, 22, 700, '#0F172A');
+    const rows = ['Garrigue Matériaux · F-20418', 'Sud Carrelage · F-1187', 'Électro Huveaune · 7731', 'Prado Peinture · FA-0932', 'Calanques Bois · 22-618', 'Devis Mme Martin'];
+    rows.forEach((s, i) => {
+      const y = 80 + i * 62, done = k > (i + 1) / (rows.length + 1);
+      x.fillStyle = '#fff'; x.strokeStyle = '#E2E8F0'; x.lineWidth = 1.5; x.beginPath(); x.roundRect(196, y, w - 222, 48, 10); x.fill(); x.stroke();
+      tx(x, s, 216, y + 30, 16, 550, '#0F172A');
+      x.fillStyle = done ? '#DCFCE7' : '#E3EDF1'; x.beginPath(); x.roundRect(w - 150, y + 12, 112, 24, 12); x.fill();
+      tx(x, done ? 'Enregistré' : 'En cours…', w - 94, y + 29, 13, 650, done ? '#15803D' : '#475569', 'center');
+    });
+    scr.needsUpdate = true;
+  }
+  // tasse
+  const mug = new T.Group(); mug.position.set(3.0, 0, 3.45); sc.add(mug);
+  solid(new T.CylinderGeometry(.42, .38, .9, 40), mat('#ffffff'), { p: mug, pos: [0, .45, 0], angle: 40 });
+  solid(new T.TorusGeometry(.24, .065, 10, 24, Math.PI * 1.1), mat('#ffffff'), { p: mug, pos: [.4, .46, 0], rot: [0, 0, -Math.PI * .55], line: null });
+  { const m = new T.Mesh(new T.CircleGeometry(.36, 32), mat('#5b4636')); m.rotation.x = -Math.PI / 2; m.position.y = .905; m.material.polygonOffset = false; mug.add(m); }
+  // lampe
+  const LB = [7.6, 0, 1.1]; solid(new T.CylinderGeometry(.85, .95, .2, 40), mat('#164E63'), { pos: [LB[0], .1, LB[2]], angle: 40 });
+  const rod = (a, b, rad = .09, c = '#164E63') => { const A = new T.Vector3(...a), B = new T.Vector3(...b), d = B.clone().sub(A); const m = solid(new T.CylinderGeometry(rad, rad, d.length(), 12), mat(c), { line: null }); m.position.copy(A).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); return m; };
+  const j1 = [LB[0], .2, LB[2]], j2 = [8.5, 3.5, .7], j3 = [5.7, 6.1, 1.5]; rod(j1, j2); rod(j2, j3); for (const j of [j2, j3]) solid(new T.SphereGeometry(.17, 16, 12), mat('#14B8A6'), { line: null, pos: j });
+  const head = new T.Group(); head.position.set(...j3); sc.add(head); const tgt = new T.Vector3(.4, 0, 1.2);
+  head.quaternion.setFromUnitVectors(new T.Vector3(0, -1, 0), tgt.clone().sub(head.position).normalize());
+  solid(new T.CylinderGeometry(.24, .92, 1.15, 40, 1, true), mat('#164E63', { side: T.DoubleSide }), { p: head, pos: [0, -.55, 0], angle: 40, cast: false });
+  const bulb = new T.Mesh(new T.SphereGeometry(.36, 24, 12), new T.MeshBasicMaterial({ color: '#fff' })); bulb.position.y = -.85; head.add(bulb);
+  lamp.position.copy(head.position).add(tgt.clone().sub(head.position).normalize().multiplyScalar(1.3)); lamp.target.position.copy(tgt); sc.add(lamp.target);
+
+  // ---------- papiers
+  const PW = 2.1, PH = 2.97;
+  function item(type, i) {
+    const g = new T.Group(); let th;
+    if (type == 'bundle') {
+      th = rr(.42, .95); const m = new T.MeshLambertMaterial({ map: side, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2 }), top = new T.MeshLambertMaterial({ map: docs[i % 7], polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2 });
+      const geo = new T.BoxGeometry(PW, th, PH); const b = new T.Mesh(geo, [m, m, top, m, m, m]); b.position.y = th / 2; b.castShadow = b.receiveShadow = true; b.add(edges(geo, 28, ink)); g.add(b);
+    } else if (type == 'folder') {
+      th = rr(.4, .62); const c = ['#164E63', '#14B8A6', '#F3C263', '#dbe6ea'][i % 4];
+      box(PW + .25, .07, PH + .2, c, { p: g, pos: [0, .035, 0], line: thin }); box(PW + .25, .07, PH + .2, c, { p: g, pos: [0, th - .035, 0], line: thin });
+      const geo = new T.BoxGeometry(PW, th - .14, PH); const b = new T.Mesh(geo, new T.MeshLambertMaterial({ map: side })); b.position.y = th / 2; b.castShadow = b.receiveShadow = true; b.add(edges(geo, 28, thin)); g.add(b);
+    } else if (type == 'binder') {
+      th = .85; box(PW + .4, th, PH, ['#164E63', '#e3edf1', '#0F766E'][i % 3], { p: g, pos: [0, th / 2, 0] }); box(.9, .42, .03, '#ffffff', { p: g, pos: [0, th / 2, PH / 2 + .02], line: thin });
+    } else {
+      th = .09; const geo = new T.BoxGeometry(2.3, th, 1.2); const m = mat('#ffffff'); const b = new T.Mesh(geo, [m, m, new T.MeshLambertMaterial({ map: env }), m, m, m]); b.position.y = th / 2; b.castShadow = b.receiveShadow = true; b.add(edges(geo, 28, thin)); g.add(b);
+    }
+    g.visible = false; sc.add(g); return { g, th };
+  }
+  const stacks = [[-2.75, -1.9], [.05, -2.2], [2.85, -1.8], [-5.6, -1.3], [5.65, -2.3], [-4.6, 1.7], [-8.2, -.2]].map(([x, z], k) => ({ x, z, h: 0, yaw: rr(-.08, .08), k }));
+  const items = [], NI = 56, order = [0, 2, 1, 3, 5, 4, 0, 1, 2, 6, 3, 1, 0, 2, 4, 5];
+  for (let i = 0; i < NI; i++) {
+    const s = stacks[order[i % order.length]]; if ((s.k == 5 || s.k == 6) && s.h > 4.2) continue;
+    const ty = ['bundle', 'bundle', 'folder', 'bundle', 'binder', 'env'][Math.floor(R() * 6)]; const it = item(ty, i);
+    Object.assign(it, { y: s.h, x: s.x + rr(-.16, .16), z: s.z + rr(-.14, .14), yaw: s.yaw + rr(-.16, .16) + (ty == 'env' ? rr(-.4, .4) : 0), tx: rr(-.5, .5), tz: rr(-.6, .6), tyw: rr(-1.2, 1.2), fx: rr(-1, 1) });
+    s.h += it.th; items.push(it);
+  }
+
+  // ---------- camera
+  const V = (a, b, c) => new T.Vector3(a, b, c);
+  const shots = [ // [progression, position, cible]
+    [0, V(.2, 6.3, 14.6), V(0, 3.4, -3)],
+    [1, V(0, 6.6, 13.2), V(0, 3.0, -3)],
+    [2, V(.1, 5.2, 12.2), V(0, 3.45, -3)],
+    [3, V(0, 6.0, 13.0), V(0, 3.2, -3)],
+    [7, V(0, 6.0, 13.0), V(0, 3.2, -3)],
+    [8, V(-2.2, 4.8, 11.6), V(.3, 3.6, -2)]
+  ];
+  const tmpP = V(0, 0, 0), tmpL = V(0, 0, 0);
+  function camera(g) {
+    let i = 0; while (i < shots.length - 2 && g > shots[i + 1][0]) i++;
+    const [a, pa, la] = shots[i], [b, pb, lb] = shots[i + 1], k = io(cl((g - a) / (b - a)));
+    tmpP.copy(pa).lerp(pb, k); tmpL.copy(la).lerp(lb, k);
+    cam.position.copy(tmpP); cam.lookAt(tmpL);
+  }
+
+  // ---------- etat pilote par le defilement
+  let S = { i: 0, t: 0 }, dirty = true, lastScreen = '';
+  function apply(now) {
+    const { i, t } = S;
+    let night = .12, pile = 0, gone = 0, minutes = 18 * 60, lampOn = 0, screen = 'sheet', typed = 30 + t * 60, lidK = 0, fk = 1;
+    if (i === 0) { minutes = 18 * 60 + 6 * t; }
+    else if (i === 1) { night = mix(.12, 1, ins(seg(t, 0, .85))); pile = t; minutes = mix(18 * 60 + 10, 22 * 60 + 47, t); lampOn = ins(seg(t, .3, .4)); typed = 90 + t * 200; }
+    else if (i === 2) { night = mix(1, .1, ins(seg(t, .25, .9))); pile = 1; gone = seg(t, .1, .7); minutes = mix(22 * 60 + 47, 40 * 60 + 40, io(seg(t, .2, .9))); lampOn = 1 - seg(t, .5, .7); screen = 'flowka'; fk = seg(t, .3, 1); }
+    else if (i <= 6) { night = .1; pile = 0; minutes = 16 * 60 + 40 + (i - 3) * 12 + t * 10; screen = 'flowka'; }
+    else { night = .3; pile = 0; minutes = 17 * 60 + 30; screen = 'flowka'; lidK = io(seg(t, .3, .75)); }
+    // horloge
+    hh.rotation.z = -minutes / 720 * Math.PI * 2; mh.rotation.z = -minutes / 60 * Math.PI * 2;
+    const secs = Math.floor(now / 1000); sh.rotation.z = -secs * Math.PI / 30;
+    // ambiance
+    hemi.intensity = mix(2.75, .95, night) + .55 * Math.sin(Math.PI * night);
+    hemi.color.set(night < .45 ? col('#ffffff', '#ffdcbc', night / .45) : col('#ffdcbc', '#4f93b5', (night - .45) / .55));
+    hemi.groundColor.set(col('#e7eef1', '#2c5a70', night)); sun.intensity = mix(1.15, .12, night);
+    lamp.intensity = lampOn * mix(1.2, 4.6, night); bulb.material.color.set(lampOn > .5 ? '#ffe7ae' : '#ffffff');
+    r.setClearColor(col('#eef4f6', '#28485a', night * .6), 1);
+    drawSky(night);
+    // ecran
+    const blink = Math.floor(now / 500) % 2 === 0, key = screen + Math.floor(typed) + blink + Math.round(fk * 20);
+    if (key !== lastScreen) { lastScreen = key; screen === 'sheet' ? drawSheet(typed, blink) : drawFlowka(fk); }
+    lid.rotation.x = mix(-.3, Math.PI / 2 - .02, lidK);
+    // papiers : chute a l'arrivee, envol quand Flowka arrive
+    const shown = Math.floor(pile * items.length + .001);
+    let moving = false;
+    items.forEach((it, n) => {
+      const due = n < shown, away = cl(gone * 1.6 - (n / items.length) * .6);
+      if (!due) { it.t0 = 0; it.g.visible = false; return; }
+      if (!it.t0) it.t0 = now;
+      const u = cl((now - it.t0) / 520); if (u < 1) moving = true;
+      it.g.visible = away < 1;
+      if (!it.g.visible) return;
+      const f = 1 - u * u, a = ins(away), bounce = u >= 1 ? 0 : 0;
+      it.g.position.set(mix(it.x, it.fx * .5, a), it.y + f * 6 + a * 7 + bounce, mix(it.z, 2.1, a));
+      it.g.rotation.set(it.tx * f, it.yaw + it.tyw * (f + a), it.tz * f);
+      it.g.scale.setScalar(1 - a * .85);
+    });
+    if (moving) dirty = true;
+    camera(i + t);
+  }
+
+  // ---------- taille et boucle
+  function resize() {
+    const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+    r.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 1.2 ? 52 : 44; cam.updateProjectionMatrix();
+    const px = r.getPixelRatio(); mats.forEach(m => m.resolution.set(w * px, h * px)); dirty = true;
+  }
+  new ResizeObserver(resize).observe(host); resize();
+  let visible = true, last = 0;
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) loop(); }, { rootMargin: '100px' }).observe(host);
+  const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop(now) {
+    if (!visible) return;
+    now = now || performance.now();
+    if (dirty || now - last > (still ? 1000 : (S.i === 0 || S.i === 7 ? 33 : 500))) { dirty = false; birdsT = now / 1000; apply(now); r.render(sc, cam); last = now; host.classList.add('ready'); }
+    requestAnimationFrame(loop);
+  }
+  window.FlowkaScene = { set(i, t) { if (i !== S.i || Math.abs(t - S.t) > .001) { S = { i, t }; dirty = true; } } };
+  document.dispatchEvent(new Event('flowka:scene'));
+  requestAnimationFrame(loop);
+}
