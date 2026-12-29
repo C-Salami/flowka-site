@@ -93,7 +93,7 @@ function start(host) {
   for (const [w, h, x, y] of [[WX + .5, .26, 0, WY / 2], [WX + .5, .26, 0, -WY / 2], [.26, WY - .1, -WX / 2, 0], [.26, WY - .1, WX / 2, 0], [.2, WY - .1, 0, 0]]) box(w, h, w > 1 ? .42 : .26, '#ffffff', { p: win, pos: [x, y, .12] });
   box(WX + 1.3, .22, .9, '#ffffff', { p: win, pos: [0, -WY / 2 - .24, .35] });
   // horloge
-  const CK = [-6.9, 7.1, -6.8]; const clock = new T.Group(); clock.position.set(...CK); sc.add(clock);
+  const CK = [-6.9, 7.1, -6.8], CKW = [6.1, 9.9, -6.8]; const clock = new T.Group(); clock.position.set(...CK); sc.add(clock);
   const disc = (r1, h, c, z, o = {}) => solid(new T.CylinderGeometry(r1, r1, h, 64), mat(c), { p: clock, pos: [0, 0, z], rot: [Math.PI / 2, 0, 0], ...o });
   disc(1.32, .3, '#164E63', .1); disc(1.14, .06, '#ffffff', .26, { cast: false });
   for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, l = i % 3 ? .12 : .24; const m = new T.Mesh(new T.BoxGeometry(i % 3 ? .035 : .06, l, .02), new T.MeshBasicMaterial({ color: INK })); m.position.set(Math.sin(a) * (1.02 - l / 2), Math.cos(a) * (1.02 - l / 2), .31); m.rotation.z = -a; clock.add(m); }
@@ -109,7 +109,7 @@ function start(host) {
     [[-.5, 2.4, .2, .5], [.45, 2.7, -.1, -.45], [0, 3.1, 0, 0], [-.2, 2.0, .5, .9], [.4, 2.1, .4, -.9]].forEach(([dx, y, dz, rz]) => solid(new T.SphereGeometry(.42, 20, 12), lf, { pos: [-8.4 + dx, y, 1.0 + dz], rot: [0, 0, rz], line: thin }).scale.set(.7, 1.7, .35));
   }
   // bureau
-  box(23, .42, 8.6, '#dde8ec', { pos: [0, -.21, .4] });
+  box(64, .42, 8.6, '#dde8ec', { pos: [0, -.21, .4] });
   // portable
   const lap = new T.Group(); lap.position.set(0, 0, 2.1); sc.add(lap); box(4, .16, 2.6, '#cbd9df', { p: lap, pos: [0, .09, 0] });
   const keys = C(400, 240, (x, w, h) => { x.fillStyle = '#e8eff2'; x.fillRect(0, 0, w, h); x.fillStyle = '#164E63'; for (let j = 0; j < 4; j++) for (let i = 0; i < 12; i++) { x.beginPath(); x.roundRect(20 + i * 30.3, 18 + j * 31, 25, 25, 5); x.fill(); } x.fillStyle = '#cbd9df'; x.beginPath(); x.roundRect(140, 155, 120, 70, 8); x.fill(); }, 1);
@@ -162,6 +162,39 @@ function start(host) {
   const bulb = new T.Mesh(new T.SphereGeometry(.36, 24, 12), new T.MeshBasicMaterial({ color: '#fff' })); bulb.position.y = -.85; head.add(bulb);
   lamp.position.copy(head.position).add(tgt.clone().sub(head.position).normalize().multiplyScalar(1.3)); lamp.target.position.copy(tgt); sc.add(lamp.target);
 
+
+  // ---------- suite de la piece, a gauche (visible sur grand ecran)
+  { const D = new T.Group(); D.position.set(-17.5, 0, -6.9); sc.add(D);
+    const glass = new T.Mesh(new T.PlaneGeometry(6.4, 10.6), mat('#d7e6ec')); glass.position.set(0, 5.3, .02); glass.receiveShadow = true; D.add(glass);
+    // couloir derriere la vitre : bandes claires et lumieres du plafond
+    const cor = C(320, 530, (x, w, h) => { x.fillStyle = '#e4eef2'; x.fillRect(0, 0, w, h); x.fillStyle = '#d3e2e8'; x.beginPath(); x.moveTo(0, h); x.lineTo(w * .32, h * .55); x.lineTo(w * .68, h * .55); x.lineTo(w, h); x.fill();
+      x.fillStyle = '#c6d8df'; x.fillRect(w * .32, h * .22, w * .36, h * .33); x.fillStyle = '#f7fbfc'; for (let k = 0; k < 3; k++) { const y = 26 + k * 34, a = 40 + k * 26; x.fillRect(w / 2 - (w * .5 - a) / 1, y, (w * .5 - a) * 2, 6 - k); }
+      x.strokeStyle = '#b8ccd4'; x.lineWidth = 2; x.beginPath(); x.moveTo(w * .32, h * .22); x.lineTo(0, 0); x.moveTo(w * .68, h * .22); x.lineTo(w, 0); x.stroke(); }, 1);
+    const cm = new T.Mesh(new T.PlaneGeometry(2.7, 8.4), new T.MeshLambertMaterial({ map: cor, transparent: true, opacity: .55 })); cm.position.set(-1.45, 4.4, .04); D.add(cm);
+    const fr = (w, h, x, y) => box(w, h, .3, '#ffffff', { p: D, pos: [x, y, .15], line: thin });
+    fr(6.8, .28, 0, 10.6); fr(.28, 10.6, -3.3, 5.3); fr(.28, 10.6, 3.3, 5.3); fr(.2, 10.4, -.05, 5.2); fr(3.2, .16, 1.6, 6.4);
+    box(.12, 1.1, .2, '#164E63', { p: D, pos: [-.45, 4.6, .36], line: null });
+    // bandeau depoli
+    const band = new T.Mesh(new T.PlaneGeometry(6.2, .5), mat('#ffffff')); band.position.set(0, 4.9, .05); D.add(band);
+  }
+  // porte-manteau
+  { const P = new T.Group(); P.position.set(-13.4, 0, -5.4); sc.add(P);
+    solid(new T.CylinderGeometry(.09, .12, 10.4, 12), mat('#164E63'), { p: P, pos: [0, 3.6, 0], line: null });
+    solid(new T.SphereGeometry(.2, 16, 10), mat('#14B8A6'), { p: P, pos: [0, 8.9, 0], line: null });
+    for (const a of [0, 2.1, 4.2]) { const h = solid(new T.CylinderGeometry(.05, .05, .9, 8), mat('#164E63'), { p: P, line: null }); h.position.set(Math.cos(a) * .35, 8.35, Math.sin(a) * .35); h.rotation.set(Math.sin(a) * .9, 0, -Math.cos(a) * .9); }
+    const coat = new T.Shape(); coat.moveTo(-.55, 0); coat.lineTo(.55, 0); coat.lineTo(.95, -3.6); coat.lineTo(.75, -4.3); coat.lineTo(-.85, -4.3); coat.lineTo(-1, -3.6); coat.closePath();
+    const cg = new T.ExtrudeGeometry(coat, { depth: .5, bevelEnabled: true, bevelSize: .12, bevelThickness: .12, bevelSegments: 2 });
+    solid(cg, mat('#a9c3cd'), { p: P, pos: [.45, 8.4, .25], rot: [0, -.25, -.06], angle: 40 });
+    const sc2 = new T.Shape(); sc2.moveTo(-.2, 0); sc2.lineTo(.2, 0); sc2.lineTo(.28, -2.2); sc2.lineTo(-.08, -2.3); sc2.closePath();
+    solid(new T.ExtrudeGeometry(sc2, { depth: .12, bevelEnabled: false }), mat('#14B8A6'), { p: P, pos: [-.25, 8.45, .65], rot: [0, .3, .08], line: thin });
+  }
+  // grande plante au sol, derriere le bureau
+  { const lf = mat('#8fd3c8'); const X = -14.3, Z = -5.6;
+    solid(new T.CylinderGeometry(.9, .75, 2.2, 32), mat('#ffffff'), { pos: [X, 1.0, Z], angle: 40 });
+    [[0, 6.8, 0, 0, 1.25], [-.8, 5.6, .2, .45, 1.1], [.8, 5.9, -.1, -.4, 1.15], [-1.3, 4.3, .3, .8, .95], [1.25, 4.5, .2, -.8, .95], [-.3, 4.0, .5, .25, .9], [.5, 3.4, .4, -.5, .8]]
+      .forEach(([dx, y, dz, rz, k]) => solid(new T.SphereGeometry(.55, 20, 12), lf, { pos: [X + dx, y, Z + dz], rot: [0, 0, rz], line: thin }).scale.set(.75 * k, 2.1 * k, .35));
+  }
+
   // ---------- papiers
   const PW = 2.1, PH = 2.97;
   function item(type, i) {
@@ -204,16 +237,17 @@ function start(host) {
     let i = 0; while (i < shots.length - 2 && g > shots[i + 1][0]) i++;
     const [a, pa, la] = shots[i], [b, pb, lb] = shots[i + 1], k = io(cl((g - a) / (b - a)));
     tmpP.copy(pa).lerp(pb, k); tmpL.copy(la).lerp(lb, k);
+    if (wide && g > 7) { tmpP.set(0, 6, 13); tmpL.set(0, 3.2, -3); }
     cam.position.copy(tmpP); cam.lookAt(tmpL);
   }
 
   // ---------- etat pilote par le defilement
-  let S = { i: 0, t: 0 }, dirty = true, lastScreen = '';
+  let S = { i: 0, t: 0 }, dirty = true, lastScreen = '', lastN = -1; const story = host.closest('.story');
   function apply(now) {
     const { i, t } = S;
     let night = .12, pile = 0, gone = 0, minutes = 18 * 60, lampOn = 0, screen = 'sheet', typed = 30 + t * 60, lidK = 0, fk = 1;
     if (i === 0) { minutes = 18 * 60 + 6 * t; }
-    else if (i === 1) { night = mix(.12, 1, ins(seg(t, 0, .85))); pile = t; minutes = mix(18 * 60 + 10, 22 * 60 + 47, t); lampOn = ins(seg(t, .3, .4)); typed = 90 + t * 200; }
+    else if (i === 1) { night = mix(.12, 1, ins(seg(t, 0, .6))); pile = t; minutes = mix(18 * 60 + 10, 22 * 60 + 47, t); lampOn = ins(seg(t, .3, .4)); typed = 90 + t * 200; }
     else if (i === 2) { night = mix(1, .1, ins(seg(t, .25, .9))); pile = 1; gone = seg(t, .1, .7); minutes = mix(22 * 60 + 47, 40 * 60 + 40, io(seg(t, .2, .9))); lampOn = 1 - seg(t, .5, .7); screen = 'flowka'; fk = seg(t, .3, 1); }
     else if (i <= 6) { night = .1; pile = 0; minutes = 16 * 60 + 40 + (i - 3) * 12 + t * 10; screen = 'flowka'; }
     else { night = .3; pile = 0; minutes = 17 * 60 + 30; screen = 'flowka'; lidK = io(seg(t, .3, .75)); }
@@ -227,6 +261,7 @@ function start(host) {
     lamp.intensity = lampOn * mix(1.2, 4.6, night); bulb.material.color.set(lampOn > .5 ? '#ffe7ae' : '#ffffff');
     r.setClearColor(col('#eef4f6', '#28485a', night * .6), 1);
     drawSky(night);
+    if (Math.abs(night - lastN) > .005) { lastN = night; story && story.style.setProperty('--n', night.toFixed(3)); story && story.classList.toggle('is-night', night > .5); }
     // ecran
     const blink = Math.floor(now / 500) % 2 === 0, key = screen + Math.floor(typed) + blink + Math.round(fk * 20);
     if (key !== lastScreen) { lastScreen = key; screen === 'sheet' ? drawSheet(typed, blink) : drawFlowka(fk); }
@@ -251,9 +286,12 @@ function start(host) {
   }
 
   // ---------- taille et boucle
+  let wide = false; const q = new URLSearchParams(location.search); const WFOV = +q.get('fov') || 48, SHIFT = +q.get('shift') || .13;
   function resize() {
     const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
-    r.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 1.2 ? 52 : 44; cam.updateProjectionMatrix();
+    r.setSize(w, h, false); cam.aspect = w / h; wide = w > 880 && w / h > 1.5;
+    cam.fov = w / h < 1.2 ? 52 : wide ? WFOV : 44; clock.position.set(...(wide ? CKW : CK)); clock.scale.setScalar(wide ? .85 : 1); cam.filmGauge = 35;
+    cam.filmOffset = wide ? -SHIFT * 35 * 2 * Math.tan(cam.fov * Math.PI / 360) * cam.aspect : 0; cam.updateProjectionMatrix();
     const px = r.getPixelRatio(); mats.forEach(m => m.resolution.set(w * px, h * px)); dirty = true;
   }
   new ResizeObserver(resize).observe(host); resize();

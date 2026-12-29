@@ -14,6 +14,8 @@ window.FLOWKA = {
     en: "Hello Hamza, I would like to book a diagnostic for my company."
   },
   email: "consulting.salami@gmail.com",
+  // reseaux : mettre l'adresse de chaque page quand elle existe (vide = icone sans lien)
+  reseaux: { youtube: "", instagram: "", linkedin: "", maps: "" },
   video: "assets/video/flowka-demo.mp4"
 };
 
@@ -24,6 +26,11 @@ window.FLOWKA = {
     document.querySelectorAll("[data-lien='email']").forEach(function (a) {
       a.href = "mailto:" + c.email;
       if (a.hasAttribute("data-lien-texte")) a.textContent = c.email;
+    });
+    document.querySelectorAll("[data-bientot]").forEach(function (a) {
+      var u = c.reseaux && c.reseaux[a.getAttribute("data-bientot")];
+      if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener"; a.classList.remove("soon"); }
+      else { a.classList.add("soon"); a.onclick = function (e) { e.preventDefault(); }; }
     });
     var vb = document.querySelector(".vplay");
     if (vb) vb.setAttribute("aria-label", lang === "en" ? "Play the video" : "Lire la vidéo");

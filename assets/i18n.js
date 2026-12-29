@@ -45,7 +45,7 @@
     "svg.p4": "flowka. · Reminders, January 2027", "svg.inv": "Invoice F-2027-031", "svg.due": "Due: 2 January",
     "svg.overdue": "Overdue", "svg.paid": "Paid", "svg.r1": "9 Jan · polite email", "svg.r2": "17 Jan · SMS reminder", "svg.r3": "19 Jan · payment received", "svg.cal": "January 2027",
 
-    "v.k": "The demo", "v.t": "The demo in 90 seconds.",
+    "v.k": "The demo", "v.lab": "Demo", "v.t": "The demo in 90 seconds.",
     "v.p": "An invoice, a quote, a schedule and a reminder, in the app. The video is in French.",
     "v.ph": "Video in production", "v.ph2": "Available early 2027. Until then, I'll show it to you live.",
 
@@ -69,7 +69,7 @@
     "a3.t": "Setup", "a3.p": "Within days. I handle everything, there's nothing for you to install.",
     "a4.t": "Payment at D+30", "a4.p": "After checking the goal with you. Then a monthly subscription.",
 
-    "t.k": "Pricing", "t.t": "Prices are set before we start.",
+    "t.k": "Pricing", "t.t": "Pricing.",
     "t0.tag": "To get started", "t0.t": "Diagnostic", "t0.a": "By appointment",
     "t0.1": "A review of your repetitive tasks", "t0.2": "A first task chosen together", "t0.3": "A gain indicator and a fixed price", "t0.4": "No commitment",
     "t1.tag": "Most popular", "t1.t": "Essential", "t.ht1": "one-off", "t.hm": "/ month", "t.ht": "excl. VAT",
@@ -79,8 +79,8 @@
     "t.fine": "VAT not applicable, article L. 233-3 of the French CIBS. 6-month commitment on the subscription, then no commitment. Any licences are in your name.",
 
     "f.k": "The founder",
-    "f.p1": "<strong>Hamza Salami</strong>, solution architect, APICS CPIM certified, based in Marseille. Over six years at Dassault Systèmes deploying planning tools for manufacturers. He also works as a consultant for Visiativ on industrial software projects.",
-    "f.p2": "You talk directly to the person who builds your solution.",
+    "f.p1": "<strong>Hamza Salami</strong>, industrial software engineer, APICS CPIM certified. Over 8 years of experience, including 6 at Dassault Systèmes, deploying planning and production tools for manufacturers. He also works with Visiativ on industrial software projects.",
+    "f.p2": "Based in Marseille, close to you.",
     "f.link": "See the full background",
 
     "q.k": "Questions", "q.t": "Frequently asked questions.",
