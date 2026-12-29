@@ -76,7 +76,7 @@
     "t1.1": "One task automated end to end", "t1.2": "Payment 30 days after delivery", "t1.3": "Hosting, support and adjustments included", "t1.4": "Accounts and data in your name",
     "t2.a": "On quote", "t2.tag": "Several automations", "t2.t": "Pilot",
     "t2.1": "Several connected tasks: from email to quote, to invoice, to reminder", "t2.2": "Custom demo before signing", "t2.3": "Price set after scoping, payment 30 days after delivery", "t2.4": "Close follow-up and improvements included",
-    "t.fine": "VAT not applicable (French micro-business scheme). 6-month commitment on the subscription, then no commitment. Any licences are in your name.",
+    "t.fine": "VAT not applicable, article L. 233-3 of the French CIBS. 6-month commitment on the subscription, then no commitment. Any licences are in your name.",
 
     "f.k": "The founder",
     "f.p1": "<strong>Hamza Salami</strong>, solution architect, APICS CPIM certified, based in Marseille. Over six years at Dassault Systèmes deploying planning tools for manufacturers. He also works as a consultant for Visiativ on industrial software projects.",
