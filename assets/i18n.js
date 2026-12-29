@@ -99,7 +99,7 @@
     "ml.p1": "Flowka is a brand of Salami Consulting, sole proprietorship of Hamza Salami.<br>SIRET: 924 914 757 00035<br>Address: Centre Ubidoca 23198, 78 allée Primavera, 74370 Annecy, France<br>Phone: 06 30 87 01 17<br>Email: consulting.salami@gmail.com<br>Publication director: Hamza Salami",
     "ml.p2": "The site is hosted by GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.",
     "ml.p3": "This site sets no tracking or advertising cookies and has no form. Appointments are handled by Calendly and WhatsApp conversations by WhatsApp, under their own privacy policies. For any question about your data, contact Hamza Salami at 06 30 87 01 17.",
-    "ml.p4": "The texts, drawings and graphic elements of this site belong to Salami Consulting unless stated otherwise. Reproduction without permission is prohibited."
+    "ml.p4": "The texts, drawings and graphic elements of this site belong to Salami Consulting unless stated otherwise. Reproduction without permission is prohibited. Music in the demo video: \"Minimalist\" by Sascha Ende, CC BY 4.0 licence."
   };
 
   var FR = {};
