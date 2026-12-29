@@ -71,12 +71,12 @@
 
     "t.k": "Pricing", "t.t": "Prices are set before we start.",
     "t0.tag": "To get started", "t0.t": "Diagnostic", "t0.a": "By appointment",
-    "t0.1": "A review of your repetitive tasks", "t0.2": "A first task chosen together", "t0.3": "A measurable goal and a fixed price", "t0.4": "No commitment",
-    "t1.tag": "Most popular", "t1.t": "Essential", "t.ht1": "excl. VAT, one-off", "t.hm": "excl. VAT / month", "t.ht": "excl. VAT",
-    "t1.1": "One task automated end to end", "t1.2": "Payment at D+30, after checking the goal", "t1.3": "Hosting, support and adjustments included", "t1.4": "Accounts and data in your name",
-    "t2.tag": "Several automations", "t2.t": "Pilot",
-    "t2.1": "Several connected tasks: from email to quote, to invoice, to reminder", "t2.2": "Custom demo before signing", "t2.3": "50% at kickoff, 50% on approval", "t2.4": "Close follow-up and improvements included",
-    "t.fine": "Prices exclude VAT. 6-month commitment on the subscription, then no commitment. Any licences are in your name.",
+    "t0.1": "A review of your repetitive tasks", "t0.2": "A first task chosen together", "t0.3": "A gain indicator and a fixed price", "t0.4": "No commitment",
+    "t1.tag": "Most popular", "t1.t": "Essential", "t.ht1": "one-off", "t.hm": "/ month", "t.ht": "excl. VAT",
+    "t1.1": "One task automated end to end", "t1.2": "Payment 30 days after delivery", "t1.3": "Hosting, support and adjustments included", "t1.4": "Accounts and data in your name",
+    "t2.a": "On quote", "t2.tag": "Several automations", "t2.t": "Pilot",
+    "t2.1": "Several connected tasks: from email to quote, to invoice, to reminder", "t2.2": "Custom demo before signing", "t2.3": "Price set after scoping, payment 30 days after delivery", "t2.4": "Close follow-up and improvements included",
+    "t.fine": "VAT not applicable (French micro-business scheme). 6-month commitment on the subscription, then no commitment. Any licences are in your name.",
 
     "f.k": "The founder",
     "f.p1": "<strong>Hamza Salami</strong>, solution architect, APICS CPIM certified, based in Marseille. Over six years at Dassault Systèmes deploying planning tools for manufacturers. He also works as a consultant for Visiativ on industrial software projects.",
@@ -87,7 +87,7 @@
     "q1.q": "Do I need to change software?", "q1.a": "No. We start from what you already use: email, invoicing software, calendar.",
     "q2.q": "Does the AI act on its own?", "q2.a": "It reads and prepares, within the limits you set. Quotes and invoices wait for your approval before they are sent.",
     "q3.q": "Where is my data?", "q3.a": "In accounts in your name whenever possible. If you stop, you keep everything.",
-    "q4.q": "How is the goal checked?", "q4.a": "The goal is written down before we start, with a simple number. At D+30 we review the result together, then the setup is invoiced.",
+    "q4.q": "How is the result measured?", "q4.a": "During scoping we set an indicator, for example hours saved per week. It is indicative: we also look at your feedback, whether exactly what was agreed has been delivered, and whether the solution works well every time you use it.",
     "q5.q": "How long until we start?", "q5.a": "Usually a few days to two weeks after the diagnostic.",
 
     "c.t": "No more repetitive work.", "c.big": "Let's talk.",
@@ -96,7 +96,7 @@
 
     "ml.t": "Legal notice", "ml.back": "Back to home",
     "ml.h1": "Publisher", "ml.h2": "Hosting", "ml.h3": "Personal data", "ml.h4": "Intellectual property",
-    "ml.p1": "Flowka is a brand of Salami Consulting, sole proprietorship of Hamza Salami.<br>SIRET: 924 914 757 00035<br>Address: <span class=\"todo\">[TO COMPLETE: registered address]</span><br>Phone: 06 30 87 01 17<br>Email: consulting.salami@gmail.com<br>Publication director: Hamza Salami",
+    "ml.p1": "Flowka is a brand of Salami Consulting, sole proprietorship of Hamza Salami.<br>SIRET: 924 914 757 00035<br>Address: Centre Ubidoca 23198, 78 allée Primavera, 74370 Annecy, France<br>Phone: 06 30 87 01 17<br>Email: consulting.salami@gmail.com<br>Publication director: Hamza Salami",
     "ml.p2": "<span class=\"todo\">[TO CONFIRM at launch: GitHub Pages (GitHub, Inc.) or Cloudflare Pages (Cloudflare, Inc.)]</span>",
     "ml.p3": "This site sets no tracking or advertising cookies and has no form. Appointments are handled by Calendly and WhatsApp conversations by WhatsApp, under their own privacy policies. For any question about your data, contact Hamza Salami at 06 30 87 01 17.",
     "ml.p4": "The texts, drawings and graphic elements of this site belong to Salami Consulting unless stated otherwise. Reproduction without permission is prohibited."
