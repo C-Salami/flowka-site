@@ -51,6 +51,6 @@ Voir [DEPLOIEMENT.md](DEPLOIEMENT.md). Attention : tant que GitHub Pages est act
   `npm i three@0.188.0 esbuild` dans un dossier de travail, puis
   `NODE_PATH=<dossier>/node_modules npx esbuild src/scene3d.js --bundle --minify --format=esm --target=es2020 --outfile=assets/scene3d.js`
 
-## Décors 3D des sections
+## Décors des sections
 
-`src/bg3d.js` (importé par `src/scene3d.js`, même compilation) dessine quatre pièces : bureau (démo, fondateur), guichet (tarifs), salle de questions, visio (contact). Chaque section porte `data-fond="office|bank|qa|visio"` : changer l'ordre des sections ne demande rien d'autre.
+Après l'histoire, le même bureau 3D reste en fond et la caméra s'y déplace selon la section (attribut `data-fond` : pay, play, calm, faq, visio). Tout est dans `src/scene3d.js` (tableau `SHOT`, fonction `drawSection`). Sur téléphone et tablette, le décor occupe tout l'écran, le texte de l'histoire est dans une carte en bas et les panneaux en haut.

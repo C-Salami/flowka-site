@@ -93,6 +93,8 @@
   function update() {
     ticking = false;
     var vh = window.innerHeight, mobile = window.innerWidth <= 900;
+    var svg = stage.querySelector(".scene-wrap svg"), vb = mobile ? "66 66 672 424" : "20 40 760 530";
+    if (svg && svg.getAttribute("viewBox") !== vb) svg.setAttribute("viewBox", vb);
     var line = mobile ? vh * .98 : vh * .55, idx = 0, local = 0;
     for (var k = 0; k < steps.length; k++) {
       var rc = steps[k].getBoundingClientRect();
@@ -112,6 +114,15 @@
     else if (idx <= 4) { oi = idx + 1; ot = local; }
     else if (local < .62) { oi = 6; ot = local / .62; }
     else { oi = 7; ot = seg(local, .62, 1); }
+    // apres l'histoire : le decor suit la section au milieu de l'ecran
+    var story = document.getElementById("histoire"), sr = story.getBoundingClientRect(), on = sr.bottom > (mobile ? vh - 8 : vh * .45);
+    document.body.classList.toggle("story-on", on);
+    if (!on && window.FlowkaScene) {
+      var names = ["pay", "play", "calm", "faq", "visio"], pick = "pay";
+      document.querySelectorAll("[data-fond]").forEach(function (el) { var b = el.getBoundingClientRect(); if (b.top < vh * .5 && b.bottom > vh * .5 && el.dataset.fond !== "none") pick = el.dataset.fond; });
+      window.FlowkaScene.set(8 + Math.max(0, names.indexOf(pick)), 0);
+      return;
+    }
     render(oi, ot, idx);
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
@@ -147,13 +158,4 @@
     if (!togglers.some(function (p) { return p[1].contains(ev.target); })) closeAll();
   });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeAll(); });
-})();
-
-/* Decor de fond : la section au milieu de l'ecran choisit le decor */
-(function () {
-  var lay = document.getElementById("bglayer"); if (!lay || !("IntersectionObserver" in window)) return;
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) lay.setAttribute("data-on", e.target.getAttribute("data-fond")); });
-  }, { rootMargin: "-45% 0px -45% 0px" });
-  document.querySelectorAll("[data-fond]").forEach(function (s) { io.observe(s); });
 })();

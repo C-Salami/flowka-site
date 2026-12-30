@@ -291,16 +291,42 @@ section.alt { background: var(--surface); border-top: 1px solid var(--border); b
 .socials a:hover { color: var(--primary); background: var(--bg-alt); }
 .socials a.soon { display: none; }
 
-/* Decor de fond apres l'histoire : pieces 3D (src/bg3d.js), la camera passe de l'une a l'autre */
-.bglayer { position: fixed; left: 0; right: 0; top: 64px; bottom: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .8s var(--ease); }
-.bglayer[data-on="office"], .bglayer[data-on="bank"], .bglayer[data-on="qa"], .bglayer[data-on="visio"] { opacity: 1; }
-#bg3d { position: absolute; inset: 0; background: #EEF4F6 url("video/scene-poster.jpg") center / cover no-repeat; }
-#bg3d canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; }
-#bg3d.ready canvas { opacity: 1; }
-section.block, .final, .foot { position: relative; z-index: 1; }
-section.block { background: rgba(237, 243, 243, .6); }
-section.block.alt { background: rgba(255, 255, 255, .62); }
-.final { background: rgba(22, 78, 99, .8); }
-.final .wrap { position: relative; z-index: 1; }
 #fondateur.block { background: rgba(255, 255, 255, .86); }
 @media (max-width: 900px) { section.block, section.block.alt { background: rgba(244, 248, 248, .88); } }
+
+/* ===== Decor continu : le bureau 3D reste derriere toute la page (30/12) ===== */
+.stage-col { position: fixed !important; top: 64px !important; left: 0; right: 0; bottom: 0; height: auto !important; z-index: 0 !important; background: var(--bg); display: block !important; }
+.stage { position: absolute !important; inset: 0 !important; height: auto !important; padding: 0 !important; display: block !important; }
+.scene-wrap { position: absolute !important; inset: 0 !important; width: auto !important; max-width: none !important; max-height: none !important; aspect-ratio: auto !important; }
+#scene3d { border-radius: 0 !important; }
+.story-grid { display: block !important; max-width: none !important; padding: 0 !important; }
+.steps { margin-top: 0 !important; }
+.veil, .dots, .scene-wrap svg, .caption { transition: opacity .5s var(--ease); }
+body:not(.story-on) .veil, body:not(.story-on) .dots, body:not(.story-on) .scene-wrap svg, body:not(.story-on) .caption { opacity: 0; pointer-events: none; }
+body:not(.story-on) .dim #scene3d { opacity: 1; filter: none; }
+section.block, .final, .foot { position: relative; z-index: 1; }
+section.block { background: rgba(237, 243, 243, .72); }
+section.block.alt { background: rgba(255, 255, 255, .74); }
+#fondateur.block { background: rgba(255, 255, 255, .86); }
+.final { background: rgba(22, 78, 99, .84); }
+.final .wrap { position: relative; z-index: 1; }
+
+/* Telephone et tablette en portrait : decor plein ecran, texte dans une carte en bas */
+@media (max-width: 900px) {
+  .scene-wrap svg { inset: auto !important; left: 8px !important; right: 8px !important; top: 10px !important; width: calc(100% - 16px) !important; height: auto !important; aspect-ratio: 670 / 420; transform: none !important; }
+  .dim #scene3d { opacity: .35; filter: blur(1px); }
+  .caption { position: absolute; left: 10px; right: 10px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 3; padding: 18px 18px 16px !important;
+    background: rgba(255, 255, 255, .93); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 18px; box-shadow: 0 10px 30px rgba(15, 58, 75, .18); }
+  .caption h1, .caption h2 { font-size: clamp(1.45rem, 6.2vw, 2rem) !important; line-height: 1.15; }
+  .caption p { font-size: .95rem !important; margin-bottom: .5em; }
+  .caption .actions { margin-top: 8px; }
+  .steps { position: relative; z-index: 0; pointer-events: none; }
+  .step, .step:first-child { min-height: 70svh !important; }
+  .step:first-child { min-height: 150svh !important; }
+  section.block, section.block.alt, #fondateur.block { background: rgba(244, 248, 248, .9); }
+  .final { background: rgba(22, 78, 99, .9); }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  .caption { left: 50%; right: auto; width: min(560px, calc(100% - 40px)); transform: translateX(-50%); bottom: 24px; }
+  .scene-wrap svg { left: 50% !important; right: auto !important; width: min(720px, calc(100% - 40px)) !important; transform: translateX(-50%) !important; top: 20px !important; }
+}

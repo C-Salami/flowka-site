@@ -6,7 +6,6 @@ import * as T from 'three';
 import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
-import './bg3d.js';
 
 const host = document.getElementById('scene3d');
 if (host) start(host);
@@ -200,6 +199,65 @@ function start(host) {
       .forEach(([dx, y, dz, rz, k]) => solid(new T.SphereGeometry(.55, 20, 12), lf, { pos: [X + dx, Y0 + y - .6, Z + dz], rot: [0, 0, rz], line: thin }).scale.set(.75 * k, 2.1 * k, .35));
   }
 
+
+  // ---------- objets des sections apres l'histoire (apparaissent en douceur)
+  const extras = {};
+  const grow = (name, g) => { g.scale.setScalar(.001); g.visible = false; extras[name] = { g, k: 0 }; return g; };
+  // terminal de paiement et carte (tarifs)
+  { const g = grow('pay', new T.Group()); g.position.set(4.7, 0, .5); g.rotation.y = -.35; sc.add(g);
+    box(1.9, .5, 2.9, '#164E63', { p: g, pos: [0, .25, 0] });
+    const ts = C(200, 120, () => {}, 1); extras.payTex = ts;
+    const m = new T.Mesh(new T.PlaneGeometry(1.5, .9), new T.MeshBasicMaterial({ map: ts })); m.rotation.x = -Math.PI / 2; m.position.set(0, .51, -.65); g.add(m);
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) box(.34, .1, .26, '#ffffff', { p: g, pos: [-.48 + i * .48, .55, .2 + j * .36], line: null });
+    const card = new T.Group(); g.add(card); extras.card = card; box(2.2, .07, 1.4, '#14B8A6', { p: card, pos: [0, 0, 0], line: thin }); box(.42, .08, .32, '#F3C263', { p: card, pos: [-.6, .01, -.2], line: null });
+    const coins = []; for (let i = 0; i < 5; i++) coins.push(solid(new T.CylinderGeometry(.42, .42, .14, 32), mat('#F3C263'), { p: g, pos: [-1.9, .07 + i * .15, 1.6], line: thin })); extras.coins = coins; }
+  // tableau de liege avec des notes (questions), sur le mur a droite de la lampe
+  { const g = grow('faq', new T.Group()); g.position.set(13.2, 5.4, -6.85); sc.add(g);
+    box(7, 4.8, .25, '#e9d9bd', { p: g, pos: [0, 0, 0] }); box(7.3, .25, .32, '#ffffff', { p: g, pos: [0, 2.5, .02], line: thin }); box(7.3, .25, .32, '#ffffff', { p: g, pos: [0, -2.5, .02], line: thin });
+    const notes = []; [['#FDEAC4', -2.3, 1.1, .1], ['#CDF2EE', -.4, 1.3, -.08], ['#E6DEFA', 1.6, .9, .12], ['#D8E8FB', -1.6, -1.1, -.1], ['#FDEAEA', .6, -.9, .06], ['#CDF2EE', 2.4, -1.2, -.12]].forEach(([c, x, y, r]) => {
+      const n = new T.Group(); n.position.set(x, y, .2); n.rotation.z = r; g.add(n); box(1.5, 1.5, .05, c, { p: n, pos: [0, 0, 0], line: thin }); box(.18, .18, .12, '#164E63', { p: n, pos: [0, .55, .06], line: null }); notes.push(n); });
+    extras.notes = notes;
+    const qm = C(160, 160, (x, w, h) => { x.clearRect(0, 0, w, h); x.font = '800 150px Inter, system-ui, sans-serif'; x.fillStyle = '#14B8A6'; x.textAlign = 'center'; x.fillText('?', w / 2, 135); }, 1);
+    const q = new T.Mesh(new T.PlaneGeometry(1.3, 1.3), new T.MeshBasicMaterial({ map: qm, transparent: true })); q.position.set(-.4, 1.3, .25); g.add(q); extras.qmark = q; }
+  // casque audio (contact)
+  { const g = grow('visio', new T.Group()); g.position.set(-3.3, 0, 2.6); g.rotation.y = .5; sc.add(g);
+    solid(new T.TorusGeometry(.85, .1, 10, 28, Math.PI), mat('#164E63'), { p: g, pos: [0, .35, 0], rot: [-Math.PI / 2, 0, 0], line: null });
+    for (const sx of [-1, 1]) solid(new T.CylinderGeometry(.36, .36, .32, 24), mat('#14B8A6'), { p: g, pos: [sx * .85, .18, 0], line: thin }); }
+  // ecrans des sections
+  function drawSection(kind, now) {
+    const x = scr.c, w = 760, h = 480, t = now / 1000;
+    if (kind === 'play') {
+      x.fillStyle = '#164E63'; x.fillRect(0, 0, w, h);
+      const g = x.createRadialGradient(240, 120, 10, 240, 120, 520); g.addColorStop(0, 'rgba(255,255,255,.14)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+      const k = 1 + .07 * Math.sin(t * 2.6); x.save(); x.translate(w / 2, h / 2); x.scale(k, k);
+      x.fillStyle = 'rgba(20,184,166,.25)'; x.beginPath(); x.arc(0, 0, 70, 0, 7); x.fill();
+      x.fillStyle = '#ffffff'; x.beginPath(); x.arc(0, 0, 48, 0, 7); x.fill(); x.fillStyle = '#164E63'; x.beginPath(); x.moveTo(-13, -21); x.lineTo(23, 0); x.lineTo(-13, 21); x.fill(); x.restore();
+      x.fillStyle = 'rgba(255,255,255,.22)'; x.beginPath(); x.roundRect(40, h - 44, w - 80, 8, 4); x.fill();
+      x.fillStyle = '#14B8A6'; x.beginPath(); x.roundRect(40, h - 44, (w - 80) * ((t / 14) % 1), 8, 4); x.fill();
+    } else if (kind === 'pay') {
+      x.fillStyle = '#F8FAFC'; x.fillRect(0, 0, w, h); x.fillStyle = '#164E63'; x.fillRect(0, 0, 170, h);
+      for (let i = 0; i < 5; i++) { x.fillStyle = i === 2 ? 'rgba(255,255,255,.3)' : 'rgba(255,255,255,.14)'; x.beginPath(); x.roundRect(22, 80 + i * 40, 120, 18, 9); x.fill(); }
+      const sel = Math.floor(t / 2.5) % 2;
+      [[200, 70], [478, 70]].forEach(([a, b], i) => { x.fillStyle = '#fff'; x.strokeStyle = i === sel ? '#14B8A6' : '#E2E8F0'; x.lineWidth = i === sel ? 5 : 2; x.beginPath(); x.roundRect(a, b, 256, 330, 16); x.fill(); x.stroke();
+        x.fillStyle = '#164E63'; x.beginPath(); x.roundRect(a + 24, b + 30, 120, 16, 8); x.fill(); x.fillStyle = '#0F172A'; x.beginPath(); x.roundRect(a + 24, b + 70, 150, 40, 10); x.fill();
+        x.fillStyle = '#d5dfe4'; for (let j = 0; j < 4; j++) { x.beginPath(); x.roundRect(a + 24, b + 140 + j * 30, 190 - j * 22, 10, 5); x.fill(); }
+        x.fillStyle = i === sel ? '#164E63' : '#E3EDF1'; x.beginPath(); x.roundRect(a + 24, b + 272, 208, 36, 18); x.fill(); });
+    } else if (kind === 'visio') {
+      x.fillStyle = '#0f3a4b'; x.fillRect(0, 0, w, h);
+      const tw = 352, th = 196, pad = 18, sp = Math.floor(t / 2.4) % 4, cols = ['#9fded5', '#c9d8de', '#F3C263', '#b8a2ee'];
+      [[pad, pad], [pad * 2 + tw, pad], [pad, pad * 2 + th], [pad * 2 + tw, pad * 2 + th]].forEach(([a, b], i) => {
+        x.fillStyle = '#1d5a70'; x.beginPath(); x.roundRect(a, b, tw, th, 14); x.fill();
+        const cx = a + tw / 2, bob = i === sp ? Math.sin(t * 9) * 3 : 0; x.fillStyle = cols[i]; x.beginPath(); x.arc(cx, b + th * .42 + bob, th * .17, 0, 7); x.fill(); x.beginPath(); x.ellipse(cx, b + th, th * .33, th * .3, 0, Math.PI, 0); x.fill();
+        if (i === sp) { x.strokeStyle = '#14B8A6'; x.lineWidth = 6; x.beginPath(); x.roundRect(a + 3, b + 3, tw - 6, th - 6, 12); x.stroke(); } });
+      const by = h - 34; [w / 2 - 66, w / 2 - 22, w / 2 + 22].forEach(cx => { x.fillStyle = 'rgba(255,255,255,.2)'; x.beginPath(); x.arc(cx, by, 14, 0, 7); x.fill(); });
+      x.fillStyle = '#e05252'; x.beginPath(); x.roundRect(w / 2 + 48, by - 12, 46, 24, 12); x.fill();
+    }
+    scr.needsUpdate = true;
+  }
+  function drawPayTex(ok) { const t = extras.payTex, x = t.c; x.fillStyle = ok ? '#DCFCE7' : '#dff5f1'; x.fillRect(0, 0, 200, 120);
+    if (ok) { x.strokeStyle = '#15803D'; x.lineWidth = 12; x.lineCap = 'round'; x.beginPath(); x.moveTo(68, 62); x.lineTo(92, 86); x.lineTo(136, 36); x.stroke(); }
+    else { x.fillStyle = '#164E63'; x.beginPath(); x.roundRect(40, 50, 120, 22, 11); x.fill(); } t.needsUpdate = true; }
+
   // ---------- papiers
   const PW = 2.1, PH = 2.97;
   function item(type, i) {
@@ -237,14 +295,30 @@ function start(host) {
     [7, V(0, 6.0, 13.0), V(0, 3.2, -3)],
     [8, V(-2.2, 4.8, 11.6), V(.3, 3.6, -2)]
   ];
-  const tmpP = V(0, 0, 0), tmpL = V(0, 0, 0);
+  const tmpP = V(0, 0, 0), tmpL = V(0, 0, 0), lastL = V(0, 3.2, -3);
+  const SECT = ['pay', 'play', 'calm', 'faq', 'visio'];
+  // [position, cible] par section ; ordinateur (large) puis telephone (portrait)
+  const SHOT = {
+    pay: [[2.6, 4.4, 10.4], [1.2, 1.2, .2]], play: [[0, 4.3, 9.4], [0, 2.0, -1]], calm: [[-1, 6.8, 14.2], [0, 4.0, -3]],
+    faq: [[7.5, 6.2, 11.5], [10.5, 4.6, -4]], visio: [[-2.6, 4.2, 9.4], [-3.4, 2.0, -1]] };
+  const camP = V(0, 6, 13), camL = V(0, 3.2, -3), goP = V(0, 0, 0), goL = V(0, 0, 0);
+  let camInit = false;
   function camera(g) {
+    if (g >= 8) {
+      const sh = SHOT[SECT[Math.floor(g) - 8]] || SHOT.calm; goP.set(...sh[0]); goL.set(...sh[1]);
+      if (portrait) { const fx = { pay: 4.4, visio: 0, faq: 13, play: 0, calm: 0 }[SECT[Math.floor(g) - 8]] ?? 0; goL.x = fx; goP.x = fx; goP.z += 3.5; goP.y += 1; }
+      if (!camInit) { camP.copy(cam.position); camL.copy(lastL); camInit = true; }
+      camP.lerp(goP, .06); camL.lerp(goL, .06); if (camP.distanceTo(goP) > .01) dirty = true;
+      const tt = performance.now() / 1000; cam.position.set(camP.x + Math.sin(tt * .3) * .35, camP.y + Math.sin(tt * .37) * .12, camP.z); cam.lookAt(camL); return;
+    }
+    camInit = false;
     let i = 0; while (i < shots.length - 2 && g > shots[i + 1][0]) i++;
     const [a, pa, la] = shots[i], [b, pb, lb] = shots[i + 1], k = io(cl((g - a) / (b - a)));
     tmpP.copy(pa).lerp(pb, k); tmpL.copy(la).lerp(lb, k);
     if (wide && g > 7) { tmpP.set(0, 6, 13); tmpL.set(0, 3.2, -3); }
     if (wide) tmpL.y -= .7;
-    cam.position.copy(tmpP); cam.lookAt(tmpL);
+    if (portrait) { tmpP.z += 4; tmpP.y += 1.6; tmpL.y -= 1.3; }
+    cam.position.copy(tmpP); cam.lookAt(tmpL); lastL.copy(tmpL);
   }
 
   // ---------- etat pilote par le defilement
@@ -256,7 +330,8 @@ function start(host) {
     else if (i === 1) { night = mix(.12, 1, ins(seg(t, 0, .6))); pile = t; minutes = mix(18 * 60 + 10, 22 * 60 + 47, t); lampOn = ins(seg(t, .3, .4)); typed = 90 + t * 200; }
     else if (i === 2) { night = mix(1, .1, ins(seg(t, .25, .9))); pile = 1; gone = seg(t, .1, .7); minutes = mix(22 * 60 + 47, 40 * 60 + 40, io(seg(t, .2, .9))); lampOn = 1 - seg(t, .5, .7); screen = 'flowka'; fk = seg(t, .3, 1); }
     else if (i <= 6) { night = .1; pile = 0; minutes = 16 * 60 + 40 + (i - 3) * 12 + t * 10; screen = 'flowka'; }
-    else { night = .3; pile = 0; minutes = 17 * 60 + 30; screen = 'flowka'; lidK = io(seg(t, .3, .75)); }
+    else if (i === 7) { night = .3; pile = 0; minutes = 17 * 60 + 30; screen = 'flowka'; lidK = io(seg(t, .3, .75)); }
+    else { const SN = SECT[i - 8] || 'calm'; night = SN === 'calm' ? .32 : SN === 'visio' ? .2 : .06; pile = 0; minutes = 9 * 60 + (now / 60000) % 600; screen = SN === 'calm' || SN === 'faq' ? 'flowka' : SN; }
     // horloge
     hh.rotation.z = -minutes / 720 * Math.PI * 2; mh.rotation.z = -minutes / 60 * Math.PI * 2;
     const secs = Math.floor(now / 1000); sh.rotation.z = -secs * Math.PI / 30;
@@ -268,13 +343,21 @@ function start(host) {
     r.setClearColor(col('#eef4f6', '#28485a', night * .6), 1);
     drawSky(night);
     if (Math.abs(night - lastN) > .005) { lastN = night; story && story.style.setProperty('--n', night.toFixed(3)); story && story.classList.toggle('is-night', night > .5); }
+    let moving = false;
     // ecran
     const blink = Math.floor(now / 500) % 2 === 0, key = screen + Math.floor(typed) + blink + Math.round(fk * 20);
-    if (key !== lastScreen) { lastScreen = key; screen === 'sheet' ? drawSheet(typed, blink) : drawFlowka(fk); }
+    if (screen === 'play' || screen === 'pay' || screen === 'visio') { drawSection(screen, now); lastScreen = ''; }
+    else if (key !== lastScreen) { lastScreen = key; screen === 'sheet' ? drawSheet(typed, blink) : drawFlowka(fk); }
+    // objets des sections
+    const cur = i >= 8 ? SECT[i - 8] : '';
+    for (const n of ['pay', 'faq', 'visio']) { const e = extras[n]; const want = cur === n ? 1 : 0; e.k += (want - e.k) * .12; if (Math.abs(want - e.k) > .002) moving = true; e.g.visible = e.k > .01; e.g.scale.setScalar(Math.max(.001, io(cl(e.k)))); }
+    if (cur === 'pay') { const k = (now / 1000 % 5) / 5, ins = cl((k - .08) / .25), out = cl((k - .8) / .15), ok = k > .36 && k < .96;
+      extras.card.position.set(mix(2.2, .1, io(ins)) + out * 2.2, mix(1.6, .62, io(ins)) + out * 1, mix(-1.2, -.6, io(ins))); extras.card.rotation.set(0, (1 - ins) * .5, 0);
+      drawPayTex(ok); extras.coins.forEach((c, n) => { c.visible = n < 2 + Math.floor(cl((k - .36) / .5) * 3.99); }); }
+    if (cur === 'faq') { const tt = now / 1000; extras.notes.forEach((n, j) => { n.rotation.z = Math.sin(tt * 1.3 + j) * .06 + (j % 2 ? -.08 : .08); n.position.z = .2 + Math.max(0, Math.sin(tt * 1.1 + j * 1.7)) * .25; }); extras.qmark.scale.setScalar(1 + .12 * Math.sin(tt * 2.4)); }
     lid.rotation.x = mix(-.3, Math.PI / 2 - .02, lidK);
     // papiers : chute a l'arrivee, envol quand Flowka arrive
     const shown = Math.floor(pile * items.length + .001);
-    let moving = false;
     items.forEach((it, n) => {
       const due = n < shown, away = cl(gone * 1.6 - (n / items.length) * .6);
       if (!due) { it.t0 = 0; it.g.visible = false; return; }
@@ -292,11 +375,11 @@ function start(host) {
   }
 
   // ---------- taille et boucle
-  let wide = false; const q = new URLSearchParams(location.search); const WFOV = +q.get('fov') || 48, SHIFT = +q.get('shift') || .13;
+  let wide = false, portrait = false; const q = new URLSearchParams(location.search); const WFOV = +q.get('fov') || 48, SHIFT = +q.get('shift') || .13;
   function resize() {
     const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
-    r.setSize(w, h, false); cam.aspect = w / h; wide = w > 880 && w / h > 1.5;
-    cam.fov = w / h < 1.2 ? 52 : wide ? WFOV : 44; clock.position.set(...(wide ? CKW : CK)); clock.scale.setScalar(wide ? .85 : 1); cam.filmGauge = 35;
+    r.setSize(w, h, false); cam.aspect = w / h; wide = w > 880 && w / h > 1.25; portrait = w / h < .9;
+    cam.fov = portrait ? 64 : w / h < 1.25 ? 52 : wide ? WFOV : 44; clock.position.set(...(wide ? CKW : CK)); clock.scale.setScalar(wide ? .85 : 1); cam.filmGauge = 35;
     cam.filmOffset = wide ? -SHIFT * 35 * 2 * Math.tan(cam.fov * Math.PI / 360) * cam.aspect : 0; cam.updateProjectionMatrix();
     const px = r.getPixelRatio(); mats.forEach(m => m.resolution.set(w * px, h * px)); dirty = true;
   }
@@ -307,7 +390,7 @@ function start(host) {
   function loop(now) {
     if (!visible) return;
     now = now || performance.now();
-    if (dirty || now - last > (still ? 1000 : (S.i === 0 || S.i === 7 ? 33 : 500))) { dirty = false; birdsT = now / 1000; apply(now); r.render(sc, cam); last = now; host.classList.add('ready'); }
+    if (dirty || now - last > (still ? 1000 : (S.i === 0 || S.i >= 7 ? 33 : 500))) { dirty = false; birdsT = now / 1000; apply(now); r.render(sc, cam); last = now; host.classList.add('ready'); }
     requestAnimationFrame(loop);
   }
   window.FlowkaScene = { set(i, t) { if (i !== S.i || Math.abs(t - S.t) > .001) { S = { i, t }; dirty = true; } } };
