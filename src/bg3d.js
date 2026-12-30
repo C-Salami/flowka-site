@@ -85,8 +85,6 @@ function start() {
   function drawDemo(t) {
     const x = demoTex.x, w = 640, h = 360; x.fillStyle = '#164E63'; x.fillRect(0, 0, w, h);
     const g = x.createRadialGradient(200, 80, 10, 200, 80, 420); g.addColorStop(0, 'rgba(255,255,255,.12)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
-    tx(x, 'flowka', 36, 70, 40, 750, '#ffffff'); tx(x, '.', 36 + x.measureText('flowka').width, 70, 40, 750, '#14B8A6');
-    tx(x, 'DÉMO', 38, 98, 13, 650, 'rgba(255,255,255,.7)');
     const k = 1 + .06 * Math.sin(t * 2.4); x.save(); x.translate(w / 2, h / 2 + 10); x.scale(k, k);
     x.fillStyle = '#ffffff'; x.beginPath(); x.arc(0, 0, 38, 0, 7); x.fill(); x.fillStyle = '#164E63'; x.beginPath(); x.moveTo(-10, -16); x.lineTo(18, 0); x.lineTo(-10, 16); x.fill(); x.restore();
     rr(x, 36, h - 34, w - 72, 6, 3, 'rgba(255,255,255,.25)'); rr(x, 36, h - 34, (w - 72) * ((t / 12) % 1), 6, 3, '#14B8A6');
@@ -102,7 +100,7 @@ function start() {
     box(12.4, .25, .25, '#ffffff', { p: R2, pos: [-2, 5.2, -1.6], line: thin }); box(.25, 6, .25, '#ffffff', { p: R2, pos: [-8.1, 2.2, -1.6], line: thin }); box(.25, 6, .25, '#ffffff', { p: R2, pos: [4.1, 2.2, -1.6], line: thin }); }
   // tableau des prix au mur
   const priceTex = C(520, 300);
-  { const x = priceTex.x; x.fillStyle = '#ffffff'; x.fillRect(0, 0, 520, 300); tx(x, 'Essentiel', 34, 66, 30, 700, '#164E63'); tx(x, '490 €', 34, 150, 74, 760, '#0F172A'); tx(x, 'une fois', 250, 150, 22, 500, '#64748B'); tx(x, '99 € / mois', 34, 214, 40, 700, '#0F766E'); rr(x, 34, 246, 200, 8, 4, '#14B8A6'); priceTex.needsUpdate = true; }
+  { const x = priceTex.x; x.fillStyle = '#ffffff'; x.fillRect(0, 0, 520, 300); rr(x, 34, 44, 180, 22, 11, '#164E63'); rr(x, 34, 100, 300, 56, 14, '#d5dfe4'); rr(x, 34, 180, 220, 30, 12, '#9fded5'); rr(x, 34, 246, 200, 8, 4, '#14B8A6'); priceTex.needsUpdate = true; }
   box(8.4, 5, .3, '#ffffff', { p: R2, pos: [8.4, 9, -7.8] }); screen(R2, 7.8, 4.5, priceTex, [8.4, 9, -7.62]);
   // terminal de paiement, carte, ticket
   const term = new T.Group(); term.position.set(4.6, -.82, 3.2); term.rotation.set(-.35, -.3, 0); R2.add(term);
@@ -112,14 +110,14 @@ function start() {
   const card = new T.Group(); R2.add(card); box(2.6, .08, 1.65, '#14B8A6', { p: card, pos: [0, 0, 0], line: thin }); box(.5, .09, .38, '#F3C263', { p: card, pos: [-.7, .01, -.2], line: null });
   const rcpt = new T.Mesh(new T.PlaneGeometry(1.2, 2.4), mat('#ffffff', { side: T.DoubleSide })); rcpt.geometry.translate(0, -1.2, 0); term.add(rcpt);
   // document signe et stylo
-  { const doc = C(300, 400); const x = doc.x; x.fillStyle = '#fff'; x.fillRect(0, 0, 300, 400); tx(x, 'Bon pour accord', 28, 52, 22, 700, '#164E63'); x.fillStyle = '#d5dfe4'; for (let i = 0; i < 7; i++) x.fillRect(28, 90 + i * 30, 230 - (i % 3) * 40, 8);
+  { const doc = C(300, 400); const x = doc.x; x.fillStyle = '#fff'; x.fillRect(0, 0, 300, 400); x.fillStyle = '#164E63'; x.fillRect(28, 40, 160, 14); x.fillStyle = '#d5dfe4'; for (let i = 0; i < 7; i++) x.fillRect(28, 90 + i * 30, 230 - (i % 3) * 40, 8);
     x.strokeStyle = '#164E63'; x.lineWidth = 3; x.beginPath(); x.moveTo(40, 340); x.bezierCurveTo(70, 300, 90, 370, 120, 330); x.bezierCurveTo(140, 305, 150, 350, 190, 330); x.stroke(); doc.needsUpdate = true;
     const d = new T.Mesh(new T.PlaneGeometry(3, 4), new T.MeshLambertMaterial({ map: doc })); d.rotation.set(-Math.PI / 2, 0, .2); d.position.set(-4.5, -.8, 3.6); d.receiveShadow = true; R2.add(d);
     const pen = solid(new T.CylinderGeometry(.09, .09, 3, 12), mat('#14B8A6'), { p: R2, line: null }); pen.rotation.set(0, 0, Math.PI / 2 - .2); pen.rotation.y = .6; pen.position.set(-2.2, -.7, 3.4); }
   // pile de pieces
   const coins = []; for (let i = 0; i < 6; i++) coins.push(cyl(.5, .5, .16, '#F3C263', { p: R2, pos: [1.4, -.74 + i * .17, 4.4], line: thin }));
   plant(R2, -11, -.82, 3.4, .9);
-  function drawTerm(ok) { const x = termTex.x; x.fillStyle = ok ? '#DCFCE7' : '#dff5f1'; x.fillRect(0, 0, 200, 120); if (ok) { x.strokeStyle = '#15803D'; x.lineWidth = 10; x.lineCap = 'round'; x.beginPath(); x.moveTo(70, 62); x.lineTo(92, 84); x.lineTo(134, 38); x.stroke(); } else { tx(x, '490,00 €', 100, 72, 30, 700, '#164E63', 'center'); } termTex.needsUpdate = true; }
+  function drawTerm(ok) { const x = termTex.x; x.fillStyle = ok ? '#DCFCE7' : '#dff5f1'; x.fillRect(0, 0, 200, 120); if (ok) { x.strokeStyle = '#15803D'; x.lineWidth = 10; x.lineCap = 'round'; x.beginPath(); x.moveTo(70, 62); x.lineTo(92, 84); x.lineTo(134, 38); x.stroke(); } else { rr(x, 40, 50, 120, 22, 11, '#164E63'); } termTex.needsUpdate = true; }
 
   // ---------- 3. salle de questions (questions)
   const R3 = room(120, '#e3ecee', '#cfdadc');
@@ -130,7 +128,7 @@ function start() {
   box(2.8, .2, 1.8, '#ffffff', { p: pup, pos: [0, 5.1, .1], rot: [.3, 0, 0] });
   for (const s of [-1, 1]) { const m = solid(new T.CylinderGeometry(.04, .04, 1.6, 8), mat(INK), { p: pup, line: null }); m.position.set(s * .5, 5.8, .3); m.rotation.z = s * .3; cyl(.16, .16, .45, '#164E63', { p: pup, pos: [s * .73, 6.6, .3], line: null }); }
   const qTex = C(560, 320);
-  box(13, 7.6, .3, '#ffffff', { p: R3, pos: [3.5, 7.4, -7.7] }); screen(R3, 12.4, 7, qTex, [3.5, 7.4, -7.53]);
+  box(13, 7.6, .3, '#ffffff', { p: R3, pos: [8, 7.4, -7.7] }); screen(R3, 12.4, 7, qTex, [8, 7.4, -7.53]);
   // rangees de chaises vues de dos
   const chairs = new T.Group(); R3.add(chairs);
   for (let row = 0; row < 3; row++) for (let i = 0; i < 6; i++) {
@@ -138,15 +136,16 @@ function start() {
     box(2.6, .3, 2.4, '#ffffff', { p: cg, pos: [0, 2.6, 0], line: thin }); box(2.6, 2.6, .3, '#14B8A6', { p: cg, pos: [0, 4, 1.1] }); box(.2, 2.6, .2, '#94A3B8', { p: cg, pos: [0, 1.3, 0], line: null });
   }
   // une personne leve la main (bras)
-  const arm = new T.Group(); arm.position.set(-1.6, -1.2, 6.2); R3.add(arm);
+  const arm = new T.Group(); arm.position.set(4.4, -1.2, 6.2); R3.add(arm);
   solid(new T.CylinderGeometry(.22, .22, 3, 12), mat('#164E63'), { p: arm, pos: [0, 1.5, 0], line: null }); solid(new T.SphereGeometry(.38, 16, 10), mat('#f4d8c4'), { p: arm, pos: [0, 3.1, 0], line: thin });
-  const bubble = new T.Group(); bubble.position.set(-1.6, 4.4, 6.2); R3.add(bubble);
+  const bubble = new T.Group(); bubble.position.set(4.4, 4.4, 6.2); R3.add(bubble);
   { const bt = C(240, 120); const x = bt.x; rr(x, 0, 0, 240, 100, 30, '#ffffff'); x.beginPath(); x.moveTo(60, 98); x.lineTo(40, 120); x.lineTo(90, 98); x.fill(); tx(x, '?', 120, 76, 70, 800, '#14B8A6', 'center'); bt.needsUpdate = true;
     const m = new T.Mesh(new T.PlaneGeometry(2.4, 1.2), new T.MeshBasicMaterial({ map: bt, transparent: true })); bubble.add(m); }
   plant(R3, 10.5, -5, -4.5, 1.2);
-  function drawQ(t) { const x = qTex.x, w = 560, h = 320; x.fillStyle = '#164E63'; x.fillRect(0, 0, w, h); tx(x, 'Questions', 36, 56, 26, 700, 'rgba(255,255,255,.8)');
-    const qs = ['Faut-il changer de logiciel ?', 'Où sont mes données ?', 'Comment mesure-t-on le résultat ?']; const k = Math.floor(t / 3) % 3;
-    qs.forEach((q, i) => { rr(x, 36, 92 + i * 66, w - 72, 50, 12, i === k ? '#14B8A6' : 'rgba(255,255,255,.12)'); tx(x, q, 56, 124 + i * 66, 20, 600, i === k ? '#0F172A' : '#ffffff'); });
+  function drawQ(t) { const x = qTex.x, w = 560, h = 320; x.fillStyle = '#164E63'; x.fillRect(0, 0, w, h);
+    const k = Math.floor(t / 3) % 3;
+    for (let i = 0; i < 3; i++) { rr(x, 40, 70 + i * 70, 300, 44, 12, i === k ? '#14B8A6' : 'rgba(255,255,255,.14)'); }
+    const s2 = 1 + .05 * Math.sin(t * 2); x.save(); x.translate(450, 170); x.scale(s2, s2); tx(x, '?', 0, 60, 170, 800, '#14B8A6', 'center'); x.restore();
     qTex.needsUpdate = true; }
 
   // ---------- 4. visio (contact)
@@ -166,8 +165,7 @@ function start() {
     const tw = 296, th = 160, pad = 16, sp = Math.floor(t / 2.5) % 3;
     const tiles = [[pad, pad], [pad * 2 + tw, pad], [pad, pad * 2 + th], [pad * 2 + tw, pad * 2 + th]];
     tiles.forEach(([a, b], i) => { rr(x, a, b, tw, th, 12, '#1d5a70'); x.save(); x.beginPath(); x.roundRect(a, b, tw, th, 12); x.clip();
-      if (i === 3) { tx(x, 'flowka', a + tw / 2 - 8, b + th / 2 + 14, 40, 750, '#ffffff', 'center'); tx(x, '.', a + tw / 2 + 54, b + th / 2 + 14, 40, 750, '#14B8A6', 'center'); }
-      else person(x, a, b, tw, th, ['#9fded5', '#c9d8de', '#F3C263'][i]);
+      person(x, a, b, tw, th, ['#9fded5', '#c9d8de', '#F3C263', '#b8a2ee'][i]);
       x.restore(); if (i === sp) { x.strokeStyle = '#14B8A6'; x.lineWidth = 5; x.beginPath(); x.roundRect(a + 2, b + 2, tw - 4, th - 4, 11); x.stroke(); } });
     const by = h - 36; [w / 2 - 66, w / 2 - 22, w / 2 + 22].forEach(cx => { x.fillStyle = 'rgba(255,255,255,.18)'; x.beginPath(); x.arc(cx, by, 15, 0, 7); x.fill(); });
     rr(x, w / 2 + 48, by - 12, 44, 24, 12, '#e05252'); vTex.needsUpdate = true; }
