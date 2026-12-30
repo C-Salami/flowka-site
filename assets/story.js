@@ -17,7 +17,7 @@
   var qls = document.querySelectorAll("#p2 .ql");
   var shifts = ["sh1", "sh2", "sh3"].map($);
 
-  function render(i, t) {
+  function render(i, t, n) {
     stage.dataset.scene = i;
     cls("dim", i >= 3 && i <= 6);
     stage.dataset.panel = i >= 3 && i <= 6 ? i - 2 : 0;
@@ -64,12 +64,12 @@
     op("st1", p4 > .7 ? 0 : 1); op("st2", p4 > .7 ? 1 : 0);
 
     // Legende (telephone)
-    var cap = $("caption"), key = i + document.documentElement.lang;
+    var cap = $("caption"), key = n + document.documentElement.lang;
     if (cap && cap.dataset.key !== key) {
       var first = !cap.dataset.key;
       cap.dataset.key = key;
       var put = function () {
-        cap.innerHTML = steps[i].querySelector(".card").innerHTML;
+        cap.innerHTML = steps[n].querySelector(".card").innerHTML;
         cap.querySelectorAll("a").forEach(function (a) { a.setAttribute("tabindex", "-1"); });
         cap.classList.remove("swap");
       };
@@ -77,7 +77,7 @@
     }
 
     var dots = document.querySelectorAll("#dots button");
-    for (var n = 0; n < dots.length; n++) dots[n].classList.toggle("on", n === i);
+    for (var n2 = 0; n2 < dots.length; n2++) dots[n2].classList.toggle("on", n2 === n);
   }
 
   // Navigation par points
@@ -96,9 +96,23 @@
     var line = mobile ? vh * .98 : vh * .55, idx = 0, local = 0;
     for (var k = 0; k < steps.length; k++) {
       var rc = steps[k].getBoundingClientRect();
-      if (rc.top <= line) { idx = k; local = clamp((line - rc.top) / rc.height); }
+      if (k > 0 && !mobile) {
+        // sur ordinateur, une etape devient active quand son texte arrive vers le milieu de l'ecran
+        var c = rc.top + rc.height / 2, mid = vh * .45;
+        if (c <= mid + rc.height / 2) { idx = k; local = clamp((mid + rc.height / 2 - c) / rc.height); }
+      } else if (rc.top <= line) { idx = k; local = clamp((line - rc.top) / rc.height); }
     }
-    render(idx, local);
+    // 6 etapes visibles -> 8 temps du decor : accueil (jour puis nuit), solution, 4 taches, fin a 17 h 30
+    var oi, ot;
+    if (idx === 0) {
+      var r0 = steps[0].getBoundingClientRect(), a0 = clamp((line - (r0.top + window.scrollY)) / r0.height);
+      var u = seg(local, a0 + .02, .97);
+      if (u < .12) { oi = 0; ot = u / .12; } else { oi = 1; ot = seg(u, .12, 1); }
+    } else if (idx === 1) { oi = 2; ot = local; }
+    else if (idx <= 4) { oi = idx + 1; ot = local; }
+    else if (local < .62) { oi = 6; ot = local / .62; }
+    else { oi = 7; ot = seg(local, .62, 1); }
+    render(oi, ot, idx);
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   window.addEventListener("scroll", onScroll, { passive: true });
