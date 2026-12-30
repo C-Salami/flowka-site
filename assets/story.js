@@ -134,3 +134,12 @@
   });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeAll(); });
 })();
+
+/* Decor de fond : la section au milieu de l'ecran choisit le decor */
+(function () {
+  var lay = document.getElementById("bglayer"); if (!lay || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) lay.setAttribute("data-on", e.target.getAttribute("data-fond")); });
+  }, { rootMargin: "-45% 0px -45% 0px" });
+  document.querySelectorAll("[data-fond]").forEach(function (s) { io.observe(s); });
+})();

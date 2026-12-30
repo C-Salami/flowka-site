@@ -93,7 +93,7 @@ function start(host) {
   for (const [w, h, x, y] of [[WX + .5, .26, 0, WY / 2], [WX + .5, .26, 0, -WY / 2], [.26, WY - .1, -WX / 2, 0], [.26, WY - .1, WX / 2, 0], [.2, WY - .1, 0, 0]]) box(w, h, w > 1 ? .42 : .26, '#ffffff', { p: win, pos: [x, y, .12] });
   box(WX + 1.3, .22, .9, '#ffffff', { p: win, pos: [0, -WY / 2 - .24, .35] });
   // horloge
-  const CK = [-6.9, 7.1, -6.8], CKW = [6.1, 9.9, -6.8]; const clock = new T.Group(); clock.position.set(...CK); sc.add(clock);
+  const CK = [-6.9, 7.1, -6.8], CKW = [6.1, 9.4, -6.8]; const clock = new T.Group(); clock.position.set(...CK); sc.add(clock);
   const disc = (r1, h, c, z, o = {}) => solid(new T.CylinderGeometry(r1, r1, h, 64), mat(c), { p: clock, pos: [0, 0, z], rot: [Math.PI / 2, 0, 0], ...o });
   disc(1.32, .3, '#164E63', .1); disc(1.14, .06, '#ffffff', .26, { cast: false });
   for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, l = i % 3 ? .12 : .24; const m = new T.Mesh(new T.BoxGeometry(i % 3 ? .035 : .06, l, .02), new T.MeshBasicMaterial({ color: INK })); m.position.set(Math.sin(a) * (1.02 - l / 2), Math.cos(a) * (1.02 - l / 2), .31); m.rotation.z = -a; clock.add(m); }
@@ -104,12 +104,16 @@ function start(host) {
   box(4.4, .2, 1.1, '#ffffff', { pos: [8.3, 6.2, -6.4] });
   [['#164E63', 1.7, .42], ['#ffffff', 1.5, .36], ['#14B8A6', 1.62, .3], ['#dbe6ea', 1.4, .46], ['#ffffff', 1.66, .34]].reduce((x, [c, h, w]) => (box(w, h, .85, c, { pos: [x + w / 2, 6.3 + h / 2, -6.4], line: thin }), x + w + .03), 6.7);
   // plante
-  { const pot = solid(new T.CylinderGeometry(.75, .6, 1.4, 40), mat('#ffffff'), { pos: [-8.4, .7, 1.0], angle: 40 });
+  { const pot = solid(new T.CylinderGeometry(.75, .6, 1.4, 40), mat('#ffffff'), { pos: [-6.5, .7, 3.0], angle: 40 });
     const lf = mat('#9fded5');
-    [[-.5, 2.4, .2, .5], [.45, 2.7, -.1, -.45], [0, 3.1, 0, 0], [-.2, 2.0, .5, .9], [.4, 2.1, .4, -.9]].forEach(([dx, y, dz, rz]) => solid(new T.SphereGeometry(.42, 20, 12), lf, { pos: [-8.4 + dx, y, 1.0 + dz], rot: [0, 0, rz], line: thin }).scale.set(.7, 1.7, .35));
+    [[-.5, 2.4, .2, .5], [.45, 2.7, -.1, -.45], [0, 3.1, 0, 0], [-.2, 2.0, .5, .9], [.4, 2.1, .4, -.9]].forEach(([dx, y, dz, rz]) => solid(new T.SphereGeometry(.42, 20, 12), lf, { pos: [-6.5 + dx, y, 3.0 + dz], rot: [0, 0, rz], line: thin }).scale.set(.7, 1.7, .35));
   }
   // bureau
-  box(64, .42, 8.6, '#dde8ec', { pos: [0, -.21, .4] });
+  box(37.6, .42, 8.6, '#dde8ec', { pos: [11.2, -.21, .4] });
+  // pied du bureau (panneau) et sol
+  box(.42, 4.78, 8.6, '#b9cbd2', { pos: [-7.2, -2.81, .4] });
+  { const fl = new T.Mesh(new T.PlaneGeometry(90, 40), mat('#cdd8d9')); fl.rotation.x = -Math.PI / 2; fl.position.set(0, -5.2, 6); fl.receiveShadow = true; sc.add(fl);
+    box(70, .5, .12, '#ffffff', { pos: [0, -4.95, -6.92], line: thin }); }
   // portable
   const lap = new T.Group(); lap.position.set(0, 0, 2.1); sc.add(lap); box(4, .16, 2.6, '#cbd9df', { p: lap, pos: [0, .09, 0] });
   const keys = C(400, 240, (x, w, h) => { x.fillStyle = '#e8eff2'; x.fillRect(0, 0, w, h); x.fillStyle = '#164E63'; for (let j = 0; j < 4; j++) for (let i = 0; i < 12; i++) { x.beginPath(); x.roundRect(20 + i * 30.3, 18 + j * 31, 25, 25, 5); x.fill(); } x.fillStyle = '#cbd9df'; x.beginPath(); x.roundRect(140, 155, 120, 70, 8); x.fill(); }, 1);
@@ -165,34 +169,34 @@ function start(host) {
 
   // ---------- suite de la piece, a gauche (visible sur grand ecran)
   { const D = new T.Group(); D.position.set(-17.5, 0, -6.9); sc.add(D);
-    const glass = new T.Mesh(new T.PlaneGeometry(6.4, 10.6), mat('#d7e6ec')); glass.position.set(0, 5.3, .02); glass.receiveShadow = true; D.add(glass);
+    const glass = new T.Mesh(new T.PlaneGeometry(6.4, 15.8), mat('#d7e6ec')); glass.position.set(0, 2.7, .02); glass.receiveShadow = true; D.add(glass);
     // couloir derriere la vitre : bandes claires et lumieres du plafond
     const cor = C(320, 530, (x, w, h) => { x.fillStyle = '#e4eef2'; x.fillRect(0, 0, w, h); x.fillStyle = '#d3e2e8'; x.beginPath(); x.moveTo(0, h); x.lineTo(w * .32, h * .55); x.lineTo(w * .68, h * .55); x.lineTo(w, h); x.fill();
       x.fillStyle = '#c6d8df'; x.fillRect(w * .32, h * .22, w * .36, h * .33); x.fillStyle = '#f7fbfc'; for (let k = 0; k < 3; k++) { const y = 26 + k * 34, a = 40 + k * 26; x.fillRect(w / 2 - (w * .5 - a) / 1, y, (w * .5 - a) * 2, 6 - k); }
       x.strokeStyle = '#b8ccd4'; x.lineWidth = 2; x.beginPath(); x.moveTo(w * .32, h * .22); x.lineTo(0, 0); x.moveTo(w * .68, h * .22); x.lineTo(w, 0); x.stroke(); }, 1);
-    const cm = new T.Mesh(new T.PlaneGeometry(2.7, 8.4), new T.MeshLambertMaterial({ map: cor, transparent: true, opacity: .55 })); cm.position.set(-1.45, 4.4, .04); D.add(cm);
+    const cm = new T.Mesh(new T.PlaneGeometry(2.7, 8.4), new T.MeshLambertMaterial({ map: cor, transparent: true, opacity: .55 })); cm.scale.y = 1.6; cm.position.set(-1.45, 3.2, .04); D.add(cm);
     const fr = (w, h, x, y) => box(w, h, .3, '#ffffff', { p: D, pos: [x, y, .15], line: thin });
-    fr(6.8, .28, 0, 10.6); fr(.28, 10.6, -3.3, 5.3); fr(.28, 10.6, 3.3, 5.3); fr(.2, 10.4, -.05, 5.2); fr(3.2, .16, 1.6, 6.4);
-    box(.12, 1.1, .2, '#164E63', { p: D, pos: [-.45, 4.6, .36], line: null });
+    fr(6.8, .28, 0, 10.6); fr(.28, 15.8, -3.3, 2.7); fr(.28, 15.8, 3.3, 2.7); fr(.2, 15.8, -.05, 2.7); fr(3.2, .16, 1.6, 4.4);
+    box(.12, 1.1, .2, '#164E63', { p: D, pos: [-.45, 2.6, .36], line: null });
     // bandeau depoli
-    const band = new T.Mesh(new T.PlaneGeometry(6.2, .5), mat('#ffffff')); band.position.set(0, 4.9, .05); D.add(band);
+    const band = new T.Mesh(new T.PlaneGeometry(6.2, .5), mat('#ffffff')); band.position.set(0, 2.9, .05); D.add(band);
   }
   // porte-manteau
-  { const P = new T.Group(); P.position.set(-13.4, 0, -5.4); sc.add(P);
-    solid(new T.CylinderGeometry(.09, .12, 10.4, 12), mat('#164E63'), { p: P, pos: [0, 3.6, 0], line: null });
-    solid(new T.SphereGeometry(.2, 16, 10), mat('#14B8A6'), { p: P, pos: [0, 8.9, 0], line: null });
-    for (const a of [0, 2.1, 4.2]) { const h = solid(new T.CylinderGeometry(.05, .05, .9, 8), mat('#164E63'), { p: P, line: null }); h.position.set(Math.cos(a) * .35, 8.35, Math.sin(a) * .35); h.rotation.set(Math.sin(a) * .9, 0, -Math.cos(a) * .9); }
+  { const P = new T.Group(); P.position.set(-13.4, -5.2, -5.6); sc.add(P);
+    solid(new T.CylinderGeometry(.09, .12, 15.4, 12), mat('#164E63'), { p: P, pos: [0, 7.7, 0], line: null }); solid(new T.CylinderGeometry(1.1, 1.2, .25, 32), mat('#164E63'), { p: P, pos: [0, .12, 0], angle: 40 });
+    solid(new T.SphereGeometry(.2, 16, 10), mat('#14B8A6'), { p: P, pos: [0, 15.4, 0], line: null });
+    for (const a of [0, 2.1, 4.2]) { const h = solid(new T.CylinderGeometry(.05, .05, .9, 8), mat('#164E63'), { p: P, line: null }); h.position.set(Math.cos(a) * .35, 14.85, Math.sin(a) * .35); h.rotation.set(Math.sin(a) * .9, 0, -Math.cos(a) * .9); }
     const coat = new T.Shape(); coat.moveTo(-.55, 0); coat.lineTo(.55, 0); coat.lineTo(.95, -3.6); coat.lineTo(.75, -4.3); coat.lineTo(-.85, -4.3); coat.lineTo(-1, -3.6); coat.closePath();
     const cg = new T.ExtrudeGeometry(coat, { depth: .5, bevelEnabled: true, bevelSize: .12, bevelThickness: .12, bevelSegments: 2 });
-    solid(cg, mat('#a9c3cd'), { p: P, pos: [.45, 8.4, .25], rot: [0, -.25, -.06], angle: 40 });
+    solid(cg, mat('#a9c3cd'), { p: P, pos: [.45, 14.9, .25], rot: [0, -.25, -.06], angle: 40 });
     const sc2 = new T.Shape(); sc2.moveTo(-.2, 0); sc2.lineTo(.2, 0); sc2.lineTo(.28, -2.2); sc2.lineTo(-.08, -2.3); sc2.closePath();
-    solid(new T.ExtrudeGeometry(sc2, { depth: .12, bevelEnabled: false }), mat('#14B8A6'), { p: P, pos: [-.25, 8.45, .65], rot: [0, .3, .08], line: thin });
+    solid(new T.ExtrudeGeometry(sc2, { depth: .12, bevelEnabled: false }), mat('#14B8A6'), { p: P, pos: [-.25, 14.95, .65], rot: [0, .3, .08], line: thin });
   }
   // grande plante au sol, derriere le bureau
-  { const lf = mat('#8fd3c8'); const X = -14.3, Z = -5.6;
-    solid(new T.CylinderGeometry(.9, .75, 2.2, 32), mat('#ffffff'), { pos: [X, 1.0, Z], angle: 40 });
+  { const lf = mat('#8fd3c8'); const X = -15.6, Z = -3.2, Y0 = -5.2;
+    solid(new T.CylinderGeometry(1.1, .85, 2.6, 32), mat('#ffffff'), { pos: [X, Y0 + 1.3, Z], angle: 40 });
     [[0, 6.8, 0, 0, 1.25], [-.8, 5.6, .2, .45, 1.1], [.8, 5.9, -.1, -.4, 1.15], [-1.3, 4.3, .3, .8, .95], [1.25, 4.5, .2, -.8, .95], [-.3, 4.0, .5, .25, .9], [.5, 3.4, .4, -.5, .8]]
-      .forEach(([dx, y, dz, rz, k]) => solid(new T.SphereGeometry(.55, 20, 12), lf, { pos: [X + dx, y, Z + dz], rot: [0, 0, rz], line: thin }).scale.set(.75 * k, 2.1 * k, .35));
+      .forEach(([dx, y, dz, rz, k]) => solid(new T.SphereGeometry(.55, 20, 12), lf, { pos: [X + dx, Y0 + y - .6, Z + dz], rot: [0, 0, rz], line: thin }).scale.set(.75 * k, 2.1 * k, .35));
   }
 
   // ---------- papiers
@@ -213,7 +217,7 @@ function start(host) {
     }
     g.visible = false; sc.add(g); return { g, th };
   }
-  const stacks = [[-2.75, -1.9], [.05, -2.2], [2.85, -1.8], [-5.6, -1.3], [5.65, -2.3], [-4.6, 1.7], [-8.2, -.2]].map(([x, z], k) => ({ x, z, h: 0, yaw: rr(-.08, .08), k }));
+  const stacks = [[-2.75, -1.9], [.05, -2.2], [2.85, -1.8], [-5.6, -1.3], [5.65, -2.3], [-4.6, 1.7], [4.9, 2.5]].map(([x, z], k) => ({ x, z, h: 0, yaw: rr(-.08, .08), k }));
   const items = [], NI = 56, order = [0, 2, 1, 3, 5, 4, 0, 1, 2, 6, 3, 1, 0, 2, 4, 5];
   for (let i = 0; i < NI; i++) {
     const s = stacks[order[i % order.length]]; if ((s.k == 5 || s.k == 6) && s.h > 4.2) continue;
@@ -238,6 +242,7 @@ function start(host) {
     const [a, pa, la] = shots[i], [b, pb, lb] = shots[i + 1], k = io(cl((g - a) / (b - a)));
     tmpP.copy(pa).lerp(pb, k); tmpL.copy(la).lerp(lb, k);
     if (wide && g > 7) { tmpP.set(0, 6, 13); tmpL.set(0, 3.2, -3); }
+    if (wide) tmpL.y -= .7;
     cam.position.copy(tmpP); cam.lookAt(tmpL);
   }
 
