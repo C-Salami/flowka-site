@@ -147,7 +147,7 @@ p { margin: 0 0 1em; }
   .stage { position: absolute; inset: 0; height: auto; display: block; }
   .scene-wrap { position: absolute; inset: 0; width: auto; max-width: none; aspect-ratio: auto; }
   #scene3d { border-radius: 0; }
-  .scene-wrap svg { inset: auto; left: auto; right: 3.5%; top: 50%; transform: translateY(-50%); width: 54%; height: auto; aspect-ratio: 760 / 530; }
+  .scene-wrap svg { inset: auto; left: auto; right: 3%; top: 50%; transform: translateY(-50%); width: 52%; height: auto; aspect-ratio: 760 / 530; }
   .dim #scene3d { opacity: .3; filter: blur(2px); }
   .veil { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
   .veil::before, .veil::after { content: ""; position: absolute; inset: 0; transition: opacity .5s; }
@@ -157,7 +157,8 @@ p { margin: 0 0 1em; }
   .is-night .veil::before { opacity: 0; }
   .scene-wrap { z-index: 0; }
   .steps { position: relative; z-index: 2; max-width: var(--max); margin: calc(-100vh + 64px) auto 0; padding: 0 24px; pointer-events: none; }
-  .step { width: min(540px, 40vw); }
+  .step { width: min(440px, 30vw); }
+  .step:first-child { width: min(560px, 42vw); }
   .step .card { pointer-events: auto; }
   .step .kicker, .step h1, .step h2, .step p, .step h1 em, .step h2 em { transition: color .5s; }
   .is-night .step h1, .is-night .step h2 { color: #fff; }
@@ -290,21 +291,16 @@ section.alt { background: var(--surface); border-top: 1px solid var(--border); b
 .socials a:hover { color: var(--primary); background: var(--bg-alt); }
 .socials a.soon { display: none; }
 
-/* Decor de fond apres l'histoire : il change selon la section */
-.bglayer { position: fixed; left: 0; right: 0; top: 64px; bottom: 0; z-index: 0; pointer-events: none; }
-.bglayer > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s var(--ease); }
-.bglayer[data-on="office"] [data-bg="office"] { opacity: .5; }
-.bglayer[data-on="bank"] [data-bg="bank"], .bglayer[data-on="qa"] [data-bg="qa"] { opacity: .55; }
+/* Decor de fond apres l'histoire : pieces 3D (src/bg3d.js), la camera passe de l'une a l'autre */
+.bglayer { position: fixed; left: 0; right: 0; top: 64px; bottom: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .8s var(--ease); }
+.bglayer[data-on="office"], .bglayer[data-on="bank"], .bglayer[data-on="qa"], .bglayer[data-on="visio"] { opacity: 1; }
+#bg3d { position: absolute; inset: 0; background: #EEF4F6 url("video/scene-poster.jpg") center / cover no-repeat; }
+#bg3d canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; }
+#bg3d.ready canvas { opacity: 1; }
 section.block, .final, .foot { position: relative; z-index: 1; }
-section.block { background: rgba(237, 243, 243, .8); }
-section.block.alt { background: rgba(255, 255, 255, .8); }
-.final { overflow: hidden; }
+section.block { background: rgba(237, 243, 243, .6); }
+section.block.alt { background: rgba(255, 255, 255, .62); }
+.final { background: rgba(22, 78, 99, .8); }
 .final .wrap { position: relative; z-index: 1; }
-.final .visio { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .16; }
-@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-@keyframes blink { 0%, 60% { opacity: 1; } 75%, 90% { opacity: 0; } }
-@keyframes ring { 0%, 100% { stroke: #fff; stroke-width: 2.4; } 50% { stroke: #14B8A6; stroke-width: 5; } }
-.bgs .hand { animation: bob 2.6s ease-in-out infinite; }
-.bgs .ok { animation: blink 3s ease-in-out infinite; }
-.visio .spk { animation: ring 2.2s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .bgs .hand, .bgs .ok, .visio .spk { animation: none; } }
+#fondateur.block { background: rgba(255, 255, 255, .86); }
+@media (max-width: 900px) { section.block, section.block.alt { background: rgba(244, 248, 248, .88); } }

@@ -6,6 +6,7 @@ import * as T from 'three';
 import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
+import './bg3d.js';
 
 const host = document.getElementById('scene3d');
 if (host) start(host);

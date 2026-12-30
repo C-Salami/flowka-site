@@ -24,7 +24,7 @@
     if (window.FlowkaScene) window.FlowkaScene.set(i, t);
 
     // Panneau 1 : facture lue champ par champ
-    var p1 = i === 3 ? t : (i > 3 ? 1 : 0);
+    var p1 = i === 3 ? clamp(t / .5) : (i > 3 ? 1 : 0);
     for (var a = 0; a < fields.length; a++) {
       var s0 = .08 + a * .17;
       if (hls[a]) hls[a].style.opacity = seg(p1, s0, s0 + .06);
@@ -34,7 +34,7 @@
     op("ok1", p1 > .8 ? 1 : 0);
 
     // Panneau 2 : dictee, devis valide dans le document, envoi
-    var p2 = i === 4 ? t : (i > 4 ? 1 : 0), d = $("dict"), L = lang();
+    var p2 = i === 4 ? clamp(t / .5) : (i > 4 ? 1 : 0), d = $("dict"), L = lang();
     type(d, d.getAttribute("data-full-" + L), seg(p2, .04, .2));
     type($("dict2"), d.getAttribute("data-full2-" + L), seg(p2, .2, .34));
     for (var q = 0; q < qls.length; q++) qls[q].setAttribute("opacity", seg(p2, .36 + q * .07, .42 + q * .07));
@@ -46,7 +46,7 @@
     op("sent", p2 > .86 ? 1 : 0);
 
     // Panneau 3 : retard de livraison, le planning se recale
-    var p3 = i === 5 ? t : (i > 5 ? 1 : 0), sh = seg(p3, .3, .62) * 100, alert = p3 > .12 && p3 < .62;
+    var p3 = i === 5 ? clamp(t / .5) : (i > 5 ? 1 : 0), sh = seg(p3, .3, .62) * 100, alert = p3 > .12 && p3 < .62;
     op("late", p3 > .12 && p3 < .8 ? 1 : 0);
     var r = $("dlv").querySelector("rect");
     r.setAttribute("fill", alert ? "#FDEAEA" : "#FFF"); r.setAttribute("stroke", alert ? "#DC2626" : "#64748B");
@@ -57,7 +57,7 @@
     op("ok3", p3 > .78 ? 1 : 0);
 
     // Panneau 4 : relances automatiques
-    var p4 = i === 6 ? t : (i > 6 ? 1 : 0);
+    var p4 = i === 6 ? clamp(t / .5) : (i > 6 ? 1 : 0);
     op("r1", seg(p4, .1, .2)); op("m1", seg(p4, .12, .22));
     op("r2", seg(p4, .35, .45)); op("m2", seg(p4, .37, .47));
     op("r3", seg(p4, .62, .72)); op("m3", seg(p4, .64, .74));

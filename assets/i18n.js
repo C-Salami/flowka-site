@@ -46,7 +46,7 @@
     "svg.overdue": "Overdue", "svg.paid": "Paid", "svg.r1": "9 Jan · polite email", "svg.r2": "17 Jan · SMS reminder", "svg.r3": "19 Jan · payment received", "svg.cal": "January 2027",
 
     "v.k": "The demo", "v.lab": "Demo", "v.t": "The demo in 90 seconds.",
-    "v.p": "The real app, from invoice to reminder. The video is in French.",
+    "v.p": "The demo, from invoice to reminder. The video is in French.",
     "v.ph": "Video in production", "v.ph2": "Available early 2027. Until then, I'll show it to you live.",
 
     "b.k": "What Flowka automates",
