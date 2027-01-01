@@ -35,13 +35,16 @@ function start(host) {
   function solid(g, m, { line = ink, angle = 28, p = sc, pos, rot, cast = true } = {}) { const o = new T.Mesh(g, m); o.castShadow = cast; o.receiveShadow = true; if (line) o.add(edges(g, angle, line)); if (pos) o.position.set(...pos); if (rot) o.rotation.set(...rot); p.add(o); return o; }
   const box = (w, h, d, c, o) => solid(new T.BoxGeometry(w, h, d), mat(c), o);
   const rrect = (w, h, r) => { const s = new T.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5); return s; };
+  const outline = (pts, m = thin) => { const a = []; for (let k = 0; k < pts.length; k++) { const p = pts[k], q = pts[(k + 1) % pts.length]; a.push(p.x, p.y, p.z, q.x, q.y, q.z); } return new LineSegments2(new LineSegmentsGeometry().setPositions(a), m); };
+  const tube = (pts, r, c, o = {}) => solid(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(q => new T.Vector3(...q))), 32, r, 10, false), mat(c), { line: null, ...o });
+  const roundUV = (g, w, h) => { const uv = g.attributes.uv, ps = g.attributes.position; for (let k = 0; k < uv.count; k++) uv.setXY(k, ps.getX(k) / w + .5, ps.getY(k) / h + .5); uv.needsUpdate = true; return g; };
   // plaque arrondie posee a plat (epaisseur vers le haut)
   const slab = (w, d, th, r, c, o = {}) => { const g = new T.ExtrudeGeometry(rrect(w, d, r), { depth: th, bevelEnabled: false, curveSegments: 8 }); g.rotateX(-Math.PI / 2); return solid(g, typeof c === 'string' ? mat(c) : c, { angle: 30, ...o }); };
 
   // lumieres
   const hemi = add(sc, new T.HemisphereLight('#ffffff', '#e7eef1', 2.2));
   const sun = add(sc, new T.DirectionalLight('#fff3dc', 1.3)); sc.add(sun.target); sun.position.set(-9, 17, 12); sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 13, bottom: -10, far: 50 }); sun.shadow.radius = 4; sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
+  sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -30, right: 34, top: 20, bottom: -16, far: 70 }); sun.shadow.radius = 4; sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
   const lamp = add(sc, new T.SpotLight('#ffd58a', 0, 40, .62, .55, 0)); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -.0006; lamp.shadow.normalBias = .03; lamp.shadow.radius = 5;
 
   // ---------- textures dessinees
@@ -124,33 +127,43 @@ function start(host) {
     [[-.5, 2.4, .2, .5], [.45, 2.7, -.1, -.45], [0, 3.1, 0, 0], [-.2, 2.0, .5, .9], [.4, 2.1, .4, -.9]].forEach(([dx, y, dz, rz]) => solid(new T.SphereGeometry(.42, 20, 12), lf, { pos: [-6.5 + dx, y, 3.0 + dz], rot: [0, 0, rz], line: thin }).scale.set(.7, 1.7, .35));
   }
   // bureau
-  box(37.6, .42, 8.6, '#dde8ec', { pos: [11.2, -.21, .4] });
+  box(43.6, .42, 8.6, '#dde8ec', { pos: [14.2, -.21, .4] });
   // pied du bureau (panneau) et sol
   box(.42, 4.78, 8.6, '#b9cbd2', { pos: [-7.2, -2.81, .4] });
   { const fl = new T.Mesh(new T.PlaneGeometry(90, 40), mat('#cdd8d9')); fl.rotation.x = -Math.PI / 2; fl.position.set(0, -5.2, 6); fl.receiveShadow = true; sc.add(fl);
     box(70, .5, .12, '#ffffff', { pos: [0, -4.95, -6.92], line: thin }); }
-  // portable : fin, aluminium, coins arrondis
+  // portable : fin, aluminium, coins arrondis, clavier complet
   const lap = new T.Group(); lap.position.set(0, 0, 2.1); sc.add(lap);
   const ALU = '#d5dde2';
-  slab(4.3, 2.9, .12, .22, ALU, { p: lap });
-  const keys = C(430, 290, (x, w, h) => { x.fillStyle = '#c9d3d9'; x.fillRect(0, 0, w, h); x.fillStyle = '#b9c5cc'; x.beginPath(); x.roundRect(18, 14, w - 36, 136, 8); x.fill();
-    x.fillStyle = '#26333c'; for (let j = 0; j < 5; j++) for (let i = 0; i < 14; i++) { x.beginPath(); x.roundRect(24 + i * 27.4, 20 + j * 25.4, 23, 21, 3.5); x.fill(); }
-    x.fillStyle = '#26333c'; x.beginPath(); x.roundRect(100, 147, 230, 0, 0); x.fill();
-    x.fillStyle = '#dde5ea'; x.strokeStyle = '#aab7bf'; x.lineWidth = 2; x.beginPath(); x.roundRect(125, 168, 180, 108, 10); x.fill(); x.stroke(); }, 1);
-  { const k = new T.Mesh(new T.PlaneGeometry(4.0, 2.7), new T.MeshLambertMaterial({ map: keys })); k.rotation.x = -Math.PI / 2; k.position.set(0, .122, -.02); k.receiveShadow = true; lap.add(k); }
-  solid(new T.CylinderGeometry(.06, .06, 3.4, 12), mat('#8a98a1'), { p: lap, pos: [0, .1, -1.42], rot: [0, 0, Math.PI / 2], line: null });
-  const lid = new T.Group(); lid.position.set(0, .12, -1.42); lid.rotation.x = -.3; lap.add(lid);
-  { const g = new T.ExtrudeGeometry(rrect(4.3, 2.78, .2), { depth: .065, bevelEnabled: false, curveSegments: 8 }); g.translate(0, 1.39, -.065); solid(g, mat(ALU), { p: lid, angle: 30 });
-    const bz = new T.Mesh(new T.ShapeGeometry(rrect(4.18, 2.66, .16), 8), new T.MeshBasicMaterial({ color: '#111b21' })); bz.position.set(0, 1.39, .004); lid.add(bz); }
-  const scr = C(760, 480, () => {}, 1); const sm = new T.Mesh(new T.PlaneGeometry(3.94, 2.46), new T.MeshBasicMaterial({ map: scr })); sm.position.set(0, 1.42, .008); lid.add(sm);
-  const RowsD = ['Garrigue Matériaux|F-20418|2 340,00', 'Sud Carrelage|F-1187|1 195,20', 'Électro Huveaune|7731|418,90', 'Prado Peinture|FA-0932|864,00', 'Calanques Bois|22-618|3 120,50', 'Garrigue Matériaux|F-20431|259,00', 'Sud Carrelage|F-1192|67,20', 'Électro Huveaune|7758|1 903,68', 'Prado Peinture|FA-0947|540,00', 'Calanques Bois|22-640|712,30'];
+  slab(4.3, 3.0, .12, .22, ALU, { p: lap });
+  const keys = C(430, 300, (x, w, h) => {
+    x.fillStyle = '#ccd5db'; x.fillRect(0, 0, w, h);
+    x.fillStyle = '#b7c3ca'; x.beginPath(); x.roundRect(14, 12, w - 28, 160, 9); x.fill();
+    const u = (w - 40) / 15, g = 2.6, kh = 23, key = (px, py, kw, hh = kh) => { x.fillStyle = '#25313a'; x.beginPath(); x.roundRect(px + g / 2, py, kw - g, hh, 3.2); x.fill(); x.fillStyle = 'rgba(255,255,255,.07)'; x.beginPath(); x.roundRect(px + g / 2 + 1, py + 1, kw - g - 2, 3, 2); x.fill(); };
+    const rows = [[Array(14).fill(15 / 14), 11], [[...Array(13).fill(1), 2], kh], [[1.5, ...Array(12).fill(1), 1.5], kh], [[1.8, ...Array(11).fill(1), 2.2], kh], [[2.3, ...Array(10).fill(1), 2.7], kh]];
+    let y = 18; for (const [ks, hh] of rows) { let px = 20; for (const k of ks) { key(px, y, k * u, hh); px += k * u; } y += hh + 3; }
+    let px = 20; for (const k of [1, 1, 1, 1.25, 5.5, 1.25, 1]) { key(px, y, k * u); px += k * u; }
+    key(px, y + 12, u, 11); key(px + u, y, u, 11); key(px + u, y + 12, u, 11); key(px + 2 * u, y + 12, u, 11);
+    x.fillStyle = '#dfe6ea'; x.strokeStyle = '#a9b6be'; x.lineWidth = 1.6; x.beginPath(); x.roundRect(w / 2 - 92, 184, 184, 106, 9); x.fill(); x.stroke(); }, 2);
+  { const k = new T.Mesh(new T.PlaneGeometry(4.1, 2.86), new T.MeshLambertMaterial({ map: keys })); k.rotation.x = -Math.PI / 2; k.position.set(0, .122, -.02); k.receiveShadow = true; lap.add(k); }
+  solid(new T.CylinderGeometry(.06, .06, 3.4, 12), mat('#8a98a1'), { p: lap, pos: [0, .1, -1.47], rot: [0, 0, Math.PI / 2], line: null });
+  const lid = new T.Group(); lid.position.set(0, .12, -1.47); lid.rotation.x = -.3; lap.add(lid);
+  { const g = new T.ExtrudeGeometry(rrect(4.3, 2.8, .2), { depth: .065, bevelEnabled: false, curveSegments: 10 }); g.translate(0, 1.4, -.065); solid(g, mat(ALU), { p: lid, angle: 30 });
+    const bz = new T.Mesh(new T.ShapeGeometry(rrect(4.2, 2.7, .17), 10), new T.MeshBasicMaterial({ color: '#111b21' })); bz.position.set(0, 1.4, .004); lid.add(bz);
+    const camd = new T.Mesh(new T.CircleGeometry(.025, 12), new T.MeshBasicMaterial({ color: '#3b4a54' })); camd.position.set(0, 2.66, .006); lid.add(camd); }
+  const scr = C(760, 480, () => {}, 1);
+  const sm = new T.Mesh(roundUV(new T.ShapeGeometry(rrect(3.94, 2.46, .07), 10), 3.94, 2.46), new T.MeshBasicMaterial({ map: scr })); sm.position.set(0, 1.44, .008); lid.add(sm);
+  { const ol = outline(rrect(3.94, 2.46, .07).getPoints(12).map(q => new T.Vector3(q.x, q.y + 1.44, .01)), lm(1.2, '#0b1318')); lid.add(ol); }
+  const RowsD0 = ['Garrigue Matériaux|F-20418|2 340,00', 'Sud Carrelage|F-1187|1 195,20', 'Électro Huveaune|7731|418,90', 'Prado Peinture|FA-0932|864,00', 'Calanques Bois|22-618|3 120,50', 'Garrigue Matériaux|F-20431|259,00', 'Sud Carrelage|F-1192|67,20', 'Électro Huveaune|7758|1 903,68', 'Prado Peinture|FA-0947|540,00', 'Calanques Bois|22-640|712,30'];
+  const RowsD = [...RowsD0, ...RowsD0.map((r, i) => r.replace(/\d(?=[^|]*$)/, d => String((+d + i + 3) % 10))), ...RowsD0.map((r, i) => r.replace(/\d(?=[^|]*$)/, d => String((+d + i + 6) % 10)))];
+  const RowStart = []; RowsD.reduce((a, r) => (RowStart.push(a), a + r.split('|').reduce((b, v) => b + v.length + 2, 0)), 0);
   function drawSheet(typed, blink) {
     const x = scr.c, w = 760, h = 480; x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.fillStyle = '#164E63'; x.fillRect(0, 0, w, 44); tx(x, 'achats_decembre.xls', 22, 30, 19, 600, '#fff');
     x.fillStyle = '#E3EDF1'; x.fillRect(0, 44, w, 34); tx(x, 'Fournisseur', 50, 67, 16, 600, '#475569'); tx(x, 'Numéro', 390, 67, 16, 600, '#475569'); tx(x, 'Montant', w - 24, 67, 16, 600, '#475569', 'right');
-    let k = typed;
+    let cur = 0; while (cur < RowsD.length - 1 && RowStart[cur + 1] <= typed) cur++; const top = Math.max(0, Math.min(RowsD.length - 10, cur - 7));
     for (let i = 0; i < 10; i++) {
-      const y = 78 + i * 40; x.fillStyle = '#E2E8F0'; x.fillRect(0, y + 39, w, 1.5); x.fillRect(38, y, 1.5, 40); x.fillRect(374, y, 1.5, 40); x.fillRect(560, y, 1.5, 40); tx(x, String(i + 2), 19, y + 26, 14, 500, '#94a3b8', 'center');
-      RowsD[i].split('|').forEach((v, j) => {
+      const y = 78 + i * 40, ri = top + i; let k = typed - RowStart[ri]; x.fillStyle = '#E2E8F0'; x.fillRect(0, y + 39, w, 1.5); x.fillRect(38, y, 1.5, 40); x.fillRect(374, y, 1.5, 40); x.fillRect(560, y, 1.5, 40); tx(x, String(ri + 2), 19, y + 26, 14, 500, '#94a3b8', 'center');
+      RowsD[ri].split('|').forEach((v, j) => {
         const n2 = cl(Math.floor(k), 0, v.length), act = k >= 0 && k < v.length, px = [50, 386, w - 24][j];
         tx(x, v.slice(0, n2), px, y + 27, 18, 500, '#0F172A', j == 2 ? 'right' : 'left');
         if (act) { x.strokeStyle = '#0F766E'; x.lineWidth = 3; x.strokeRect([39, 375, 561][j], y + 1, [335, 185, 198][j], 37); if (blink) { x.fillStyle = '#0F172A'; const tw = x.measureText(v.slice(0, n2)).width; x.fillRect(j == 2 ? px + 3 : px + tw + 2, y + 10, 2, 21); } }
@@ -175,14 +188,19 @@ function start(host) {
     scr.needsUpdate = true;
   }
   // tasse
-  const mug = new T.Group(); mug.position.set(4.3, 0, 3.75); sc.add(mug);
-  { const ms = new T.Group(); ms.position.set(2.95, 0, 2.75); ms.rotation.y = -.12; sc.add(ms);
-    slab(.64, 1.0, .1, .3, '#eef2f4', { p: ms });
-    const dm = new T.Mesh(new T.SphereGeometry(.5, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), mat('#eef2f4')); dm.scale.set(.6, .3, 1); dm.position.y = .1; dm.castShadow = true; ms.add(dm);
-    box(.02, .02, .34, '#9aa8b0', { p: ms, pos: [0, .25, -.22], line: null }); }
-  solid(new T.CylinderGeometry(.42, .38, .9, 40), mat('#ffffff'), { p: mug, pos: [0, .45, 0], angle: 40 });
-  solid(new T.TorusGeometry(.24, .065, 10, 24, Math.PI * 1.1), mat('#ffffff'), { p: mug, pos: [.4, .46, 0], rot: [0, 0, -Math.PI * .55], line: null });
-  { const m = new T.Mesh(new T.CircleGeometry(.36, 32), mat('#5b4636')); m.rotation.x = -Math.PI / 2; m.position.y = .905; m.material.polygonOffset = false; mug.add(m); }
+  const mug = new T.Group(); mug.position.set(4.3, 0, 3.75); mug.rotation.y = -.5; sc.add(mug);
+  { const pr = [[0, .0], [.34, 0], [.38, .04], [.4, .12], [.43, .84], [.45, .9], [.44, .93], [.4, .93], [.385, .88], [.36, .22], [0, .2]].map(([a, b]) => new T.Vector2(a, b));
+    solid(new T.LatheGeometry(pr, 56), mat('#ffffff'), { p: mug, angle: 35 });
+    solid(new T.CylinderGeometry(.416, .406, .14, 56, 1, true), mat('#14B8A6'), { p: mug, pos: [0, .62, 0], line: null });
+    const hc = new T.CatmullRomCurve3([[.41, .76, 0], [.66, .78, 0], [.74, .55, 0], [.62, .3, 0], [.4, .26, 0]].map(q => new T.Vector3(...q)));
+    solid(new T.TubeGeometry(hc, 24, .055, 10, false), mat('#ffffff'), { p: mug, line: null });
+    const cf = new T.Mesh(new T.CircleGeometry(.372, 40), mat('#5b4636')); cf.rotation.x = -Math.PI / 2; cf.position.y = .8; cf.material.polygonOffset = false; mug.add(cf);
+    const cr = new T.Mesh(new T.RingGeometry(.25, .3, 40), new T.MeshBasicMaterial({ color: '#8a6a52', transparent: true, opacity: .6 })); cr.rotation.x = -Math.PI / 2; cr.position.y = .802; mug.add(cr); }
+  { const ms = new T.Group(); ms.position.set(2.95, 0, 2.85); ms.rotation.y = -.12; sc.add(ms);
+    const body = new T.Mesh(new T.SphereGeometry(.5, 40, 24, 0, Math.PI * 2, 0, Math.PI / 2), mat('#f3f6f8')); body.scale.set(.58, .36, 1); body.castShadow = true; body.receiveShadow = true; ms.add(body);
+    const e = []; for (let k = 0; k < 64; k++) { const a = k / 64 * Math.PI * 2; e.push(new T.Vector3(Math.cos(a) * .29, .004, Math.sin(a) * .5)); } ms.add(outline(e));
+    const sl = []; for (let k = 0; k <= 12; k++) { const zz = -.48 + k * .036, yy = .18 * Math.sqrt(Math.max(0, 1 - (zz / .5) ** 2)) + .003; sl.push(new T.Vector3(0, yy, zz)); } { const a = []; for (let k = 0; k < sl.length - 1; k++) a.push(sl[k].x, sl[k].y, sl[k].z, sl[k + 1].x, sl[k + 1].y, sl[k + 1].z); ms.add(new LineSegments2(new LineSegmentsGeometry().setPositions(a), lm(1.1, '#9aa8b0'))); }
+    solid(new T.CylinderGeometry(.045, .045, .05, 16), mat('#4b5a63'), { p: ms, pos: [0, .17, -.24], rot: [0, 0, Math.PI / 2], line: null }); }
   // lampe
   const LB = [7.6, 0, 1.1]; solid(new T.CylinderGeometry(.85, .95, .2, 40), mat('#164E63'), { pos: [LB[0], .1, LB[2]], angle: 40 });
   const rod = (a, b, rad = .09, c = '#164E63') => { const A = new T.Vector3(...a), B = new T.Vector3(...b), d = B.clone().sub(A); const m = solid(new T.CylinderGeometry(rad, rad, d.length(), 12), mat(c), { line: null }); m.position.copy(A).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); return m; };
@@ -195,82 +213,123 @@ function start(host) {
 
 
   // ---------- suite de la piece, a gauche (visible sur grand ecran)
-  { const D = new T.Group(); D.position.set(-17.5, 0, -6.9); sc.add(D);
-    const glass = new T.Mesh(new T.PlaneGeometry(6.4, 15.8), mat('#d7e6ec')); glass.position.set(0, 2.7, .02); glass.receiveShadow = true; D.add(glass);
-    // couloir derriere la vitre : bandes claires et lumieres du plafond
-    const cor = C(320, 530, (x, w, h) => { x.fillStyle = '#e4eef2'; x.fillRect(0, 0, w, h); x.fillStyle = '#d3e2e8'; x.beginPath(); x.moveTo(0, h); x.lineTo(w * .32, h * .55); x.lineTo(w * .68, h * .55); x.lineTo(w, h); x.fill();
-      x.fillStyle = '#c6d8df'; x.fillRect(w * .32, h * .22, w * .36, h * .33); x.fillStyle = '#f7fbfc'; for (let k = 0; k < 3; k++) { const y = 26 + k * 34, a = 40 + k * 26; x.fillRect(w / 2 - (w * .5 - a) / 1, y, (w * .5 - a) * 2, 6 - k); }
-      x.strokeStyle = '#b8ccd4'; x.lineWidth = 2; x.beginPath(); x.moveTo(w * .32, h * .22); x.lineTo(0, 0); x.moveTo(w * .68, h * .22); x.lineTo(w, 0); x.stroke(); }, 1);
-    const cm = new T.Mesh(new T.PlaneGeometry(2.7, 8.4), new T.MeshLambertMaterial({ map: cor, transparent: true, opacity: .55 })); cm.scale.y = 1.6; cm.position.set(-1.45, 3.2, .04); D.add(cm);
-    const fr = (w, h, x, y) => box(w, h, .3, '#ffffff', { p: D, pos: [x, y, .15], line: thin });
-    fr(6.8, .28, 0, 10.6); fr(.28, 15.8, -3.3, 2.7); fr(.28, 15.8, 3.3, 2.7); fr(.2, 15.8, -.05, 2.7); fr(3.2, .16, 1.6, 4.4);
-    box(.12, 1.1, .2, '#164E63', { p: D, pos: [-.45, 2.6, .36], line: null });
-    // bandeau depoli
-    const band = new T.Mesh(new T.PlaneGeometry(6.2, .5), mat('#ffffff')); band.position.set(0, 2.9, .05); D.add(band);
+  // porte interieure : chambranle, vantail avec vitrage depoli et panneau bas, poignee, charnieres
+  { const D = new T.Group(); D.position.set(-15.6, -5.2, -6.9); sc.add(D); const DW = 5.8, DH = 14.2;
+    box(.45, DH + .45, .3, '#ffffff', { p: D, pos: [-DW / 2 - .22, (DH + .45) / 2, .15], line: thin }); box(.45, DH + .45, .3, '#ffffff', { p: D, pos: [DW / 2 + .22, (DH + .45) / 2, .15], line: thin }); box(DW + .9, .45, .3, '#ffffff', { p: D, pos: [0, DH + .22, .15], line: thin });
+    box(DW, DH, .2, '#f4f7f8', { p: D, pos: [0, DH / 2, .1] });
+    const cor = C(300, 420, (x, w, h) => { x.fillStyle = '#dfeaee'; x.fillRect(0, 0, w, h); x.fillStyle = '#cfdfe5'; x.beginPath(); x.moveTo(0, h); x.lineTo(w * .3, h * .6); x.lineTo(w * .7, h * .6); x.lineTo(w, h); x.fill(); x.fillStyle = '#c3d6dd'; x.fillRect(w * .3, h * .25, w * .4, h * .35);
+      x.fillStyle = 'rgba(255,255,255,.55)'; for (let k = 0; k < 5; k++) x.fillRect(0, 30 + k * 80, w, 18); }, 1);
+    const gl = new T.Mesh(new T.PlaneGeometry(3.9, 5.6), new T.MeshLambertMaterial({ map: cor })); gl.position.set(0, 10.2, .21); D.add(gl);
+    box(4.3, .22, .08, '#ffffff', { p: D, pos: [0, 13.1, .24], line: thin }); box(4.3, .22, .08, '#ffffff', { p: D, pos: [0, 7.3, .24], line: thin }); box(.22, 6, .08, '#ffffff', { p: D, pos: [-2.04, 10.2, .24], line: thin }); box(.22, 6, .08, '#ffffff', { p: D, pos: [2.04, 10.2, .24], line: thin });
+    box(3.9, 5.2, .06, '#f4f7f8', { p: D, pos: [0, 3.5, .23], line: thin }); box(3.3, 4.6, .04, '#eef3f5', { p: D, pos: [0, 3.5, .27], line: thin });
+    solid(new T.CylinderGeometry(.2, .2, .08, 24), mat('#8a98a1'), { p: D, pos: [DW / 2 - .55, 7.3 - 1.6, .24], rot: [Math.PI / 2, 0, 0], line: thin }); box(.95, .14, .14, '#8a98a1', { p: D, pos: [DW / 2 - .95, 7.3 - 1.6, .36], line: thin });
+    for (const y of [1.6, 12.4]) box(.14, .9, .12, '#a8b4bb', { p: D, pos: [-DW / 2 + .04, y, .26], line: null });
   }
-  // porte-manteau : pied a trois branches, crochets reguliers, un manteau accroche
-  { const X = -10.2, Z = -5.3, Y = -5.2, H = 13.2; const P = new T.Group(); P.position.set(X, Y, Z); sc.add(P);
-    solid(new T.CylinderGeometry(.1, .13, H, 14), mat('#164E63'), { p: P, pos: [0, H / 2, 0], line: null });
-    for (const a of [.3, 2.4, 4.5]) { const f = box(1.7, .18, .24, '#164E63', { p: P, line: thin }); f.position.set(Math.cos(a) * .78, .09, Math.sin(a) * .78); f.rotation.y = -a; }
-    solid(new T.SphereGeometry(.22, 18, 12), mat('#14B8A6'), { p: P, pos: [0, H + .12, 0], line: null });
-    const hooks = [];
-    for (const a of [-.35, 1.75, 3.85]) { const c = Math.cos(a), sn = Math.sin(a), A = [X + c * .08, Y + H - .75, Z + sn * .08], B = [X + c * .62, Y + H - .2, Z + sn * .62];
-      rod(A, B, .055); solid(new T.SphereGeometry(.1, 12, 8), mat('#14B8A6'), { pos: B, line: null }); hooks.push(B); }
-    const h = hooks[0], coat = new T.Shape(); coat.moveTo(-.18, 0); coat.quadraticCurveTo(.5, -.08, .78, -.55); coat.lineTo(.86, -2.9); coat.quadraticCurveTo(0, -3.08, -.86, -2.9); coat.lineTo(-.78, -.55); coat.quadraticCurveTo(-.5, -.08, -.18, 0);
-    const cg = new T.ExtrudeGeometry(coat, { depth: .34, bevelEnabled: true, bevelSize: .08, bevelThickness: .08, bevelSegments: 3, curveSegments: 10 });
-    const cm = solid(cg, mat('#8fb0bc'), { pos: [h[0] + .12, h[1] + .05, h[2] + .2], rot: [0, -.35, 0], angle: 40 });
-    box(.04, 2.4, .04, '#5f8593', { p: cm, pos: [0, -1.75, .45], line: null });
-    const h2 = hooks[1], sf = new T.Shape(); sf.moveTo(-.16, 0); sf.lineTo(.16, 0); sf.lineTo(.22, -2.3); sf.lineTo(-.1, -2.4); sf.closePath();
-    solid(new T.ExtrudeGeometry(sf, { depth: .08, bevelEnabled: false }), mat('#14B8A6'), { pos: [h2[0], h2[1] - .02, h2[2] + .05], rot: [0, .5, .04], line: thin });
+  // petit arbre d'interieur, a gauche de la porte
+  { const G = new T.Group(); G.position.set(-20.2, -5.2, -4.4); sc.add(G);
+    solid(new T.CylinderGeometry(1.25, .95, 2.5, 40), mat('#164E63'), { p: G, pos: [0, 1.25, 0], angle: 40 }); solid(new T.CylinderGeometry(1.32, 1.32, .2, 40), mat('#1d5a70'), { p: G, pos: [0, 2.5, 0], angle: 40 });
+    tube([[0, 2.4, 0], [.2, 4.6, .1], [-.15, 6.8, 0], [.1, 8.6, 0]], .16, '#7b6a5c', { p: G });
+    tube([[.05, 6.2, 0], [.9, 7.4, .2], [1.5, 8.1, .2]], .08, '#7b6a5c', { p: G }); tube([[-.1, 7.0, 0], [-.9, 7.9, -.1], [-1.4, 8.7, 0]], .08, '#7b6a5c', { p: G });
+    const lf = [mat('#6fbfad'), mat('#8fd3c8'), mat('#5aa997')]; let sd = 3;
+    for (let k = 0; k < 26; k++) { sd = (sd * 48271) % 2147483647; const a = sd / 2147483647 * 6.28, b = ((sd >> 8) % 1000) / 1000, rr2 = 1.1 + b * 1.2, yy = 8.2 + Math.sin(a * 3) * .9 + (b - .5) * 1.6;
+      const m = new T.Mesh(new T.SphereGeometry(.62, 18, 12), lf[k % 3]); m.position.set(Math.cos(a) * rr2, yy, Math.sin(a) * rr2 * .7); m.scale.set(1.15, .8, .9); m.castShadow = true; G.add(m); }
+  }
+  // porte-manteau classique : pied tripode courbe, crochets en S, manteau, chapeau, echarpe
+  { const X = -10.4, Z = -5.3, Y = -5.2, H = 12.6; const P = new T.Group(); P.position.set(X, Y, Z); sc.add(P); const WD = '#164E63';
+    solid(new T.CylinderGeometry(.1, .15, H, 16), mat(WD), { p: P, pos: [0, H / 2, 0], line: null });
+    solid(new T.SphereGeometry(.24, 18, 12), mat('#14B8A6'), { p: P, pos: [0, H + .14, 0], line: null });
+    for (const a of [.4, 2.5, 4.6]) { const c = Math.cos(a), sn = Math.sin(a); tube([[c * .08, 1.9, sn * .08], [c * .5, .9, sn * .5], [c * 1.05, .2, sn * 1.05], [c * 1.35, .06, sn * 1.35]], .09, WD, { p: P }); solid(new T.SphereGeometry(.12, 12, 8), mat(WD), { p: P, pos: [c * 1.38, .1, sn * 1.38], line: null }); }
+    const hk = []; for (const a of [1.45, 3.02, 4.59, 6.16]) { const c = Math.cos(a), sn = Math.sin(a), y0 = H - .9;
+      tube([[c * .09, y0, sn * .09], [c * .4, y0 - .05, sn * .4], [c * .62, y0 + .25, sn * .62], [c * .58, y0 + .6, sn * .58]], .05, WD, { p: P }); solid(new T.SphereGeometry(.085, 12, 8), mat('#14B8A6'), { p: P, pos: [c * .58, y0 + .64, sn * .58], line: null }); hk.push([c, sn, y0]); }
+    { const [c, sn, y0] = hk[0], sh = new T.Shape();
+      sh.moveTo(-.2, 0); sh.quadraticCurveTo(-.55, -.05, -.95, -.42); sh.quadraticCurveTo(-1.08, -.6, -1.05, -1.0); sh.lineTo(-.98, -2.3); sh.quadraticCurveTo(-1.02, -3.3, -1.1, -3.9); sh.quadraticCurveTo(0, -4.05, 1.1, -3.9); sh.quadraticCurveTo(1.02, -3.3, .98, -2.3); sh.lineTo(1.05, -1.0); sh.quadraticCurveTo(1.08, -.6, .95, -.42); sh.quadraticCurveTo(.55, -.05, .2, 0); sh.quadraticCurveTo(0, .06, -.2, 0);
+      const cg = new T.ExtrudeGeometry(sh, { depth: .22, bevelEnabled: true, bevelSize: .16, bevelThickness: .16, bevelSegments: 4, curveSegments: 14 });
+      const cm = solid(cg, mat('#8fb0bc'), { p: P, angle: 45 }); cm.position.set(c * .7, y0 + .42, sn * .7 + .05); cm.rotation.y = -.15;
+      const col = new T.Shape(); col.moveTo(-.2, 0); col.lineTo(0, -1.0); col.lineTo(.2, 0); col.lineTo(.5, -.15); col.lineTo(.05, -1.25); col.lineTo(-.05, -1.25); col.lineTo(-.5, -.15); col.closePath();
+      solid(new T.ExtrudeGeometry(col, { depth: .05, bevelEnabled: false }), mat('#6f95a3'), { p: cm, pos: [0, -.02, .4], line: thin });
+      for (const yb of [-1.6, -2.3, -3.0]) solid(new T.SphereGeometry(.07, 10, 8), mat('#164E63'), { p: cm, pos: [.12, yb, .4], line: null });
+      box(.03, 2.5, .02, '#6f95a3', { p: cm, pos: [0, -2.55, .39], line: null }); }
+    { const [c, sn, y0] = hk[2], hat = new T.Group(); hat.position.set(c * .62, y0 + .72, sn * .62); hat.rotation.set(.35, 0, -.3); P.add(hat);
+      solid(new T.CylinderGeometry(.78, .78, .07, 36), mat('#1d5a70'), { p: hat, line: thin }); solid(new T.CylinderGeometry(.42, .47, .55, 32), mat('#1d5a70'), { p: hat, pos: [0, .3, 0], line: thin }); solid(new T.CylinderGeometry(.475, .475, .1, 32, 1, true), mat('#14B8A6'), { p: hat, pos: [0, .1, 0], line: null }); }
+    { const [c, sn, y0] = hk[1]; tube([[c * .6, y0 + .5, sn * .6], [c * .7, y0 - .4, sn * .7 + .1], [c * .75, y0 - 1.8, sn * .75 + .15], [c * .72, y0 - 2.6, sn * .72 + .1]], .13, '#14B8A6', { p: P }); }
   }
   // sansevieria, a droite du porte-manteau
-  { const G = new T.Group(); G.position.set(-8.4, -5.2, -5.6); sc.add(G);
+  { const G = new T.Group(); G.position.set(-8.3, -5.2, -5.6); sc.add(G);
     solid(new T.CylinderGeometry(.82, .62, 2.6, 32), mat('#ffffff'), { p: G, pos: [0, 1.3, 0], angle: 40 }); box(1.66, .22, .06, '#164E63', { p: G, pos: [0, 2.2, .8], line: null });
     const blade = (h, w) => { const sh = new T.Shape(); sh.moveTo(-w / 2, 0); sh.bezierCurveTo(-w * .65, h * .45, -w * .32, h * .86, 0, h); sh.bezierCurveTo(w * .32, h * .86, w * .65, h * .45, w / 2, 0); sh.closePath(); return new T.ExtrudeGeometry(sh, { depth: .05, bevelEnabled: false, curveSegments: 10 }); };
     [[0, 4.8, .36, 0, 0], [.34, 4.0, .32, .55, -.1], [-.36, 4.3, .32, -.6, .09], [.16, 3.3, .3, 1.6, -.17], [-.2, 3.6, .31, 2.4, .14], [.42, 2.9, .28, 3.1, -.2], [-.44, 3.1, .28, -2.2, .2]].forEach(([dx, hh, w, ry, rz], k) => {
       const m = solid(blade(hh, w), mat(k % 2 ? '#3f8f7c' : '#2c7463'), { p: G, line: thin, angle: 30 }); m.scale.set(1, 1.4, 1); m.position.set(dx, 2.5, ((k % 3) - 1) * .18); m.rotation.set(0, ry, rz); });
   }
-  // grande plante au sol, derriere le bureau
-  { const lf = mat('#8fd3c8'); const X = -15.6, Z = -3.2, Y0 = -5.2;
-    solid(new T.CylinderGeometry(1.1, .85, 2.6, 32), mat('#ffffff'), { pos: [X, Y0 + 1.3, Z], angle: 40 });
-    [[0, 6.8, 0, 0, 1.25], [-.8, 5.6, .2, .45, 1.1], [.8, 5.9, -.1, -.4, 1.15], [-1.3, 4.3, .3, .8, .95], [1.25, 4.5, .2, -.8, .95], [-.3, 4.0, .5, .25, .9], [.5, 3.4, .4, -.5, .8]]
-      .forEach(([dx, y, dz, rz, k]) => solid(new T.SphereGeometry(.55, 20, 12), lf, { pos: [X + dx, Y0 + y - .6, Z + dz], rot: [0, 0, rz], line: thin }).scale.set(.75 * k, 2.1 * k, .35));
-  }
-
-
   // ---------- objets des sections apres l'histoire (apparaissent en douceur)
   const extras = {};
   const grow = (name, g) => { g.scale.setScalar(.001); g.visible = false; extras[name] = { g, k: 0 }; return g; };
-  // bureau de facturation (tarifs), plus loin a droite : calculatrice, deux cartes, factures reglees, graphique au mur
-  { const g = grow('pay', new T.Group()); g.position.set(22, 0, .8); sc.add(g);
+  // bureau de facturation (tarifs), plus loin a droite : calculatrice, cartes, factures, classeurs, stylo, grand tableau mural
+  { const g = grow('pay', new T.Group()); g.position.set(24.2, 0, .8); sc.add(g);
+    // calculatrice de bureau : corps incline, ecran LCD, touches en relief
     const calc = new T.Group(); calc.position.set(3.15, 0, .7); calc.rotation.y = -.22; g.add(calc);
-    slab(1.9, 2.6, .22, .18, '#e8eff2', { p: calc });
-    const ck = C(190, 260, (x, w, h) => { x.fillStyle = '#e8eff2'; x.fillRect(0, 0, w, h); x.fillStyle = '#164E63'; x.beginPath(); x.roundRect(16, 14, w - 32, 50, 8); x.fill(); x.fillStyle = '#5FD0C4'; for (let i = 0; i < 5; i++) x.fillRect(w - 40 - i * 22, 30, 14, 20);
-      for (let j = 0; j < 5; j++) for (let i = 0; i < 4; i++) { x.fillStyle = i === 3 ? '#14B8A6' : '#ffffff'; x.strokeStyle = '#9fb3bd'; x.lineWidth = 1.5; x.beginPath(); x.roundRect(18 + i * 40, 80 + j * 34, 32, 26, 6); x.fill(); x.stroke(); } }, 2);
-    { const m = new T.Mesh(new T.PlaneGeometry(1.76, 2.44), new T.MeshLambertMaterial({ map: ck })); m.rotation.x = -Math.PI / 2; m.position.y = .225; calc.add(m); }
+    { const pf = new T.Shape(); pf.moveTo(-1.3, 0); pf.lineTo(1.3, 0); pf.lineTo(1.3, .16); pf.lineTo(-1.3, .42); pf.closePath();
+      const cg = new T.ExtrudeGeometry(pf, { depth: 1.9, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 2 }); cg.translate(0, 0, -.95); cg.rotateY(Math.PI / 2);
+      solid(cg, mat('#e6edf0'), { p: calc, angle: 35 });
+      const top = new T.Group(); top.position.set(0, .29, 0); top.rotation.x = Math.atan2(.26, 2.6); calc.add(top);
+      box(1.5, .05, .5, '#cfe3dc', { p: top, pos: [0, .02, -.82], line: thin }); box(.6, .03, .16, '#2b3a44', { p: top, pos: [.42, .02, -1.16], line: null });
+      const lcd = C(150, 50, (x, w, h) => { x.fillStyle = '#cfe3dc'; x.fillRect(0, 0, w, h); x.fillStyle = '#2b4a4a'; for (let i = 0; i < 6; i++) { const xx = w - 22 - i * 20; x.fillRect(xx, 10, 12, 3); x.fillRect(xx, 24, 12, 3); x.fillRect(xx, 37, 12, 3); x.fillRect(xx + 10, 12, 3, 12); x.fillRect(xx, 26, 3, 12); } }, 2);
+      const lm2 = new T.Mesh(new T.PlaneGeometry(1.42, .44), new T.MeshBasicMaterial({ map: lcd })); lm2.rotation.x = -Math.PI / 2; lm2.position.set(0, .048, -.82); top.add(lm2);
+      for (let j = 0; j < 5; j++) for (let i = 0; i < 4; i++) { const op = i === 3, eq = op && j === 4; slab(.28, .24, .07, .05, eq ? '#164E63' : op ? '#14B8A6' : '#ffffff', { p: top, pos: [-.5 + i * .34, .02, -.4 + j * .3], line: thin }); } }
+    // deux cartes bancaires posees l'une sur l'autre
     const cardTex = (a, b, dark) => C(340, 214, (x, w, h) => { const gr = x.createLinearGradient(0, 0, w, h); gr.addColorStop(0, a); gr.addColorStop(1, b); x.fillStyle = gr; x.fillRect(0, 0, w, h);
       x.fillStyle = 'rgba(255,255,255,.10)'; x.beginPath(); x.arc(w * .92, h * .1, 150, 0, 7); x.fill();
       const cg2 = x.createLinearGradient(30, 70, 90, 120); cg2.addColorStop(0, '#f7d58a'); cg2.addColorStop(1, '#d9a94a'); x.fillStyle = cg2; x.beginPath(); x.roundRect(34, 74, 56, 42, 7); x.fill(); x.strokeStyle = 'rgba(120,84,20,.5)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(34, 95); x.lineTo(90, 95); x.moveTo(62, 74); x.lineTo(62, 116); x.stroke();
       x.strokeStyle = dark ? 'rgba(255,255,255,.75)' : 'rgba(22,78,99,.6)'; x.lineWidth = 3; x.lineCap = 'round'; for (let k = 0; k < 3; k++) { x.beginPath(); x.arc(108, 95, 8 + k * 7, -.8, .8); x.stroke(); }
       x.fillStyle = dark ? 'rgba(255,255,255,.8)' : 'rgba(22,78,99,.7)'; for (let gp = 0; gp < 4; gp++) for (let d = 0; d < 4; d++) { x.beginPath(); x.arc(36 + gp * 66 + d * 12, 158, 3.4, 0, 7); x.fill(); }
       x.fillStyle = dark ? 'rgba(255,255,255,.55)' : 'rgba(22,78,99,.45)'; x.beginPath(); x.roundRect(36, 182, 110, 8, 4); x.fill();
-      x.globalAlpha = .85; x.fillStyle = dark ? '#F3C263' : '#164E63'; x.beginPath(); x.arc(w - 64, h - 40, 17, 0, 7); x.fill(); x.fillStyle = dark ? '#14B8A6' : '#14B8A6'; x.beginPath(); x.arc(w - 42, h - 40, 17, 0, 7); x.fill(); x.globalAlpha = 1; }, 2);
+      x.globalAlpha = .85; x.fillStyle = dark ? '#F3C263' : '#164E63'; x.beginPath(); x.arc(w - 64, h - 40, 17, 0, 7); x.fill(); x.fillStyle = '#14B8A6'; x.beginPath(); x.arc(w - 42, h - 40, 17, 0, 7); x.fill(); x.globalAlpha = 1; }, 2);
     const card = (tex, pos, ry) => { const c = new T.Group(); c.position.set(...pos); c.rotation.y = ry; g.add(c); slab(2.5, 1.58, .035, .13, '#ffffff', { p: c, line: thin });
-      const m = new T.Mesh(new T.ShapeGeometry(rrect(2.5, 1.58, .13), 8), new T.MeshLambertMaterial({ map: tex })); m.rotation.x = -Math.PI / 2; m.position.y = .037; c.add(m);
-      const uv = m.geometry.attributes.uv, ps = m.geometry.attributes.position; for (let k = 0; k < uv.count; k++) uv.setXY(k, ps.getX(k) / 2.5 + .5, ps.getY(k) / 1.58 + .5); uv.needsUpdate = true; return c; };
-    extras.cardA = card(cardTex('#164E63', '#0F766E', true), [.5, 0, 1.4], .3);
-    extras.cardB = card(cardTex('#f4fbfa', '#bfe9e2', false), [1.25, .04, .85], -.18);
+      const m = new T.Mesh(roundUV(new T.ShapeGeometry(rrect(2.5, 1.58, .13), 8), 2.5, 1.58), new T.MeshLambertMaterial({ map: tex })); m.rotation.x = -Math.PI / 2; m.position.y = .037; c.add(m); return c; };
+    extras.cardA = card(cardTex('#164E63', '#0F766E', true), [-.7, 0, 2.3], .28);
+    extras.cardB = card(cardTex('#f4fbfa', '#bfe9e2', false), [0, .04, 1.85], -.16);
+    // bac a factures avec factures reglees et tampon
     const inv = C(210, 297, (x, w, h) => { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.fillStyle = '#164E63'; x.beginPath(); x.roundRect(18, 20, 70, 10, 5); x.fill(); x.fillStyle = '#d5dfe4'; for (let i = 0; i < 9; i++) { x.beginPath(); x.roundRect(18, 56 + i * 20, 120 + (i * 37) % 50, 6, 3); x.fill(); x.beginPath(); x.roundRect(w - 56, 56 + i * 20, 38, 6, 3); x.fill(); }
       x.fillStyle = '#164E63'; x.beginPath(); x.roundRect(w - 90, 250, 72, 12, 6); x.fill(); }, 2);
-    for (let k = 0; k < 3; k++) { const d = new T.Mesh(new T.BoxGeometry(2.1, .03, 2.97), [mat('#fff'), mat('#fff'), new T.MeshLambertMaterial({ map: inv }), mat('#fff'), mat('#fff'), mat('#fff')]); d.position.set(1.4 + k * .06, .02 + k * .035, -1.7 - k * .05); d.rotation.y = .1 + k * .05; d.castShadow = d.receiveShadow = true; d.add(edges(d.geometry, 28, thin)); g.add(d); }
+    const tray = new T.Group(); tray.position.set(.9, 0, -1.6); tray.rotation.y = .08; g.add(tray);
+    box(2.6, .08, 3.4, '#164E63', { p: tray, pos: [0, .04, 0] }); box(.08, .34, 3.4, '#164E63', { p: tray, pos: [-1.26, .2, 0], line: thin }); box(.08, .34, 3.4, '#164E63', { p: tray, pos: [1.26, .2, 0], line: thin }); box(2.6, .34, .08, '#164E63', { p: tray, pos: [0, .2, -1.66], line: thin });
+    for (let k = 0; k < 4; k++) { const d = new T.Mesh(new T.BoxGeometry(2.1, .03, 2.97), [mat('#fff'), mat('#fff'), new T.MeshLambertMaterial({ map: inv }), mat('#fff'), mat('#fff'), mat('#fff')]); d.position.set(k * .03, .1 + k * .035, .05 - k * .04); d.rotation.y = -.05 + k * .03; d.castShadow = d.receiveShadow = true; d.add(edges(d.geometry, 28, thin)); tray.add(d); }
     const st = C(120, 120, (x, w, h) => { x.clearRect(0, 0, w, h); x.strokeStyle = '#15803D'; x.lineWidth = 7; x.beginPath(); x.arc(60, 60, 48, 0, 7); x.stroke(); x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = 9; x.beginPath(); x.moveTo(38, 62); x.lineTo(54, 78); x.lineTo(84, 44); x.stroke(); }, 2);
-    const stamp = new T.Mesh(new T.PlaneGeometry(.95, .95), new T.MeshBasicMaterial({ map: st, transparent: true, depthWrite: false })); stamp.rotation.set(-Math.PI / 2, 0, .25); stamp.position.set(1.8, .14, -1.2); g.add(stamp); extras.stamp = stamp;
-    const pen = solid(new T.CylinderGeometry(.06, .06, 1.9, 12), mat('#164E63'), { p: g, pos: [2.8, .07, -1.3], rot: [0, .5, Math.PI / 2], line: thin });
-    const fr = new T.Group(); fr.position.set(2.0, 5.7, -7.6); g.add(fr); box(5.2, 3.5, .18, '#ffffff', { p: fr, pos: [0, 0, 0] });
-    const ch = C(480, 310, (x, w, h) => { x.fillStyle = '#F8FAFC'; x.fillRect(0, 0, w, h); x.strokeStyle = '#E2E8F0'; x.lineWidth = 2; for (let i = 1; i < 5; i++) { x.beginPath(); x.moveTo(30, i * 56); x.lineTo(w - 30, i * 56); x.stroke(); }
-      [90, 120, 110, 160, 175, 210, 240].forEach((v, i) => { x.fillStyle = i === 6 ? '#14B8A6' : '#164E63'; x.globalAlpha = i === 6 ? 1 : .35 + i * .08; x.beginPath(); x.roundRect(44 + i * 60, h - 30 - v, 36, v, 6); x.fill(); }); x.globalAlpha = 1;
-      x.strokeStyle = '#0F766E'; x.lineWidth = 4; x.lineJoin = 'round'; x.beginPath(); [90, 120, 110, 160, 175, 210, 240].forEach((v, i) => x[i ? 'lineTo' : 'moveTo'](62 + i * 60, h - 44 - v)); x.stroke(); }, 1);
-    { const m = new T.Mesh(new T.PlaneGeometry(4.8, 3.1), new T.MeshBasicMaterial({ map: ch })); m.position.z = .1; fr.add(m); }
+    const stamp = new T.Mesh(new T.PlaneGeometry(.95, .95), new T.MeshBasicMaterial({ map: st, transparent: true, depthWrite: false })); stamp.rotation.set(-Math.PI / 2, 0, .25); stamp.position.set(.35, .25, .4); tray.add(stamp); extras.stamp = stamp;
+    // stylo pose a plat : corps, embout, capuchon et agrafe
+    const pen = new T.Group(); pen.position.set(2.0, .065, 2.5); pen.rotation.y = .35; g.add(pen);
+    solid(new T.CylinderGeometry(.065, .065, 1.5, 16), mat('#ffffff'), { p: pen, rot: [0, 0, Math.PI / 2], line: thin });
+    solid(new T.ConeGeometry(.065, .24, 16), mat('#c7d2d8'), { p: pen, pos: [-.87, 0, 0], rot: [0, 0, Math.PI / 2], line: null });
+    solid(new T.CylinderGeometry(.075, .075, .55, 16), mat('#164E63'), { p: pen, pos: [.55, 0, 0], rot: [0, 0, Math.PI / 2], line: thin }); box(.42, .03, .05, '#8a98a1', { p: pen, pos: [.5, .09, 0], line: null });
+    // classeurs debout au fond
+    [['#164E63', 0], ['#14B8A6', .62], ['#e3edf1', 1.24], ['#0F766E', 1.86]].forEach(([c, dx]) => { const b = box(.55, 2.6, 2.0, c, { p: g, pos: [-2.6 + dx, 1.3, -2.4] }); box(.3, .8, .02, '#ffffff', { p: b, pos: [0, .5, 1.01], line: null }); });
+    // petite plante grasse
+    { const pl = new T.Group(); pl.position.set(5.6, 0, -1.6); g.add(pl); solid(new T.CylinderGeometry(.5, .4, .7, 28), mat('#ffffff'), { p: pl, pos: [0, .35, 0], angle: 40 });
+      for (let k = 0; k < 7; k++) { const a = k / 7 * 6.28; const lf = new T.Mesh(new T.SphereGeometry(.2, 12, 8), mat(k % 2 ? '#6fbfad' : '#8fd3c8')); lf.scale.set(.7, 1.6, .5); lf.position.set(Math.cos(a) * .18, .9, Math.sin(a) * .18); lf.rotation.set(Math.sin(a) * .5, 0, -Math.cos(a) * .5); lf.castShadow = true; pl.add(lf); } }
+    // grand tableau mural : graphique, notes en euros et dollars, carte de France et expeditions
+    const fr = new T.Group(); fr.position.set(1.6, 5.9, -7.6); fr.scale.setScalar(.82); g.add(fr); box(10.6, 5.2, .18, '#ffffff', { p: fr, pos: [0, 0, 0] });
+    const wb = C(1020, 500, (x, w, h) => { x.fillStyle = '#F8FAFC'; x.fillRect(0, 0, w, h);
+      // graphique en barres
+      x.strokeStyle = '#E2E8F0'; x.lineWidth = 2; for (let i = 1; i < 5; i++) { x.beginPath(); x.moveTo(30, 60 + i * 60); x.lineTo(330, 60 + i * 60); x.stroke(); }
+      const v = [70, 95, 88, 130, 145, 175, 205]; v.forEach((y, i) => { x.fillStyle = i === 6 ? '#14B8A6' : '#164E63'; x.globalAlpha = i === 6 ? 1 : .35 + i * .09; x.beginPath(); x.roundRect(42 + i * 41, 360 - y, 26, y, 5); x.fill(); }); x.globalAlpha = 1;
+      x.strokeStyle = '#0F766E'; x.lineWidth = 4; x.lineJoin = 'round'; x.beginPath(); v.forEach((y, i) => x[i ? 'lineTo' : 'moveTo'](55 + i * 41, 348 - y)); x.stroke();
+      // notes adhesives avec symboles
+      const note = (nx, ny, c, sym, r) => { x.save(); x.translate(nx, ny); x.rotate(r); x.fillStyle = 'rgba(15,58,75,.12)'; x.fillRect(-46, -40, 96, 92); x.fillStyle = c; x.fillRect(-50, -46, 96, 92); x.fillStyle = '#164E63'; x.fillRect(-8, -52, 16, 12);
+        x.font = '800 54px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.fillStyle = '#164E63'; x.fillText(sym, -2, 18); x.restore(); };
+      note(430, 110, '#FDEAC4', '€', -.06); note(545, 96, '#CDF2EE', '$', .07); note(470, 236, '#E6DEFA', '%', .05); note(585, 230, '#FDEAEA', '€', -.08);
+      x.fillStyle = '#d5dfe4'; for (let i = 0; i < 4; i++) { x.beginPath(); x.roundRect(400, 330 + i * 26, 170 - i * 24, 9, 4); x.fill(); }
+      // carte de France avec expeditions
+      const F = [[50, 2], [62, 8], [75, 12], [88, 20], [86, 32], [92, 45], [84, 52], [86, 66], [93, 78], [82, 88], [66, 92], [52, 95], [40, 88], [30, 90], [18, 82], [20, 66], [12, 52], [4, 40], [14, 34], [28, 30], [32, 18], [42, 12]];
+      const mx = 690, my = 50, sc2 = 3.4; x.beginPath(); F.forEach(([a, b], i) => x[i ? 'lineTo' : 'moveTo'](mx + a * sc2, my + b * sc2)); x.closePath(); x.fillStyle = '#E4F6F4'; x.fill(); x.strokeStyle = '#164E63'; x.lineWidth = 4; x.stroke();
+      x.beginPath(); x.ellipse(mx + 97 * sc2, my + 94 * sc2, 8, 16, .2, 0, 7); x.fill(); x.stroke();
+      const C2 = [[44, 24], [70, 70], [60, 86], [30, 60], [80, 30]]; x.setLineDash([9, 8]); x.strokeStyle = '#14B8A6'; x.lineWidth = 3.5; x.beginPath(); C2.slice(1).forEach(([a, b]) => { x.moveTo(mx + 60 * sc2, my + 86 * sc2); x.lineTo(mx + a * sc2, my + b * sc2); }); x.stroke(); x.setLineDash([]);
+      C2.forEach(([a, b], i) => { x.fillStyle = i === 2 ? '#F3C263' : '#164E63'; x.beginPath(); x.arc(mx + a * sc2, my + b * sc2, i === 2 ? 11 : 8, 0, 7); x.fill(); });
+      // camion et colis
+      const tx0 = 700, ty0 = 420; x.fillStyle = '#164E63'; x.beginPath(); x.roundRect(tx0, ty0 - 40, 80, 44, 5); x.fill(); x.fillStyle = '#14B8A6'; x.beginPath(); x.roundRect(tx0 + 82, ty0 - 26, 36, 30, 5); x.fill(); x.fillStyle = '#F8FAFC'; x.fillRect(tx0 + 92, ty0 - 20, 16, 11);
+      x.fillStyle = '#123F50'; [tx0 + 20, tx0 + 96].forEach(cx => { x.beginPath(); x.arc(cx, ty0 + 8, 10, 0, 7); x.fill(); });
+      [[860, 412, 44], [910, 412, 44], [884, 370, 40]].forEach(([bx, by, s2]) => { x.fillStyle = '#F3C263'; x.fillRect(bx - s2 / 2, by - s2 / 2, s2, s2); x.strokeStyle = '#123F50'; x.lineWidth = 2.5; x.strokeRect(bx - s2 / 2, by - s2 / 2, s2, s2); x.beginPath(); x.moveTo(bx, by - s2 / 2); x.lineTo(bx, by + s2 / 2); x.stroke(); });
+    }, 1);
+    { const m = new T.Mesh(new T.PlaneGeometry(10.2, 5.0), new T.MeshBasicMaterial({ map: wb })); m.position.z = .1; fr.add(m); }
+    box(10.8, .16, .5, '#e3edf1', { p: fr, pos: [0, -2.7, .25], line: thin });
   }
   // tableau de liege avec des notes (questions), sur le mur a droite de la lampe
   { const g = grow('faq', new T.Group()); g.position.set(13.2, 5.4, -6.85); sc.add(g);
@@ -280,10 +339,18 @@ function start(host) {
     extras.notes = notes;
     const qm = C(160, 160, (x, w, h) => { x.clearRect(0, 0, w, h); x.font = '800 150px Inter, system-ui, sans-serif'; x.fillStyle = '#14B8A6'; x.textAlign = 'center'; x.fillText('?', w / 2, 135); }, 1);
     const q = new T.Mesh(new T.PlaneGeometry(1.3, 1.3), new T.MeshBasicMaterial({ map: qm, transparent: true })); q.position.set(-.4, 1.3, .25); g.add(q); extras.qmark = q; }
-  // casque audio (contact)
-  { const g = grow('visio', new T.Group()); g.position.set(-3.3, 0, 2.6); g.rotation.y = .5; sc.add(g);
-    solid(new T.TorusGeometry(.85, .1, 10, 28, Math.PI), mat('#164E63'), { p: g, pos: [0, .35, 0], rot: [-Math.PI / 2, 0, 0], line: null });
-    for (const sx of [-1, 1]) solid(new T.CylinderGeometry(.36, .36, .32, 24), mat('#14B8A6'), { p: g, pos: [sx * .85, .18, 0], line: thin }); }
+  // casque audio (contact), pose sur le bureau : arceau, coussinets, micro
+  { const g = grow('visio', new T.Group()); g.position.set(3.9, 0, .5); g.rotation.y = -.5; sc.add(g);
+    const arc = []; for (let k = 0; k <= 20; k++) { const a = Math.PI * k / 20; arc.push([Math.cos(a) * .82, .45 + Math.sin(a) * 1.05, 0]); }
+    tube(arc, .07, '#164E63', { p: g }); tube(arc.slice(6, 15).map(([a, b]) => [a, b - .06, 0]), .11, '#1d5a70', { p: g });
+    for (const sx of [-1, 1]) { const cup = new T.Group(); cup.position.set(sx * .9, .45, 0); g.add(cup);
+      solid(new T.CylinderGeometry(.46, .46, .26, 32), mat('#164E63'), { p: cup, rot: [0, 0, Math.PI / 2], line: thin });
+      const cu = new T.Mesh(new T.TorusGeometry(.34, .12, 12, 28), mat('#2c3e47')); cu.rotation.y = Math.PI / 2; cu.position.x = -sx * .15; cup.add(cu);
+      solid(new T.CylinderGeometry(.2, .2, .28, 20), mat('#14B8A6'), { p: cup, pos: [sx * .02, 0, 0], rot: [0, 0, Math.PI / 2], line: null });
+      tube([[sx * .9, .7, 0], [sx * .88, 1.0, 0]], .04, '#8a98a1', { p: g }); }
+    tube([[-1.04, .35, .1], [-1.0, .15, .55], [-.7, .12, .95], [-.35, .14, 1.1]], .035, '#123F50', { p: g });
+    solid(new T.SphereGeometry(.11, 14, 10), mat('#2c3e47'), { p: g, pos: [-.3, .14, 1.12], line: null });
+  }
   // ecrans des sections
   function drawSection(kind, now) {
     const x = scr.c, w = 760, h = 480, t = now / 1000;
@@ -357,14 +424,14 @@ function start(host) {
   const SECT = ['pay', 'play', 'calm', 'faq', 'visio'];
   // [position, cible] par section ; ordinateur (large) puis telephone (portrait)
   const SHOT = {
-    pay: [[22.6, 6.4, 12.0], [22.6, 1.8, -1]], play: [[0, 4.3, 9.4], [0, 2.0, -1]], calm: [[-1, 6.8, 14.2], [0, 4.0, -3]],
-    faq: [[7.5, 6.2, 11.5], [10.5, 4.6, -4]], visio: [[-2.6, 4.2, 9.4], [-3.4, 2.0, -1]] };
+    pay: [[24.6, 7.2, 14.2], [24.6, 2.4, -1]], play: [[0, 4.3, 9.4], [0, 2.0, -1]], calm: [[-1, 6.8, 14.2], [0, 4.0, -3]],
+    faq: [[7.5, 6.2, 11.5], [10.5, 4.6, -4]], visio: [[-1.2, 4.3, 9.6], [-2.0, 2.0, -1]] };
   const camP = V(0, 6, 13), camL = V(0, 3.2, -3), goP = V(0, 0, 0), goL = V(0, 0, 0);
   let camInit = false;
   function camera(g) {
     if (g >= 8) {
       const sh = SHOT[SECT[Math.floor(g) - 8]] || SHOT.calm; goP.set(...sh[0]); goL.set(...sh[1]);
-      if (portrait) { const fx = { pay: 24, visio: 0, faq: 13, play: 0, calm: 0 }[SECT[Math.floor(g) - 8]] ?? 0; goL.x = fx; goP.x = fx; goP.z += 3.5; goP.y += 1; }
+      if (portrait) { const fx = { pay: 24.5, visio: 0, faq: 13, play: 0, calm: 0 }[SECT[Math.floor(g) - 8]] ?? 0; goL.x = fx; goP.x = fx; goP.z += 3.5; goP.y += 1; }
       if (!camInit) { camP.copy(cam.position); camL.copy(lastL); camInit = true; }
       camP.lerp(goP, .06); camL.lerp(goL, .06); if (camP.distanceTo(goP) > .01) dirty = true;
       const tt = performance.now() / 1000; cam.position.set(camP.x + Math.sin(tt * .3) * .35, camP.y + Math.sin(tt * .37) * .12, camP.z); cam.lookAt(camL); return;
@@ -385,9 +452,9 @@ function start(host) {
     const { i, t } = S;
     let night = .12, pile = 0, gone = 0, minutes = 18 * 60, lampOn = 0, screen = 'sheet', typed = 30 + t * 60, lidK = 0, fk = 1;
     if (i === 0) { minutes = 18 * 60 + 6 * t; }
-    else if (i === 1) { night = mix(.12, 1, ins(seg(t, 0, .6))); pile = t; minutes = mix(18 * 60 + 10, 22 * 60 + 47, t); lampOn = ins(seg(t, .3, .4)); typed = 90 + t * 200; }
-    else if (i === 2) { const pre = seg(t, 0, .42), tr = seg(t, .42, .9); night = mix(1, .1, ins(seg(tr, .25, .9))); pile = 1; gone = seg(tr, .1, .7); lampOn = 1 - seg(tr, .5, .7); typed = 290 + pre * 60;
-      minutes = tr > 0 ? mix(23 * 60 + 12, 40 * 60 + 40, io(seg(tr, .2, .9))) : mix(22 * 60 + 47, 23 * 60 + 12, pre); screen = tr > 0 ? 'flowka' : 'sheet'; fk = seg(tr, .3, 1); }
+    else if (i === 1) { night = mix(.12, 1, ins(seg(t, 0, .35))); pile = cl(t * 1.25); minutes = mix(18 * 60 + 10, 25 * 60, t); lampOn = ins(seg(t, .18, .26)); typed = 90 + t * 720; }
+    else if (i === 2) { const pre = seg(t, 0, .42), tr = seg(t, .42, .9); night = mix(1, .1, ins(seg(tr, .25, .9))); pile = 1; gone = seg(tr, .1, .7); lampOn = 1 - seg(tr, .5, .7); typed = 810 + pre * 60;
+      minutes = tr > 0 ? mix(25 * 60 + 8, 40 * 60 + 40, io(seg(tr, .2, .9))) : mix(25 * 60, 25 * 60 + 8, pre); screen = tr > 0 ? 'flowka' : 'sheet'; fk = seg(tr, .3, 1); }
     else if (i <= 6) { night = .1; pile = 0; minutes = 16 * 60 + 40 + (i - 3) * 12 + t * 10; screen = 'flowka'; }
     else if (i === 7) { night = .3; pile = 0; minutes = 17 * 60 + 30; screen = 'flowka'; lidK = io(seg(t, .3, .75)); }
     else { const SN = SECT[i - 8] || 'calm'; night = SN === 'calm' ? .32 : SN === 'visio' ? .2 : .06; pile = 0; minutes = 9 * 60 + (now / 60000) % 600; screen = SN === 'play' || SN === 'visio' ? SN : 'flowka'; }
@@ -410,8 +477,8 @@ function start(host) {
     // objets des sections
     const cur = i >= 8 ? SECT[i - 8] : '';
     for (const n of ['pay', 'faq', 'visio']) { const e = extras[n]; const want = cur === n ? 1 : 0; e.k += (want - e.k) * .12; if (Math.abs(want - e.k) > .002) moving = true; e.g.visible = e.k > .01; e.g.scale.setScalar(Math.max(.001, io(cl(e.k)))); }
-    if (cur === 'pay') { const tt = now / 1000, k = (tt % 6) / 6, up = Math.sin(Math.PI * cl((k - .15) / .45));
-      extras.cardB.position.y = .04 + up * .55; extras.cardB.rotation.set(-up * .35, -.2 + up * .25, up * .12);
+    if (cur === 'pay') { const tt = now / 1000, k = (tt % 7) / 7, sl = Math.sin(Math.PI * cl((k - .1) / .5));
+      extras.cardB.position.set(sl * .3, .04, 1.85 - sl * .1); extras.cardB.rotation.y = -.16 + sl * .12;
       extras.stamp.scale.setScalar(k > .62 ? Math.min(1, (k - .62) * 10) * (1 + .15 * Math.max(0, .72 - k) * 10) : .001); moving = true; }
     if (cur === 'faq') { const tt = now / 1000; extras.notes.forEach((n, j) => { n.rotation.z = Math.sin(tt * 1.3 + j) * .06 + (j % 2 ? -.08 : .08); n.position.z = .2 + Math.max(0, Math.sin(tt * 1.1 + j * 1.7)) * .25; }); extras.qmark.scale.setScalar(1 + .12 * Math.sin(tt * 2.4)); }
     lid.rotation.x = mix(-.3, Math.PI / 2 - .02, lidK);

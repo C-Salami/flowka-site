@@ -43,51 +43,56 @@
     sx("sv1", p1 > .76 && p1 < .8 ? "scale(.95)" : ""); $("sv1").style.transformOrigin = "620px 437px";
     op("sv1", p1 > .8 ? 0 : 1); op("ok1", p1 > .8 ? 1 : 0);
 
-    // Panneau 2 : dictee lettre par lettre, lignes du devis, clic, tampon, envoi
-    var p2 = i === 4 ? seg(t, .03, .8) : (i > 4 ? 1 : 0), d = $("dict"), L = lang(); pp = p2;
-    type(d, d.getAttribute("data-full-" + L), seg(p2, .02, .26));
+    // curseur anime par etapes : [t, x, y, clic]
+    var curK = function (id, fr, p) {
+      var el = $(id), on = p >= fr[0][0] && p <= fr[fr.length - 1][0] + .02;
+      el.setAttribute("opacity", on ? 1 : 0); if (!on) return;
+      var k = 0; while (k < fr.length - 2 && p > fr[k + 1][0]) k++;
+      var A = fr[k], B = fr[k + 1], e = ease(seg(p, A[0], B[0])), click = (B[3] && p > B[0] - .012 && p < B[0] + .012) || (A[3] && p < A[0] + .012);
+      el.setAttribute("transform", "translate(" + (A[1] + (B[1] - A[1]) * e) + " " + (A[2] + (B[2] - A[2]) * e) + ") scale(" + (click ? .84 : 1) + ")");
+    };
+
+    // Panneau 2 : dictee sur le telephone, transcription lettre par lettre, lignes du devis, clic, tampon, envoi
+    var p2 = i === 4 ? seg(t, .03, .8) : (i > 4 ? 1 : 0), d = $("dict"), L = lang(), recOn = p2 > .02 && p2 < .27;
+    op("rings", recOn ? 1 : 0); op("rec", recOn ? 1 : 0); op("vmsg", seg(p2, .27, .3));
+    type(d, d.getAttribute("data-full-" + L), seg(p2, .04, .26));
     type($("dict2"), d.getAttribute("data-full2-" + L), seg(p2, .26, .4));
     for (var q = 0; q < qls.length; q++) qls[q].setAttribute("opacity", seg(p2, .42 + q * .05, .46 + q * .05));
-    cur("cur2", .56, .64, 420, 300, 590, 398, p2 > .64 && p2 < .68, .72);
-    $("vbtn").style.transform = p2 > .64 && p2 < .68 ? "scale(.94)" : "";
-    op("stamp", p2 > .68 ? 1 : 0);
-    var ev = seg(p2, .72, .86), env = $("env");
-    env.setAttribute("opacity", ev > 0 && ev < 1 ? 1 : 0);
-    env.setAttribute("transform", "translate(" + (330 + ev * 300) + " " + (300 - Math.sin(ev * Math.PI) * 90 - ev * 40) + ") rotate(" + (ev * 14) + ")");
-    op("sent", p2 > .86 ? 1 : 0);
+    curK("cur2", [[.55, 420, 320], [.63, 590, 398], [.66, 590, 398, 1], [.7, 600, 410]], p2);
+    $("vbtn").style.transform = p2 > .645 && p2 < .675 ? "scale(.94)" : "";
+    op("stamp", p2 > .67 ? 1 : 0);
+    var ev = seg(p2, .7, .84), env = $("env");
+    env.setAttribute("opacity", ev > 0 && ev < 1 ? 1 - seg(ev, .8, 1) : 0);
+    var es = .45 + .35 * ev;
+    env.setAttribute("transform", "translate(" + (580 + ev * 120) + " " + (392 - ev * 250 - Math.sin(ev * Math.PI) * 20) + ") rotate(" + (-ev * 12) + ") scale(" + es + ")");
+    op("sent", p2 > .84 ? 1 : 0);
 
-    // Panneau 3 : retard, recalage, defilement de la semaine suivante, puis disponibilites en plomberie
-    var p3 = i === 5 ? seg(t, .03, .85) : (i > 5 ? 1 : 0); pp = p3;
+    // Panneau 3 : retard, taches recalees sur place, clic sur Disponibilites, metier deja choisi, Plomberie puis Peinture
+    var p3 = i === 5 ? seg(t, .03, .88) : (i > 5 ? 1 : 0);
     var sh = ease(seg(p3, .12, .26)) * 104, alert = p3 > .04 && p3 < .28;
     op("late", p3 > .04 && p3 < .3 ? 1 : 0);
     var r = $("dlv").querySelector("rect");
     r.setAttribute("fill", alert ? "#FDEAEA" : "#FFF"); r.setAttribute("stroke", alert ? "#DC2626" : "#64748B");
     ["dlv", "sh1", "sh2", "sh3"].forEach(function (id) { $(id).setAttribute("transform", "translate(" + sh + " 0)"); });
-    op("dep", p3 < .1 || p3 > .26 ? 1 : .3);
-    $("dep").setAttribute("transform", "translate(" + sh + " 0)");
-    op("ok3", p3 > .28 && p3 < .62 ? 1 : 0);
-    var scroll = ease(seg(p3, .32, .44)) - ease(seg(p3, .5, .6));
-    $("gsc").setAttribute("transform", "translate(" + (-520 * scroll) + " 0)");
-    op("scr", p3 > .3 && p3 < .63 ? 1 : 0); $("scrk").setAttribute("x", 600 + 50 * scroll);
-    var tab = ease(seg(p3, .63, .68));
+    op("dep", p3 < .1 || p3 > .26 ? 1 : .3); $("dep").setAttribute("transform", "translate(" + sh + " 0)");
+    op("ok3", p3 > .28 && p3 < .48 ? 1 : 0);
+    var tab = ease(seg(p3, .5, .54));
     op("gv", 1 - tab); op("avv", tab);
     $("tabu").setAttribute("x", 300 + 72 * tab); $("tabu").setAttribute("width", 48 + 40 * tab);
     var tt = $("tabs").querySelectorAll("text"); tt[0].style.fill = tab > .5 ? "#64748B" : ""; tt[1].style.fill = tab > .5 ? "" : "#64748B";
-    cur("cur3", .68, .73, 450, 300, 640, 128, p3 > .73 && p3 < .75, .8);
-    if (p3 > .8) cur("cur3", .76, .8, 640, 128, 600, 182, p3 > .8 && p3 < .82, .86);
-    op("dd", p3 > .74 && p3 < .83 ? 1 : 0); op("ddh", p3 > .78 ? 1 : 0);
-    var pick = ease(seg(p3, .83, .87));
-    op("selA", 1 - pick); op("selP", pick); op("avA", 1 - pick); op("avP", pick);
-    op("nx", p3 < .88 ? 1 : .55 + .45 * Math.abs(Math.sin(p3 * 60)));
-    op("nxp", p3 > .9 ? 1 : 0);
+    curK("cur3", [[.42, 470, 330], [.49, 410, 94], [.5, 410, 94, 1], [.56, 640, 95], [.585, 640, 95, 1], [.63, 640, 146], [.66, 640, 146, 1], [.76, 650, 250], [.8, 640, 95], [.82, 640, 95, 1], [.86, 640, 198], [.88, 640, 198, 1], [.92, 660, 300]], p3);
+    var dOpen = (p3 > .585 && p3 < .665) || (p3 > .82 && p3 < .885);
+    op("dd", dOpen ? 1 : 0); $("ddh").setAttribute("y", p3 < .7 ? (p3 > .61 ? 140 : 114) : (p3 > .85 ? 192 : 114));
+    var toP = ease(seg(p3, .665, .7)), toW = ease(seg(p3, .885, .92));
+    op("selE", 1 - toP); op("selP", toP * (1 - toW)); op("selW", toW);
+    op("avE", 1 - toP); op("avP", toP * (1 - toW)); op("avW", toW);
+    op("nxP", p3 > .7 && p3 < .8 ? 1 : 0); op("nxW", p3 > .93 ? 1 : 0);
 
-    // Panneau 4 : facture, calendrier, 1re et 2e relances envoyees, 3e programmee
-    var p4 = i === 6 ? seg(t, .03, .85) : (i > 6 ? 1 : 0), Lr = 0;
-    [["r1", "m1", .08, 46], ["r2", "m2", .3, 92], ["r3", "m3", .52, 138]].forEach(function (z) {
-      var k = seg(p4, z[2], z[2] + .08); op(z[0], k); op(z[1], k); if (k > 0) Lr = Math.max(Lr, z[3] - (1 - k) * 46);
-    });
-    $("rline").setAttribute("stroke-dashoffset", 138 - Lr);
-    op("ok4", p4 > .7 ? 1 : 0);
+    // Panneau 4 : la facture en retard, fleches vers les deux calendriers, relances a J+45 et J+60
+    var p4 = i === 6 ? seg(t, .03, .85) : (i > 6 ? 1 : 0);
+    [["a0", "m0", .08], ["a1", "m1", .3], ["a2", "m2", .52]].forEach(function (z) { var k = seg(p4, z[2], z[2] + .08); op(z[0], k); op(z[1], k); });
+    $("rlink").setAttribute("stroke-dashoffset", 400 * (1 - ease(seg(p4, .66, .76))));
+    op("ok4", p4 > .78 ? 1 : 0);
 
     // Arrivee de Flowka en plein ecran
     var spl = $("splash");
@@ -146,7 +151,7 @@
     if (idx === 0) {
       var r0 = steps[0].getBoundingClientRect(), a0 = clamp((line - (r0.top + window.scrollY)) / r0.height);
       var u = seg(local, a0 + .02, .97);
-      if (u < .12) { oi = 0; ot = u / .12; } else { oi = 1; ot = seg(u, .12, 1); }
+      if (u < .08) { oi = 0; ot = u / .08; } else { oi = 1; ot = seg(u, .08, 1); }
     } else if (idx === 1) { oi = 2; ot = local; }
     else if (idx <= 4) { oi = idx + 1; ot = local; }
     else if (local < .62) { oi = 6; ot = local / .62; }

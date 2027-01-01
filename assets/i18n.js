@@ -34,7 +34,7 @@
     "s6.n": "Illustrative example. Real gains are measured at your company during the diagnostic.",
 
     "svg.again": "Again…", "svg.saved": "9 h saved this week",
-    "svg.d6": "Mon 18", "svg.d7": "Tue 19", "svg.d8": "Wed 20", "svg.d9": "Thu 21", "svg.d10": "Fri 22", "svg.tab1": "Projects", "svg.tab2": "Availability", "svg.trade": "Trade: all", "svg.tradeP": "Trade: plumbing", "svg.o1": "Electrical", "svg.o2": "Plumbing", "svg.o3": "Tiling", "svg.o4": "Painting", "svg.free": "Available", "svg.next": "Next slot: Inès, Thursday 14", "svg.auto": "Reminders sent on time", "svg.save": "Save", "sp.sub": "The solution", "svg.p1": "flowka. · Supplier invoices", "svg.invoice": "INVOICE", "svg.vat": "VAT 20%", "svg.total": "Total incl. VAT",
+    "svg.d6": "Mon 18", "svg.d7": "Tue 19", "svg.d8": "Wed 20", "svg.d9": "Thu 21", "svg.d10": "Fri 22", "svg.tab1": "Projects", "svg.tab2": "Availability", "svg.trade": "Trade", "svg.tradeP": "Trade: plumbing", "svg.o1": "Electrical", "svg.o2": "Plumbing", "svg.o3": "Tiling", "svg.o4": "Painting", "svg.free": "Available", "svg.next": "Next slot: Inès, Thursday 14", "svg.auto": "Reminders sent on time", "svg.save": "Save", "sp.sub": "The solution", "sp.l1": "Invoices", "sp.l2": "Quotes", "sp.l3": "Schedule", "sp.l4": "Reminders", "svg.rec": "Recording…", "svg.next2": "4 painters, open slots this week", "svg.cal2": "February 2027", "svg.j30": "D+30 · due date", "svg.j45": "D+45 · 1st reminder", "svg.j60": "D+60 · 2nd reminder", "svg.soon": "Upcoming", "svg.p1": "flowka. · Supplier invoices", "svg.invoice": "INVOICE", "svg.vat": "VAT 20%", "svg.total": "Total incl. VAT",
     "svg.f1": "Supplier", "svg.f2": "Date", "svg.f3": "VAT", "svg.f4": "Total incl. VAT", "svg.saved1": "Saved",
     "svg.p2": "flowka. · New quote", "svg.quote": "QUOTE D-2027-014", "svg.client": "Client: Mrs Martin",
     "svg.l1": "Water heater 200 L", "svg.l2": "Labour, 2 h", "svg.l3": "Total excl. VAT",
@@ -42,7 +42,7 @@
     "svg.p3": "flowka. · Schedule", "svg.d1": "Mon 11", "svg.d2": "Tue 12", "svg.d3": "Wed 13", "svg.d4": "Thu 14", "svg.d5": "Fri 15", "svg.today": "today",
     "svg.late": "Late delivery, +1 day", "svg.adjusted": "3 tasks moved, schedule approved",
     "svg.sigh": "Sigh…", "svg.sentby": "by email, 6:07 pm",
-    "svg.p4": "flowka. · Reminders, January 2027", "svg.inv": "Invoice F-2027-031", "svg.due": "Due: 4 January",
+    "svg.p4": "flowka. · Reminders", "svg.inv": "Invoice F-2027-031", "svg.due": "Due: 4 January",
     "svg.overdue": "Overdue", "svg.paid": "Paid", "svg.r1": "11 Jan · 1st reminder, email", "svg.r2": "18 Jan · 2nd reminder, SMS", "svg.r3": "25 Jan · 3rd reminder, scheduled", "svg.cal": "January 2027",
 
     "v.k": "The demo", "v.lab": "Demo", "v.t": "The demo in 90 seconds.",

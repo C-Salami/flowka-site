@@ -364,3 +364,20 @@ body[data-fond="calm"] #scene3d { filter: blur(10px); }
   .final { min-height: calc(100svh - 64px); display: flex; align-items: center; }
   .final .wrap { width: 100%; }
 }
+
+/* Flowka sur une tablette en relief, devant le bureau flouté */
+.splash { background: rgba(15, 42, 54, .38) !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.tab3d { position: relative; width: min(620px, 84vw); aspect-ratio: 4 / 3; border-radius: 34px; background: #121c22; padding: 18px; box-shadow: 0 40px 80px rgba(6, 24, 32, .45), inset 0 0 0 2px #2c3a42;
+  transform: perspective(1500px) rotateY(-16deg) rotateX(9deg) rotateZ(1deg); animation: tabfloat 7s ease-in-out infinite; }
+@keyframes tabfloat { 0%, 100% { transform: perspective(1500px) rotateY(-16deg) rotateX(9deg) rotateZ(1deg) translateY(0); } 50% { transform: perspective(1500px) rotateY(-7deg) rotateX(5deg) rotateZ(-.5deg) translateY(-14px); } }
+.tab-cam { position: absolute; top: 8px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #3b4a54; }
+.tab-scr { height: 100%; border-radius: 20px; background: linear-gradient(160deg, #F8FAFC 0%, #E8F3F2 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.tab-scr .sp-logo { color: var(--primary); font-size: clamp(3rem, 10vw, 6.6rem); }
+.tab-scr .sp-sub { color: var(--accent-ink); margin-top: 10px; }
+.tab-ui { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; padding: 0 20px; }
+.tab-ui span { font-size: .9rem; font-weight: 650; color: #0F766E; background: #fff; border: 1px solid #CDF2EE; border-radius: 999px; padding: 7px 14px 7px 30px; position: relative; box-shadow: 0 4px 12px rgba(15, 58, 75, .08); }
+.tab-ui span::before { content: ""; position: absolute; left: 12px; top: 50%; width: 9px; height: 5px; margin-top: -4px; border-left: 2px solid #14B8A6; border-bottom: 2px solid #14B8A6; transform: rotate(-45deg); }
+.ring { transform-box: fill-box; transform-origin: center; animation: ring 1.5s infinite ease-out; } .ring.r2 { animation-delay: .75s; }
+@keyframes ring { from { transform: scale(1); opacity: .7; } to { transform: scale(2); opacity: 0; } }
+@media (min-width: 901px) { .step:first-child { min-height: 300vh; } }
+@media (max-width: 900px) { .step:first-child { min-height: 260svh !important; } .tab3d { border-radius: 24px; padding: 12px; } .tab-ui span { font-size: .78rem; } }
