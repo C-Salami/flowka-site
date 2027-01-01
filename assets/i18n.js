@@ -3,7 +3,7 @@
   var EN = {
     "title": "Flowka - Repetitive tasks, automated",
     "skip": "Skip to content",
-    "t1.5": "6-month commitment, then no commitment", "t.start": "We start with a meeting, no commitment.", "nav.demo": "Demo", "nav.contact": "Contact", "nav.how": "How it works", "nav.pricing": "Pricing", "nav.founder": "Founder", "nav.faq": "Questions",
+    "t1.5": "6-month commitment", "t.start": "We start with a meeting, no commitment.", "nav.demo": "Demo", "nav.contact": "Contact", "nav.how": "How it works", "nav.pricing": "Pricing", "nav.founder": "Founder", "nav.faq": "Questions",
     "cta.short": "Book", "cta.book": "Book a slot", "cta.see": "Watch the demo", "cta.talk": "Let's talk",
 
     "s0.k": "6 pm. Your second shift begins.",
@@ -34,16 +34,16 @@
     "s6.n": "Illustrative example. Real gains are measured at your company during the diagnostic.",
 
     "svg.again": "Again…", "svg.saved": "9 h saved this week",
-    "svg.p1": "flowka. · Supplier invoices", "svg.invoice": "INVOICE", "svg.vat": "VAT 20%", "svg.total": "Total incl. VAT",
+    "svg.d6": "Mon 18", "svg.d7": "Tue 19", "svg.d8": "Wed 20", "svg.d9": "Thu 21", "svg.d10": "Fri 22", "svg.tab1": "Projects", "svg.tab2": "Availability", "svg.trade": "Trade: all", "svg.tradeP": "Trade: plumbing", "svg.o1": "Electrical", "svg.o2": "Plumbing", "svg.o3": "Tiling", "svg.o4": "Painting", "svg.free": "Available", "svg.next": "Next slot: Inès, Thursday 14", "svg.auto": "Reminders sent on time", "svg.save": "Save", "sp.sub": "The solution", "svg.p1": "flowka. · Supplier invoices", "svg.invoice": "INVOICE", "svg.vat": "VAT 20%", "svg.total": "Total incl. VAT",
     "svg.f1": "Supplier", "svg.f2": "Date", "svg.f3": "VAT", "svg.f4": "Total incl. VAT", "svg.saved1": "Saved",
     "svg.p2": "flowka. · New quote", "svg.quote": "QUOTE D-2027-014", "svg.client": "Client: Mrs Martin",
     "svg.l1": "Water heater 200 L", "svg.l2": "Labour, 2 h", "svg.l3": "Total excl. VAT",
     "svg.valid": "APPROVED", "svg.validate": "Approve and send", "svg.sent": "Sent to Mrs Martin",
-    "svg.p3": "flowka. · Schedule, week 2", "svg.d1": "Mon 11", "svg.d2": "Tue 12", "svg.d3": "Wed 13", "svg.d4": "Thu 14", "svg.d5": "Fri 15", "svg.today": "today",
+    "svg.p3": "flowka. · Schedule", "svg.d1": "Mon 11", "svg.d2": "Tue 12", "svg.d3": "Wed 13", "svg.d4": "Thu 14", "svg.d5": "Fri 15", "svg.today": "today",
     "svg.late": "Late delivery, +1 day", "svg.adjusted": "3 tasks moved, schedule approved",
     "svg.sigh": "Sigh…", "svg.sentby": "by email, 6:07 pm",
-    "svg.p4": "flowka. · Reminders, January 2027", "svg.inv": "Invoice F-2027-031", "svg.due": "Due: 2 January",
-    "svg.overdue": "Overdue", "svg.paid": "Paid", "svg.r1": "9 Jan · polite email", "svg.r2": "17 Jan · SMS reminder", "svg.r3": "19 Jan · payment received", "svg.cal": "January 2027",
+    "svg.p4": "flowka. · Reminders, January 2027", "svg.inv": "Invoice F-2027-031", "svg.due": "Due: 4 January",
+    "svg.overdue": "Overdue", "svg.paid": "Paid", "svg.r1": "11 Jan · 1st reminder, email", "svg.r2": "18 Jan · 2nd reminder, SMS", "svg.r3": "25 Jan · 3rd reminder, scheduled", "svg.cal": "January 2027",
 
     "v.k": "The demo", "v.lab": "Demo", "v.t": "The demo in 90 seconds.",
     "v.p": "The demo, from invoice to reminder. The video is in French.",
@@ -73,10 +73,10 @@
     "t0.tag": "To get started", "t0.t": "Diagnostic", "t0.a": "By appointment",
     "t0.1": "A review of your repetitive tasks", "t0.2": "A first task chosen together", "t0.3": "A gain indicator and a fixed price", "t0.4": "No commitment",
     "t1.tag": "Most popular", "t1.t": "Essential", "t.ht1": "one-off", "t.hm": "/ month", "t.ht": "excl. VAT",
-    "t1.1": "One task automated end to end, for example entering your supplier invoices", "t1.2": "Payment 30 days after delivery", "t1.3": "Hosting, support and adjustments included", "t1.4": "Accounts and data in your name",
+    "t1.1": "One task automated end to end", "t1.2": "Payment 30 days after delivery", "t1.3": "Hosting and support included", "t1.4": "Data in your name",
     "t2.a": "On quote", "t2.tag": "Several automations", "t2.t": "Pilot",
-    "t2.1": "Several connected tasks: from email to quote, to invoice, to reminder", "t2.2": "Custom demo before signing", "t2.3": "Price set after scoping, payment 30 days after delivery", "t2.4": "Close follow-up and improvements included",
-    "t.fine": "VAT not applicable, article L. 233-3 of the French CIBS. Any licences are in your name.",
+    "t2.1": "Several connected tasks", "t2.2": "Custom demo before signing", "t2.3": "Price set at scoping", "t2.4": "Close follow-up",
+    "t.fine": "Any licences are in your name.",
 
     "f.k": "The founder",
     "f.p1": "<strong>Hamza Salami</strong>, industrial software engineer, APICS CPIM certified. Over 8 years of experience, including 6 at Dassault Systèmes, deploying planning and production tools for manufacturers. He also works with Visiativ on industrial software projects.",

@@ -330,3 +330,37 @@ section.block.alt { background: rgba(255, 255, 255, .74); }
   .caption { left: 50%; right: auto; width: min(560px, calc(100% - 40px)); transform: translateX(-50%); bottom: 24px; }
   .scene-wrap svg { left: 50% !important; right: auto !important; width: min(720px, calc(100% - 40px)) !important; transform: translateX(-50%) !important; top: 20px !important; }
 }
+
+/* ===== Retours du 1er janvier : histoire plus posee, ecran Flowka, fonds des sections ===== */
+.splash { position: fixed; top: 64px; left: 0; right: 0; bottom: 0; z-index: 8; background: var(--primary); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; pointer-events: none; }
+.sp-in { text-align: center; transform-origin: center; will-change: transform; }
+.sp-logo { display: block; color: #fff; font-size: clamp(4.2rem, 15vw, 11.5rem); font-weight: 780; letter-spacing: -.055em; line-height: 1; }
+.sp-logo i { font-style: normal; color: var(--accent); }
+.sp-sub { display: block; margin-top: 22px; color: #C5DCE4; font-size: clamp(.95rem, 1.8vw, 1.25rem); font-weight: 650; letter-spacing: .18em; text-transform: uppercase; }
+#scene3d { transition: filter .7s var(--ease), opacity .5s var(--ease); }
+body[data-fond="play"] #scene3d { filter: blur(8px); }
+body[data-fond="calm"] #scene3d { filter: blur(10px); }
+#fondateur.block { background: rgba(255, 255, 255, .9); }
+@media (min-width: 901px) {
+  .step:not(:first-child) { min-height: 200vh; justify-content: flex-start; padding: 0; }
+  .step:not(:first-child) .card { position: sticky; top: 34vh; }
+  .step[data-step="1"] { min-height: 240vh; }
+  .step[data-step="5"] { min-height: 270vh; }
+  #tarifs.block { background: linear-gradient(90deg, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .93) 60%, rgba(255, 255, 255, .25) 74%, rgba(255, 255, 255, 0) 100%); }
+  #faq.block { background: linear-gradient(90deg, rgba(244, 248, 250, .97) 0%, rgba(244, 248, 250, .96) 58%, rgba(244, 248, 250, .3) 71%, rgba(244, 248, 250, 0) 100%); min-height: calc(100vh - 64px); }
+  .faq { max-width: 680px; }
+  .final { min-height: calc(100vh - 64px); display: flex; align-items: center; text-align: left; padding: 90px 0;
+    background: linear-gradient(90deg, rgba(22, 78, 99, .98) 0%, rgba(22, 78, 99, .94) 46%, rgba(22, 78, 99, .35) 72%, rgba(22, 78, 99, .12) 100%); }
+  .final .wrap { width: 100%; }
+  .final h2 { margin-left: 0; }
+  .final .actions { justify-content: flex-start; }
+  .final .pop { left: 0; transform: none; }
+}
+@media (max-width: 900px) {
+  .step:not(:first-child) { min-height: 170svh !important; }
+  .step[data-step="1"] { min-height: 210svh !important; }
+  .step[data-step="5"] { min-height: 230svh !important; }
+  #faq.block { background: rgba(244, 248, 250, .96); }
+  .final { min-height: calc(100svh - 64px); display: flex; align-items: center; }
+  .final .wrap { width: 100%; }
+}

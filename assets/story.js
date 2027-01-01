@@ -6,6 +6,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
   var seg = function (t, a, b) { return clamp((t - a) / (b - a)); };
+  var ease = function (k) { return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   var NS = "http://www.w3.org/2000/svg";
   var cls = function (name, on) { stage.classList.toggle(name, !!on); };
   var lang = function () { return document.documentElement.lang === "en" ? "en" : "fr"; };
@@ -15,53 +16,82 @@
   var fields = Array.prototype.slice.call(document.querySelectorAll("#p1 .fv"));
   var hls = document.querySelectorAll("#p1 .hl"), lks = document.querySelectorAll("#p1 .lk");
   var qls = document.querySelectorAll("#p2 .ql");
-  var shifts = ["sh1", "sh2", "sh3"].map($);
-
+  
   function render(i, t, n) {
     stage.dataset.scene = i;
     cls("dim", i >= 3 && i <= 6);
     stage.dataset.panel = i >= 3 && i <= 6 ? i - 2 : 0;
     if (window.FlowkaScene) window.FlowkaScene.set(i, t);
 
-    // Panneau 1 : facture lue champ par champ
-    var p1 = i === 3 ? clamp(t / .5) : (i > 3 ? 1 : 0);
-    for (var a = 0; a < fields.length; a++) {
-      var s0 = .08 + a * .17;
-      if (hls[a]) hls[a].style.opacity = seg(p1, s0, s0 + .06);
-      if (lks[a]) lks[a].style.opacity = seg(p1, s0 + .04, s0 + .1);
-      type(fields[a], fields[a].dataset.v, seg(p1, s0 + .08, s0 + .16));
-    }
-    op("ok1", p1 > .8 ? 1 : 0);
+    var sx = function (id, v) { $(id).style.transform = v; };
+    var cur = function (id, t0, t1, x0, y0, x1, y1, press, t2) {
+      var k = ease(seg(pp, t0, t1)), on = pp > t0 - .02 && pp < (t2 || t1 + .08);
+      $(id).setAttribute("opacity", on ? 1 : 0);
+      $(id).setAttribute("transform", "translate(" + (x0 + (x1 - x0) * k) + " " + (y0 + (y1 - y0) * k) + ") scale(" + (press ? .86 : 1) + ")");
+    };
+    var pp;
 
-    // Panneau 2 : dictee, devis valide dans le document, envoi
-    var p2 = i === 4 ? clamp(t / .5) : (i > 4 ? 1 : 0), d = $("dict"), L = lang();
-    type(d, d.getAttribute("data-full-" + L), seg(p2, .04, .2));
-    type($("dict2"), d.getAttribute("data-full2-" + L), seg(p2, .2, .34));
-    for (var q = 0; q < qls.length; q++) qls[q].setAttribute("opacity", seg(p2, .36 + q * .07, .42 + q * .07));
-    $("vbtn").style.transform = p2 > .6 && p2 < .67 ? "scale(.94)" : "";
-    op("stamp", p2 > .64 ? 1 : 0);
-    var ev = seg(p2, .7, .88), env = $("env");
+    // Panneau 1 : facture lue champ par champ, puis clic sur Enregistrer
+    var p1 = i === 3 ? seg(t, .03, .8) : (i > 3 ? 1 : 0); pp = p1;
+    for (var a = 0; a < fields.length; a++) {
+      var s0 = .05 + a * .15;
+      if (hls[a]) hls[a].style.opacity = seg(p1, s0, s0 + .05);
+      if (lks[a]) lks[a].style.opacity = seg(p1, s0 + .04, s0 + .08);
+      type(fields[a], fields[a].dataset.v, seg(p1, s0 + .07, s0 + .14));
+    }
+    cur("cur1", .66, .76, 470, 330, 612, 432, p1 > .76 && p1 < .8, .84);
+    sx("sv1", p1 > .76 && p1 < .8 ? "scale(.95)" : ""); $("sv1").style.transformOrigin = "620px 437px";
+    op("sv1", p1 > .8 ? 0 : 1); op("ok1", p1 > .8 ? 1 : 0);
+
+    // Panneau 2 : dictee lettre par lettre, lignes du devis, clic, tampon, envoi
+    var p2 = i === 4 ? seg(t, .03, .8) : (i > 4 ? 1 : 0), d = $("dict"), L = lang(); pp = p2;
+    type(d, d.getAttribute("data-full-" + L), seg(p2, .02, .26));
+    type($("dict2"), d.getAttribute("data-full2-" + L), seg(p2, .26, .4));
+    for (var q = 0; q < qls.length; q++) qls[q].setAttribute("opacity", seg(p2, .42 + q * .05, .46 + q * .05));
+    cur("cur2", .56, .64, 420, 300, 590, 398, p2 > .64 && p2 < .68, .72);
+    $("vbtn").style.transform = p2 > .64 && p2 < .68 ? "scale(.94)" : "";
+    op("stamp", p2 > .68 ? 1 : 0);
+    var ev = seg(p2, .72, .86), env = $("env");
     env.setAttribute("opacity", ev > 0 && ev < 1 ? 1 : 0);
     env.setAttribute("transform", "translate(" + (330 + ev * 300) + " " + (300 - Math.sin(ev * Math.PI) * 90 - ev * 40) + ") rotate(" + (ev * 14) + ")");
     op("sent", p2 > .86 ? 1 : 0);
 
-    // Panneau 3 : retard de livraison, le planning se recale
-    var p3 = i === 5 ? clamp(t / .5) : (i > 5 ? 1 : 0), sh = seg(p3, .3, .62) * 100, alert = p3 > .12 && p3 < .62;
-    op("late", p3 > .12 && p3 < .8 ? 1 : 0);
+    // Panneau 3 : retard, recalage, defilement de la semaine suivante, puis disponibilites en plomberie
+    var p3 = i === 5 ? seg(t, .03, .85) : (i > 5 ? 1 : 0); pp = p3;
+    var sh = ease(seg(p3, .12, .26)) * 104, alert = p3 > .04 && p3 < .28;
+    op("late", p3 > .04 && p3 < .3 ? 1 : 0);
     var r = $("dlv").querySelector("rect");
     r.setAttribute("fill", alert ? "#FDEAEA" : "#FFF"); r.setAttribute("stroke", alert ? "#DC2626" : "#64748B");
-    $("dlv").setAttribute("transform", "translate(" + sh + " 0)");
-    shifts.forEach(function (s) { s.setAttribute("transform", "translate(" + sh + " 0)"); });
-    op("dep", 1 - seg(p3, .25, .35) + seg(p3, .62, .72));
+    ["dlv", "sh1", "sh2", "sh3"].forEach(function (id) { $(id).setAttribute("transform", "translate(" + sh + " 0)"); });
+    op("dep", p3 < .1 || p3 > .26 ? 1 : .3);
     $("dep").setAttribute("transform", "translate(" + sh + " 0)");
-    op("ok3", p3 > .78 ? 1 : 0);
+    op("ok3", p3 > .28 && p3 < .62 ? 1 : 0);
+    var scroll = ease(seg(p3, .32, .44)) - ease(seg(p3, .5, .6));
+    $("gsc").setAttribute("transform", "translate(" + (-520 * scroll) + " 0)");
+    op("scr", p3 > .3 && p3 < .63 ? 1 : 0); $("scrk").setAttribute("x", 600 + 50 * scroll);
+    var tab = ease(seg(p3, .63, .68));
+    op("gv", 1 - tab); op("avv", tab);
+    $("tabu").setAttribute("x", 300 + 72 * tab); $("tabu").setAttribute("width", 48 + 40 * tab);
+    var tt = $("tabs").querySelectorAll("text"); tt[0].style.fill = tab > .5 ? "#64748B" : ""; tt[1].style.fill = tab > .5 ? "" : "#64748B";
+    cur("cur3", .68, .73, 450, 300, 640, 128, p3 > .73 && p3 < .75, .8);
+    if (p3 > .8) cur("cur3", .76, .8, 640, 128, 600, 182, p3 > .8 && p3 < .82, .86);
+    op("dd", p3 > .74 && p3 < .83 ? 1 : 0); op("ddh", p3 > .78 ? 1 : 0);
+    var pick = ease(seg(p3, .83, .87));
+    op("selA", 1 - pick); op("selP", pick); op("avA", 1 - pick); op("avP", pick);
+    op("nx", p3 < .88 ? 1 : .55 + .45 * Math.abs(Math.sin(p3 * 60)));
+    op("nxp", p3 > .9 ? 1 : 0);
 
-    // Panneau 4 : relances automatiques
-    var p4 = i === 6 ? clamp(t / .5) : (i > 6 ? 1 : 0);
-    op("r1", seg(p4, .1, .2)); op("m1", seg(p4, .12, .22));
-    op("r2", seg(p4, .35, .45)); op("m2", seg(p4, .37, .47));
-    op("r3", seg(p4, .62, .72)); op("m3", seg(p4, .64, .74));
-    op("st1", p4 > .7 ? 0 : 1); op("st2", p4 > .7 ? 1 : 0);
+    // Panneau 4 : facture, calendrier, 1re et 2e relances envoyees, 3e programmee
+    var p4 = i === 6 ? seg(t, .03, .85) : (i > 6 ? 1 : 0), Lr = 0;
+    [["r1", "m1", .08, 46], ["r2", "m2", .3, 92], ["r3", "m3", .52, 138]].forEach(function (z) {
+      var k = seg(p4, z[2], z[2] + .08); op(z[0], k); op(z[1], k); if (k > 0) Lr = Math.max(Lr, z[3] - (1 - k) * 46);
+    });
+    $("rline").setAttribute("stroke-dashoffset", 138 - Lr);
+    op("ok4", p4 > .7 ? 1 : 0);
+
+    // Arrivee de Flowka en plein ecran
+    var spl = $("splash");
+    if (spl) { var so = i === 2 ? seg(t, .1, .2) * (1 - seg(t, .36, .46)) : 0; spl.style.opacity = so; spl.style.visibility = so > .01 ? "visible" : "hidden"; spl.firstChild.style.transform = "scale(" + (.94 + .06 * seg(t, .1, .3) + .1 * seg(t, .36, .46)) + ")"; }
 
     // Legende (telephone)
     var cap = $("caption"), key = n + document.documentElement.lang;
@@ -104,6 +134,13 @@
         if (c <= mid + rc.height / 2) { idx = k; local = clamp((mid + rc.height / 2 - c) / rc.height); }
       } else if (rc.top <= line) { idx = k; local = clamp((line - rc.top) / rc.height); }
     }
+    // chaque texte apparait puis s'efface en douceur pour laisser la place au suivant
+    if (!mobile) for (var k2 = 1; k2 < steps.length; k2++) {
+      var r2 = steps[k2].getBoundingClientRect(), l2 = (vh * .45 - r2.top) / r2.height, c2 = steps[k2].querySelector(".card");
+      var o2 = Math.min(clamp((l2 + .08) / .1), 1 - clamp((l2 - .9) / .07));
+      if (k2 === 1) o2 = Math.min(o2, clamp((l2 - .4) / .1));
+      c2.style.opacity = o2.toFixed(3);
+    }
     // 6 etapes visibles -> 8 temps du decor : accueil (jour puis nuit), solution, 4 taches, fin a 17 h 30
     var oi, ot;
     if (idx === 0) {
@@ -120,9 +157,11 @@
     if (!on && window.FlowkaScene) {
       var names = ["pay", "play", "calm", "faq", "visio"], pick = "pay";
       document.querySelectorAll("[data-fond]").forEach(function (el) { var b = el.getBoundingClientRect(); if (b.top < vh * .5 && b.bottom > vh * .5 && el.dataset.fond !== "none") pick = el.dataset.fond; });
+      document.body.dataset.fond = pick;
       window.FlowkaScene.set(8 + Math.max(0, names.indexOf(pick)), 0);
       return;
     }
+    document.body.dataset.fond = "";
     render(oi, ot, idx);
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
