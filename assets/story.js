@@ -61,21 +61,18 @@
     curK("cur2", [[.55, 420, 320], [.63, 590, 398], [.66, 590, 398, 1], [.7, 600, 410]], p2);
     $("vbtn").style.transform = p2 > .645 && p2 < .675 ? "scale(.94)" : "";
     op("stamp", p2 > .67 ? 1 : 0);
-    var ev = seg(p2, .7, .84), env = $("env");
-    env.setAttribute("opacity", ev > 0 && ev < 1 ? 1 - seg(ev, .8, 1) : 0);
-    var es = .45 + .35 * ev;
-    env.setAttribute("transform", "translate(" + (580 + ev * 120) + " " + (392 - ev * 250 - Math.sin(ev * Math.PI) * 20) + ") rotate(" + (-ev * 12) + ") scale(" + es + ")");
-    op("sent", p2 > .84 ? 1 : 0);
+    op("sent", seg(p2, .7, .74));
 
     // Panneau 3 : retard, taches recalees sur place, clic sur Disponibilites, metier deja choisi, Plomberie puis Peinture
     var p3 = i === 5 ? seg(t, .03, .88) : (i > 5 ? 1 : 0);
-    var sh = ease(seg(p3, .12, .26)) * 104, alert = p3 > .04 && p3 < .28;
-    op("late", p3 > .04 && p3 < .3 ? 1 : 0);
+    var grow = ease(seg(p3, .2, .34)), sh = grow * 104, alert = p3 > .1 && p3 < .38;
+    op("late", seg(p3, .1, .13) * (1 - seg(p3, .36, .39))); op("dlvw", alert ? 1 : 0);
     var r = $("dlv").querySelector("rect");
     r.setAttribute("fill", alert ? "#FDEAEA" : "#FFF"); r.setAttribute("stroke", alert ? "#DC2626" : "#64748B");
-    ["dlv", "sh1", "sh2", "sh3"].forEach(function (id) { $(id).setAttribute("transform", "translate(" + sh + " 0)"); });
-    op("dep", p3 < .1 || p3 > .26 ? 1 : .3); $("dep").setAttribute("transform", "translate(" + sh + " 0)");
-    op("ok3", p3 > .28 && p3 < .48 ? 1 : 0);
+    r.setAttribute("width", 121 + sh); $("dlvw").setAttribute("transform", "translate(" + sh + " 0)");
+    ["sh1", "sh2", "sh3"].forEach(function (id) { $(id).setAttribute("transform", "translate(" + sh + " 0)"); });
+    op("dep", 1); $("dep").setAttribute("transform", "translate(" + sh + " 0)");
+    op("ok3", p3 > .39 && p3 < .5 ? 1 : 0);
     var tab = ease(seg(p3, .5, .54));
     op("gv", 1 - tab); op("avv", tab);
     $("tabu").setAttribute("x", 300 + 72 * tab); $("tabu").setAttribute("width", 48 + 40 * tab);
@@ -90,9 +87,9 @@
 
     // Panneau 4 : la facture en retard, fleches vers les deux calendriers, relances a J+45 et J+60
     var p4 = i === 6 ? seg(t, .03, .85) : (i > 6 ? 1 : 0);
-    [["a0", "m0", .08], ["a1", "m1", .3], ["a2", "m2", .52]].forEach(function (z) { var k = seg(p4, z[2], z[2] + .08); op(z[0], k); op(z[1], k); });
-    $("rlink").setAttribute("stroke-dashoffset", 400 * (1 - ease(seg(p4, .66, .76))));
-    op("ok4", p4 > .78 ? 1 : 0);
+    op("a0", seg(p4, .04, .1)); op("m0", seg(p4, .08, .13));
+    [["rl0", "m1", .22], ["rl1", "m2", .4], ["rl2", "m3", .58]].forEach(function (z) { op(z[0], seg(p4, z[2], z[2] + .05)); op(z[1], seg(p4, z[2] + .05, z[2] + .1)); });
+    op("ok4", seg(p4, .74, .78));
 
     // Arrivee de Flowka en plein ecran
     var spl = $("splash");
@@ -124,56 +121,71 @@
     dotsBox.appendChild(b);
   });
 
-  var ticking = false;
-  function update() {
-    ticking = false;
+  // Defilement par etapes : chaque arret joue sa scene tout seul, sans avoir a faire defiler
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (!location.hash) window.scrollTo(0, 0);
+  var snaps = [[0, 0, 9000], [0, 1, 7500], [1, 0, 6200], [2, 0, 6500], [3, 0, 7000], [4, 0, 11000], [5, 0, 11500]];
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var act = -1, t0 = 0, raf = 0;
+  function snapTop(k, vh) { var z = snaps[k]; return steps[z[0]].getBoundingClientRect().top + z[1] * vh; }
+  function pickSnap(vh) { var k = 0; for (var j = 0; j < snaps.length; j++) if (snapTop(j, vh) <= vh * .5) k = j; return k; }
+  function frame() {
+    raf = 0;
     var vh = window.innerHeight, mobile = window.innerWidth <= 900;
     var svg = stage.querySelector(".scene-wrap svg"), vb = mobile ? "66 66 672 424" : "20 40 760 530";
     if (svg && svg.getAttribute("viewBox") !== vb) svg.setAttribute("viewBox", vb);
-    var line = mobile ? vh * .98 : vh * .55, idx = 0, local = 0;
-    for (var k = 0; k < steps.length; k++) {
-      var rc = steps[k].getBoundingClientRect();
-      if (k > 0 && !mobile) {
-        // sur ordinateur, une etape devient active quand son texte arrive vers le milieu de l'ecran
-        var c = rc.top + rc.height / 2, mid = vh * .45;
-        if (c <= mid + rc.height / 2) { idx = k; local = clamp((mid + rc.height / 2 - c) / rc.height); }
-      } else if (rc.top <= line) { idx = k; local = clamp((line - rc.top) / rc.height); }
-    }
-    // chaque texte apparait puis s'efface en douceur pour laisser la place au suivant
-    if (!mobile) for (var k2 = 1; k2 < steps.length; k2++) {
-      var r2 = steps[k2].getBoundingClientRect(), l2 = (vh * .45 - r2.top) / r2.height, c2 = steps[k2].querySelector(".card");
-      var o2 = Math.min(clamp((l2 + .08) / .1), 1 - clamp((l2 - .9) / .07));
-      if (k2 === 1) o2 = Math.min(o2, clamp((l2 - .4) / .1));
-      c2.style.opacity = o2.toFixed(3);
-    }
-    // 6 etapes visibles -> 8 temps du decor : accueil (jour puis nuit), solution, 4 taches, fin a 17 h 30
-    var oi, ot;
-    if (idx === 0) {
-      var r0 = steps[0].getBoundingClientRect(), a0 = clamp((line - (r0.top + window.scrollY)) / r0.height);
-      var u = seg(local, a0 + .02, .97);
-      if (u < .08) { oi = 0; ot = u / .08; } else { oi = 1; ot = seg(u, .08, 1); }
-    } else if (idx === 1) { oi = 2; ot = local; }
-    else if (idx <= 4) { oi = idx + 1; ot = local; }
-    else if (local < .62) { oi = 6; ot = local / .62; }
-    else { oi = 7; ot = seg(local, .62, 1); }
-    // apres l'histoire : le decor suit la section au milieu de l'ecran
     var story = document.getElementById("histoire"), sr = story.getBoundingClientRect(), on = sr.bottom > (mobile ? vh - 8 : vh * .45);
     document.body.classList.toggle("story-on", on);
-    if (!on && window.FlowkaScene) {
-      var names = ["pay", "play", "calm", "faq", "visio"], pick = "pay";
-      document.querySelectorAll("[data-fond]").forEach(function (el) { var b = el.getBoundingClientRect(); if (b.top < vh * .5 && b.bottom > vh * .5 && el.dataset.fond !== "none") pick = el.dataset.fond; });
-      document.body.dataset.fond = pick;
-      window.FlowkaScene.set(8 + Math.max(0, names.indexOf(pick)), 0);
+    if (!on) {
+      act = -1;
+      if (window.FlowkaScene) {
+        var names = ["pay", "play", "calm", "faq", "visio"], pick = "pay";
+        document.querySelectorAll("[data-fond]").forEach(function (el) { var b = el.getBoundingClientRect(); if (b.top < vh * .5 && b.bottom > vh * .5 && el.dataset.fond !== "none") pick = el.dataset.fond; });
+        document.body.dataset.fond = pick;
+        window.FlowkaScene.set(8 + Math.max(0, names.indexOf(pick)), 0);
+      }
       return;
     }
     document.body.dataset.fond = "";
-    render(oi, ot, idx);
+    var k = pickSnap(vh), now = performance.now();
+    if (k !== act) { act = k; t0 = now; }
+    var dur = snaps[k][2], local = calm ? 1 : clamp((now - t0) / dur), n = snaps[k][0];
+    var oi, ot;
+    if (k === 0) { oi = 0; ot = local; }
+    else if (k === 1) { oi = 1; ot = local; }
+    else if (k === 2) { oi = 2; ot = local; }
+    else if (k <= 5) { oi = k; ot = local; }
+    else if (local < .62) { oi = 6; ot = local / .62; }
+    else { oi = 7; ot = Math.min(.98, seg(local, .62, 1)); }
+    if (!mobile) for (var c = 0; c < steps.length; c++) {
+      var o = c === n ? (c === 1 ? seg(local, .4, .5) : 1) : 0;
+      steps[c].querySelector(".card").style.opacity = o;
+      steps[c].classList.toggle("act", o > .5);
+    }
+    render(oi, ot, n);
+    if (local < 1) raf = requestAnimationFrame(frame);
   }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  document.addEventListener("flowka:lang", update);
+  function update() { if (!raf) raf = requestAnimationFrame(frame); }
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  document.addEventListener("flowka:lang", function () { fitPills(); update(); });
   document.addEventListener("flowka:scene", update);
+
+  // pastilles et etiquettes a la largeur de leur texte
+  function fitPills() {
+    ["late", "ok3", "nxP", "nxW", "ok4", "sent"].forEach(function (id) {
+      var g = $(id); if (!g) return; var r = g.querySelector("rect"), t = g.querySelector("text");
+      var w = t.getComputedTextLength(); if (!w) return;
+      var x = +t.getAttribute("x"), rx = +r.getAttribute("x");
+      r.setAttribute("width", Math.round(x - rx + w + 18));
+    });
+    document.querySelectorAll("#p4 .tag").forEach(function (g) {
+      var r = g.querySelector("rect"), t = g.querySelector("text"), w = t.getComputedTextLength(); if (!w) return;
+      r.setAttribute("width", Math.round(w + 16));
+    });
+  }
+  // les textes SVG se mesurent une fois le panneau affichable
+  setTimeout(fitPills, 300); if (document.fonts) document.fonts.ready.then(fitPills);
   update();
 
   // Apparition douce des sections
@@ -197,7 +209,17 @@
   }
   var togglers = [];
   function closeAll() { togglers.forEach(function (p) { p[1].hidden = true; p[0].setAttribute("aria-expanded", "false"); }); }
-  toggler("menu", "menuList"); toggler("langMenu", "langList"); toggler("callBtn", "callPop");
+  toggler("menu", "menuList"); toggler("langMenu", "langList");
+  var modal = $("modal");
+  function openModal(kind) { modal.dataset.kind = kind; modal.hidden = false; requestAnimationFrame(function () { modal.classList.add("open"); }); $("modalX").focus(); }
+  function closeModal() { modal.classList.remove("open"); setTimeout(function () { modal.hidden = true; }, 250); }
+  if (modal) {
+    $("callBtn").addEventListener("click", function () { openModal("call"); });
+    $("mailBtn").addEventListener("click", function () { openModal("mail"); });
+    $("modalX").addEventListener("click", closeModal);
+    modal.addEventListener("click", function (ev) { if (ev.target === modal) closeModal(); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !modal.hidden) closeModal(); });
+  }
   document.addEventListener("click", function (ev) {
     if (!togglers.some(function (p) { return p[1].contains(ev.target); })) closeAll();
   });

@@ -234,26 +234,7 @@ function start(host) {
     for (let k = 0; k < 26; k++) { sd = (sd * 48271) % 2147483647; const a = sd / 2147483647 * 6.28, b = ((sd >> 8) % 1000) / 1000, rr2 = 1.1 + b * 1.2, yy = 8.2 + Math.sin(a * 3) * .9 + (b - .5) * 1.6;
       const m = new T.Mesh(new T.SphereGeometry(.62, 18, 12), lf[k % 3]); m.position.set(Math.cos(a) * rr2, yy, Math.sin(a) * rr2 * .7); m.scale.set(1.15, .8, .9); m.castShadow = true; G.add(m); }
   }
-  // porte-manteau classique : pied tripode courbe, crochets en S, manteau, chapeau, echarpe
-  { const X = -10.4, Z = -5.3, Y = -5.2, H = 12.6; const P = new T.Group(); P.position.set(X, Y, Z); sc.add(P); const WD = '#164E63';
-    solid(new T.CylinderGeometry(.1, .15, H, 16), mat(WD), { p: P, pos: [0, H / 2, 0], line: null });
-    solid(new T.SphereGeometry(.24, 18, 12), mat('#14B8A6'), { p: P, pos: [0, H + .14, 0], line: null });
-    for (const a of [.4, 2.5, 4.6]) { const c = Math.cos(a), sn = Math.sin(a); tube([[c * .08, 1.9, sn * .08], [c * .5, .9, sn * .5], [c * 1.05, .2, sn * 1.05], [c * 1.35, .06, sn * 1.35]], .09, WD, { p: P }); solid(new T.SphereGeometry(.12, 12, 8), mat(WD), { p: P, pos: [c * 1.38, .1, sn * 1.38], line: null }); }
-    const hk = []; for (const a of [1.45, 3.02, 4.59, 6.16]) { const c = Math.cos(a), sn = Math.sin(a), y0 = H - .9;
-      tube([[c * .09, y0, sn * .09], [c * .4, y0 - .05, sn * .4], [c * .62, y0 + .25, sn * .62], [c * .58, y0 + .6, sn * .58]], .05, WD, { p: P }); solid(new T.SphereGeometry(.085, 12, 8), mat('#14B8A6'), { p: P, pos: [c * .58, y0 + .64, sn * .58], line: null }); hk.push([c, sn, y0]); }
-    { const [c, sn, y0] = hk[0], sh = new T.Shape();
-      sh.moveTo(-.2, 0); sh.quadraticCurveTo(-.55, -.05, -.95, -.42); sh.quadraticCurveTo(-1.08, -.6, -1.05, -1.0); sh.lineTo(-.98, -2.3); sh.quadraticCurveTo(-1.02, -3.3, -1.1, -3.9); sh.quadraticCurveTo(0, -4.05, 1.1, -3.9); sh.quadraticCurveTo(1.02, -3.3, .98, -2.3); sh.lineTo(1.05, -1.0); sh.quadraticCurveTo(1.08, -.6, .95, -.42); sh.quadraticCurveTo(.55, -.05, .2, 0); sh.quadraticCurveTo(0, .06, -.2, 0);
-      const cg = new T.ExtrudeGeometry(sh, { depth: .22, bevelEnabled: true, bevelSize: .16, bevelThickness: .16, bevelSegments: 4, curveSegments: 14 });
-      const cm = solid(cg, mat('#8fb0bc'), { p: P, angle: 45 }); cm.position.set(c * .7, y0 + .42, sn * .7 + .05); cm.rotation.y = -.15;
-      const col = new T.Shape(); col.moveTo(-.2, 0); col.lineTo(0, -1.0); col.lineTo(.2, 0); col.lineTo(.5, -.15); col.lineTo(.05, -1.25); col.lineTo(-.05, -1.25); col.lineTo(-.5, -.15); col.closePath();
-      solid(new T.ExtrudeGeometry(col, { depth: .05, bevelEnabled: false }), mat('#6f95a3'), { p: cm, pos: [0, -.02, .4], line: thin });
-      for (const yb of [-1.6, -2.3, -3.0]) solid(new T.SphereGeometry(.07, 10, 8), mat('#164E63'), { p: cm, pos: [.12, yb, .4], line: null });
-      box(.03, 2.5, .02, '#6f95a3', { p: cm, pos: [0, -2.55, .39], line: null }); }
-    { const [c, sn, y0] = hk[2], hat = new T.Group(); hat.position.set(c * .62, y0 + .72, sn * .62); hat.rotation.set(.35, 0, -.3); P.add(hat);
-      solid(new T.CylinderGeometry(.78, .78, .07, 36), mat('#1d5a70'), { p: hat, line: thin }); solid(new T.CylinderGeometry(.42, .47, .55, 32), mat('#1d5a70'), { p: hat, pos: [0, .3, 0], line: thin }); solid(new T.CylinderGeometry(.475, .475, .1, 32, 1, true), mat('#14B8A6'), { p: hat, pos: [0, .1, 0], line: null }); }
-    { const [c, sn, y0] = hk[1]; tube([[c * .6, y0 + .5, sn * .6], [c * .7, y0 - .4, sn * .7 + .1], [c * .75, y0 - 1.8, sn * .75 + .15], [c * .72, y0 - 2.6, sn * .72 + .1]], .13, '#14B8A6', { p: P }); }
-  }
-  // sansevieria, a droite du porte-manteau
+  // sansevieria pres de la porte
   { const G = new T.Group(); G.position.set(-8.3, -5.2, -5.6); sc.add(G);
     solid(new T.CylinderGeometry(.82, .62, 2.6, 32), mat('#ffffff'), { p: G, pos: [0, 1.3, 0], angle: 40 }); box(1.66, .22, .06, '#164E63', { p: G, pos: [0, 2.2, .8], line: null });
     const blade = (h, w) => { const sh = new T.Shape(); sh.moveTo(-w / 2, 0); sh.bezierCurveTo(-w * .65, h * .45, -w * .32, h * .86, 0, h); sh.bezierCurveTo(w * .32, h * .86, w * .65, h * .45, w / 2, 0); sh.closePath(); return new T.ExtrudeGeometry(sh, { depth: .05, bevelEnabled: false, curveSegments: 10 }); };
@@ -265,16 +246,21 @@ function start(host) {
   const grow = (name, g) => { g.scale.setScalar(.001); g.visible = false; extras[name] = { g, k: 0 }; return g; };
   // bureau de facturation (tarifs), plus loin a droite : calculatrice, cartes, factures, classeurs, stylo, grand tableau mural
   { const g = grow('pay', new T.Group()); g.position.set(24.2, 0, .8); sc.add(g);
-    // calculatrice de bureau : corps incline, ecran LCD, touches en relief
-    const calc = new T.Group(); calc.position.set(3.15, 0, .7); calc.rotation.y = -.22; g.add(calc);
-    { const pf = new T.Shape(); pf.moveTo(-1.3, 0); pf.lineTo(1.3, 0); pf.lineTo(1.3, .16); pf.lineTo(-1.3, .42); pf.closePath();
-      const cg = new T.ExtrudeGeometry(pf, { depth: 1.9, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 2 }); cg.translate(0, 0, -.95); cg.rotateY(Math.PI / 2);
-      solid(cg, mat('#e6edf0'), { p: calc, angle: 35 });
-      const top = new T.Group(); top.position.set(0, .29, 0); top.rotation.x = Math.atan2(.26, 2.6); calc.add(top);
-      box(1.5, .05, .5, '#cfe3dc', { p: top, pos: [0, .02, -.82], line: thin }); box(.6, .03, .16, '#2b3a44', { p: top, pos: [.42, .02, -1.16], line: null });
-      const lcd = C(150, 50, (x, w, h) => { x.fillStyle = '#cfe3dc'; x.fillRect(0, 0, w, h); x.fillStyle = '#2b4a4a'; for (let i = 0; i < 6; i++) { const xx = w - 22 - i * 20; x.fillRect(xx, 10, 12, 3); x.fillRect(xx, 24, 12, 3); x.fillRect(xx, 37, 12, 3); x.fillRect(xx + 10, 12, 3, 12); x.fillRect(xx, 26, 3, 12); } }, 2);
-      const lm2 = new T.Mesh(new T.PlaneGeometry(1.42, .44), new T.MeshBasicMaterial({ map: lcd })); lm2.rotation.x = -Math.PI / 2; lm2.position.set(0, .048, -.82); top.add(lm2);
-      for (let j = 0; j < 5; j++) for (let i = 0; i < 4; i++) { const op = i === 3, eq = op && j === 4; slab(.28, .24, .07, .05, eq ? '#164E63' : op ? '#14B8A6' : '#ffffff', { p: top, pos: [-.5 + i * .34, .02, -.4 + j * .3], line: thin }); } }
+    // tablette sur son support, avec un tableau de bord de facturation
+    const tabG = new T.Group(); tabG.position.set(3.3, 0, .6); tabG.rotation.y = -.28; g.add(tabG);
+    { const leg = new T.Group(); leg.position.set(0, 0, -.95); leg.rotation.x = -.42; tabG.add(leg); box(1.3, 1.5, .1, '#164E63', { p: leg, pos: [0, .75, 0] });
+      const tl = new T.Group(); tl.position.set(0, .62, -.1); tl.rotation.x = .9; tabG.add(tl);
+      slab(3.3, 2.3, .09, .2, '#2b3a44', { p: tl, line: thin });
+      const dash = C(330, 226, (x, w, h) => { x.fillStyle = '#F8FAFC'; x.fillRect(0, 0, w, h); x.fillStyle = '#164E63'; x.fillRect(0, 0, w, 26); x.fillStyle = '#14B8A6'; x.beginPath(); x.arc(16, 13, 6, 0, 7); x.fill();
+        x.fillStyle = 'rgba(255,255,255,.7)'; x.beginPath(); x.roundRect(30, 10, 60, 6, 3); x.fill();
+        [['#E4F6F4', '#0F766E'], ['#FDEAC4', '#B45309'], ['#DCFCE7', '#15803D']].forEach(([b, f], k) => { const bx = 12 + k * 104; x.fillStyle = '#fff'; x.beginPath(); x.roundRect(bx, 38, 96, 52, 8); x.fill(); x.strokeStyle = '#E2E8F0'; x.lineWidth = 1.5; x.stroke();
+          x.fillStyle = b; x.beginPath(); x.arc(bx + 18, 56, 9, 0, 7); x.fill(); x.fillStyle = f; x.beginPath(); x.roundRect(bx + 34, 50, 48, 8, 4); x.fill(); x.fillStyle = '#CBD5E1'; x.beginPath(); x.roundRect(bx + 12, 74, 64, 6, 3); x.fill(); });
+        x.fillStyle = '#fff'; x.beginPath(); x.roundRect(12, 100, 200, 114, 8); x.fill(); x.strokeStyle = '#E2E8F0'; x.stroke();
+        const v = [40, 52, 46, 64, 70, 82]; v.forEach((y, k) => { x.fillStyle = k === 5 ? '#14B8A6' : '#164E63'; x.globalAlpha = k === 5 ? 1 : .3 + k * .1; x.beginPath(); x.roundRect(30 + k * 29, 200 - y, 18, y, 4); x.fill(); }); x.globalAlpha = 1;
+        x.fillStyle = '#fff'; x.beginPath(); x.roundRect(222, 100, 96, 114, 8); x.fill(); x.strokeStyle = '#E2E8F0'; x.stroke();
+        for (let k = 0; k < 4; k++) { x.fillStyle = k === 1 ? '#FDEAEA' : '#EEF2F5'; x.beginPath(); x.roundRect(232, 112 + k * 24, 76, 16, 5); x.fill(); x.fillStyle = k === 1 ? '#DC2626' : '#15803D'; x.beginPath(); x.arc(242, 120 + k * 24, 3.5, 0, 7); x.fill(); } }, 2);
+      const sm = new T.Mesh(roundUV(new T.ShapeGeometry(rrect(3.08, 2.1, .1), 8), 3.08, 2.1), new T.MeshBasicMaterial({ map: dash })); sm.rotation.x = -Math.PI / 2; sm.position.y = .093; tl.add(sm);
+      tl.add(outline([[-1.54, .094, -1.05], [1.54, .094, -1.05], [1.54, .094, 1.05], [-1.54, .094, 1.05]].map(v => new T.Vector3(...v)))); }
     // deux cartes bancaires posees l'une sur l'autre
     const cardTex = (a, b, dark) => C(340, 214, (x, w, h) => { const gr = x.createLinearGradient(0, 0, w, h); gr.addColorStop(0, a); gr.addColorStop(1, b); x.fillStyle = gr; x.fillRect(0, 0, w, h);
       x.fillStyle = 'rgba(255,255,255,.10)'; x.beginPath(); x.arc(w * .92, h * .1, 150, 0, 7); x.fill();
@@ -296,7 +282,7 @@ function start(host) {
     const st = C(120, 120, (x, w, h) => { x.clearRect(0, 0, w, h); x.strokeStyle = '#15803D'; x.lineWidth = 7; x.beginPath(); x.arc(60, 60, 48, 0, 7); x.stroke(); x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = 9; x.beginPath(); x.moveTo(38, 62); x.lineTo(54, 78); x.lineTo(84, 44); x.stroke(); }, 2);
     const stamp = new T.Mesh(new T.PlaneGeometry(.95, .95), new T.MeshBasicMaterial({ map: st, transparent: true, depthWrite: false })); stamp.rotation.set(-Math.PI / 2, 0, .25); stamp.position.set(.35, .25, .4); tray.add(stamp); extras.stamp = stamp;
     // stylo pose a plat : corps, embout, capuchon et agrafe
-    const pen = new T.Group(); pen.position.set(2.0, .065, 2.5); pen.rotation.y = .35; g.add(pen);
+    const pen = new T.Group(); pen.position.set(2.2, .11, 2.75); pen.rotation.y = .3; pen.scale.setScalar(1.7); g.add(pen);
     solid(new T.CylinderGeometry(.065, .065, 1.5, 16), mat('#ffffff'), { p: pen, rot: [0, 0, Math.PI / 2], line: thin });
     solid(new T.ConeGeometry(.065, .24, 16), mat('#c7d2d8'), { p: pen, pos: [-.87, 0, 0], rot: [0, 0, Math.PI / 2], line: null });
     solid(new T.CylinderGeometry(.075, .075, .55, 16), mat('#164E63'), { p: pen, pos: [.55, 0, 0], rot: [0, 0, Math.PI / 2], line: thin }); box(.42, .03, .05, '#8a98a1', { p: pen, pos: [.5, .09, 0], line: null });
@@ -317,12 +303,23 @@ function start(host) {
         x.font = '800 54px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.fillStyle = '#164E63'; x.fillText(sym, -2, 18); x.restore(); };
       note(430, 110, '#FDEAC4', '€', -.06); note(545, 96, '#CDF2EE', '$', .07); note(470, 236, '#E6DEFA', '%', .05); note(585, 230, '#FDEAEA', '€', -.08);
       x.fillStyle = '#d5dfe4'; for (let i = 0; i < 4; i++) { x.beginPath(); x.roundRect(400, 330 + i * 26, 170 - i * 24, 9, 4); x.fill(); }
-      // carte de France avec expeditions
-      const F = [[50, 2], [62, 8], [75, 12], [88, 20], [86, 32], [92, 45], [84, 52], [86, 66], [93, 78], [82, 88], [66, 92], [52, 95], [40, 88], [30, 90], [18, 82], [20, 66], [12, 52], [4, 40], [14, 34], [28, 30], [32, 18], [42, 12]];
-      const mx = 690, my = 50, sc2 = 3.4; x.beginPath(); F.forEach(([a, b], i) => x[i ? 'lineTo' : 'moveTo'](mx + a * sc2, my + b * sc2)); x.closePath(); x.fillStyle = '#E4F6F4'; x.fill(); x.strokeStyle = '#164E63'; x.lineWidth = 4; x.stroke();
-      x.beginPath(); x.ellipse(mx + 97 * sc2, my + 94 * sc2, 8, 16, .2, 0, 7); x.fill(); x.stroke();
-      const C2 = [[44, 24], [70, 70], [60, 86], [30, 60], [80, 30]]; x.setLineDash([9, 8]); x.strokeStyle = '#14B8A6'; x.lineWidth = 3.5; x.beginPath(); C2.slice(1).forEach(([a, b]) => { x.moveTo(mx + 60 * sc2, my + 86 * sc2); x.lineTo(mx + a * sc2, my + b * sc2); }); x.stroke(); x.setLineDash([]);
-      C2.forEach(([a, b], i) => { x.fillStyle = i === 2 ? '#F3C263' : '#164E63'; x.beginPath(); x.arc(mx + a * sc2, my + b * sc2, i === 2 ? 11 : 8, 0, 7); x.fill(); });
+      // carte d'Europe : la France en vert, le reste en gris, expeditions depuis Marseille
+      const P = ([lo, la]) => [650 + (lo + 11) * 8.3, 24 + (61 - la) * 11.6];
+      const poly = (pts, fill, stroke) => { x.beginPath(); pts.forEach((q, i) => { const [a, b] = P(q); x[i ? 'lineTo' : 'moveTo'](a, b); }); x.closePath(); x.fillStyle = fill; x.fill(); if (stroke) { x.strokeStyle = stroke; x.lineWidth = 2; x.lineJoin = 'round'; x.stroke(); } };
+      const grey = '#DCE3E8', gl = '#C3CDD4';
+      [[[-9.3, 43.2], [-8, 43.7], [-1.8, 43.4], [3.2, 42], [.5, 40.6], [-.3, 39.4], [.2, 38.7], [-2.1, 36.7], [-5.6, 36], [-7.4, 37.2], [-8.9, 37], [-8.8, 38.7], [-9.5, 39.4], [-8.7, 41.9]],
+       [[-5.7, 50], [1.4, 51.2], [1.7, 52.7], [.2, 53.5], [-1.6, 55.6], [-2.1, 57.7], [-3, 58.6], [-5, 58.6], [-6.2, 56.8], [-5.6, 55.3], [-3.1, 54.9], [-3.4, 53.4], [-4.6, 53.2], [-4.2, 52.3], [-5.2, 51.7], [-3, 51.2]],
+       [[-10, 51.6], [-6.1, 52.2], [-6, 54], [-5.5, 55.2], [-7.4, 55.3], [-8.6, 54.4], [-10.1, 54.2], [-9.8, 53]],
+       [[2.5, 51.1], [4, 51.9], [4.8, 53.3], [8.6, 53.8], [8.5, 55.2], [8.1, 56.9], [10.5, 57.7], [10.9, 56.3], [12, 54.2], [14.2, 53.9], [18.9, 54.6], [21, 55.7], [28, 56.5], [31, 56], [31, 45], [29.6, 45.2], [28.6, 43.6], [28, 41.6], [26, 40.8], [24, 40.2], [24, 38.2], [22.6, 36.5], [21.3, 37.6], [21, 39.2], [19.4, 40.4], [19.4, 42], [16.5, 43.5], [13.7, 45.6], [12.6, 46.6], [10.4, 46.9], [7, 45.9], [6, 46.3], [7.6, 47.6], [8.2, 49], [4.2, 49.9]],
+       [[7, 45.9], [13.7, 45.6], [12.3, 45.2], [12.4, 44.2], [13.6, 43.5], [14.7, 42.1], [16.1, 41.4], [18.5, 40.2], [18.2, 39.8], [16.6, 40.2], [17.2, 39], [16.1, 38], [15.6, 38.2], [15.8, 39.7], [14.9, 40.3], [12.6, 41.5], [11.1, 42.4], [10.2, 43.9], [8.7, 44.4], [7.5, 43.8]],
+       [[12.4, 38.1], [15.6, 38.3], [15.1, 36.7]], [[8.2, 41], [9.8, 41.1], [9.6, 39.1], [8.4, 38.9]],
+       [[4.9, 60.9], [5.5, 59], [7, 58], [8.2, 58.1], [10.6, 59], [11.2, 58.9], [12.6, 56.2], [14.2, 55.4], [16.4, 56.7], [18.9, 59.9], [19.2, 60.9]]].forEach(q => poly(q, grey, gl));
+      poly([[-4.8, 48.4], [-1.6, 48.7], [1.5, 50.1], [2.5, 51.1], [4.2, 49.9], [8.2, 49], [7.6, 47.6], [6, 46.3], [7, 44.1], [5, 43.4], [3.1, 43.1], [3, 42.4], [-1.8, 43.4], [-1.2, 46.2], [-2.5, 47.3], [-4.8, 48]], '#3DBE8B', '#15803D');
+      poly([[9.4, 43], [9.6, 42], [9.2, 41.4], [8.6, 41.9], [8.7, 42.6]], '#3DBE8B', '#15803D');
+      const M = P([5.4, 43.3]); x.setLineDash([8, 7]); x.strokeStyle = '#164E63'; x.lineWidth = 3; x.beginPath();
+      [[2.35, 48.85], [-.6, 44.8], [4.8, 45.75], [-1.55, 47.2], [7.25, 43.7]].forEach(q => { const [a, b] = P(q); x.moveTo(M[0], M[1]); x.quadraticCurveTo((M[0] + a) / 2 - 14, (M[1] + b) / 2 - 10, a, b); }); x.stroke(); x.setLineDash([]);
+      [[2.35, 48.85], [-.6, 44.8], [4.8, 45.75], [-1.55, 47.2], [7.25, 43.7]].forEach(q => { const [a, b] = P(q); x.fillStyle = '#164E63'; x.beginPath(); x.arc(a, b, 6, 0, 7); x.fill(); });
+      x.fillStyle = '#F3C263'; x.strokeStyle = '#123F50'; x.lineWidth = 2.5; x.beginPath(); x.arc(M[0], M[1], 9.5, 0, 7); x.fill(); x.stroke();
       // camion et colis
       const tx0 = 700, ty0 = 420; x.fillStyle = '#164E63'; x.beginPath(); x.roundRect(tx0, ty0 - 40, 80, 44, 5); x.fill(); x.fillStyle = '#14B8A6'; x.beginPath(); x.roundRect(tx0 + 82, ty0 - 26, 36, 30, 5); x.fill(); x.fillStyle = '#F8FAFC'; x.fillRect(tx0 + 92, ty0 - 20, 16, 11);
       x.fillStyle = '#123F50'; [tx0 + 20, tx0 + 96].forEach(cx => { x.beginPath(); x.arc(cx, ty0 + 8, 10, 0, 7); x.fill(); });
@@ -424,7 +421,7 @@ function start(host) {
   const SECT = ['pay', 'play', 'calm', 'faq', 'visio'];
   // [position, cible] par section ; ordinateur (large) puis telephone (portrait)
   const SHOT = {
-    pay: [[24.6, 7.2, 14.2], [24.6, 2.4, -1]], play: [[0, 4.3, 9.4], [0, 2.0, -1]], calm: [[-1, 6.8, 14.2], [0, 4.0, -3]],
+    pay: [[21.2, 8.8, 21], [21.2, 3.0, -1]], play: [[0, 4.3, 9.4], [0, 2.0, -1]], calm: [[-1, 6.8, 14.2], [0, 4.0, -3]],
     faq: [[7.5, 6.2, 11.5], [10.5, 4.6, -4]], visio: [[-1.2, 4.3, 9.6], [-2.0, 2.0, -1]] };
   const camP = V(0, 6, 13), camL = V(0, 3.2, -3), goP = V(0, 0, 0), goL = V(0, 0, 0);
   let camInit = false;

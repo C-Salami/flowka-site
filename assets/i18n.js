@@ -40,13 +40,13 @@
     "svg.l1": "Water heater 200 L", "svg.l2": "Labour, 2 h", "svg.l3": "Total excl. VAT",
     "svg.valid": "APPROVED", "svg.validate": "Approve and send", "svg.sent": "Sent to Mrs Martin",
     "svg.p3": "flowka. · Schedule", "svg.d1": "Mon 11", "svg.d2": "Tue 12", "svg.d3": "Wed 13", "svg.d4": "Thu 14", "svg.d5": "Fri 15", "svg.today": "today",
-    "svg.late": "Late delivery, +1 day", "svg.adjusted": "3 tasks moved, schedule approved",
+    "svg.late": "Tile delivery running late", "svg.adjusted": "3 tasks moved, schedule approved",
     "svg.sigh": "Sigh…", "svg.sentby": "by email, 6:07 pm",
     "svg.p4": "flowka. · Reminders", "svg.inv": "Invoice F-2027-031", "svg.due": "Due: 4 January",
-    "svg.overdue": "Overdue", "svg.paid": "Paid", "svg.r1": "11 Jan · 1st reminder, email", "svg.r2": "18 Jan · 2nd reminder, SMS", "svg.r3": "25 Jan · 3rd reminder, scheduled", "svg.cal": "January 2027",
+    "svg.overdue": "Overdue", "svg.paid": "Paid", "svg.r0": "Invoice sent · 6 Jan", "svg.r1": "1st reminder · 20 Jan", "svg.r2": "2nd reminder · 3 Feb", "svg.r3": "3rd reminder · 17 Feb, scheduled", "svg.inv1": "Invoice", "svg.invs": "INVOICES", "svg.cal": "January 2027",
 
-    "v.k": "The demo", "v.lab": "Demo", "v.t": "The demo in 90 seconds.",
-    "v.p": "The demo, from invoice to reminder. The video is in French.",
+    "v.k": "Demo", "v.lab": "Demo", "v.t": "How it works.",
+    "v.p": "From invoice to reminder. The video is in French.",
     "v.ph": "Video in production", "v.ph2": "Available early 2027. Until then, I'll show it to you live.",
 
     "b.k": "What Flowka automates",
@@ -91,12 +91,12 @@
     "q5.q": "How long until we start?", "q5.a": "Usually a few days to two weeks after the diagnostic.",
 
     "c.t": "No more repetitive work.", "c.big": "Let's talk.",
-    "c.call": "Call", "c.callnote": "Monday to Friday",
+    "c.call": "Call", "c.callnote": "Available Monday to Friday", "c.mail": "Email", "c.orbook": "Or book a slot",
     "foot.c": "Salami Consulting, Marseille", "foot.legal": "Legal notice", "foot.cv": "Background",
 
     "ml.t": "Legal notice", "ml.back": "Back to home",
     "ml.h1": "Publisher", "ml.h2": "Hosting", "ml.h3": "Personal data", "ml.h4": "Intellectual property",
-    "ml.p1": "Flowka is a brand of Salami Consulting, sole proprietorship of Hamza Salami.<br>SIRET: 924 914 757 00035<br>Address: Centre Ubidoca 23198, 78 allée Primavera, 74370 Annecy, France<br>Phone: 06 30 87 01 17<br>Email: consulting.salami@gmail.com<br>Publication director: Hamza Salami",
+    "ml.p1": "Flowka is a brand of Salami Consulting, sole proprietorship of Hamza Salami.<br>SIRET: 924 914 757 00035<br>Address: Centre Ubidoca 23198, 78 allée Primavera, 74370 Annecy, France<br>Phone: 06 30 87 01 17<br>Email: contact@flowka.dev<br>Publication director: Hamza Salami",
     "ml.p2": "The site is hosted by GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.",
     "ml.p3": "This site sets no tracking or advertising cookies and has no form. Appointments are handled by Calendly and WhatsApp conversations by WhatsApp, under their own privacy policies. For any question about your data, contact Hamza Salami at 06 30 87 01 17.",
     "ml.p4": "The texts, drawings and graphic elements of this site belong to Salami Consulting unless stated otherwise. Reproduction without permission is prohibited. Music in the demo video: \"Minimalist\" by Sascha Ende, CC BY 4.0 licence."

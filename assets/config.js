@@ -13,7 +13,7 @@ window.FLOWKA = {
     fr: "Bonjour Hamza, je souhaite réserver un diagnostic pour mon entreprise.",
     en: "Hello Hamza, I would like to book a diagnostic for my company."
   },
-  email: "consulting.salami@gmail.com",
+  email: "contact@flowka.dev",
   // reseaux : mettre l'adresse de chaque page quand elle existe (vide = icone sans lien)
   reseaux: { youtube: "", instagram: "", linkedin: "", maps: "" },
   video: "assets/video/flowka-demo.mp4"
