@@ -419,3 +419,9 @@ body[data-fond="pay"] #scene3d { filter: blur(3px); }
 .m-note a { color: var(--accent-ink); font-weight: 600; }
 .snap0 { position: absolute; top: 0; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
 .step:first-child { scroll-snap-align: none; }
+/* 02/01 soir : texte lisible a gauche, fond flou sous le texte ; une scene a la fois */
+@media (min-width: 901px) {
+  .veil { -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 38%, transparent 54%); mask-image: linear-gradient(90deg, #000 0%, #000 38%, transparent 54%); }
+  .veil::before { background: linear-gradient(90deg, rgba(237,243,243,.9) 0%, rgba(237,243,243,.8) 38%, rgba(237,243,243,0) 54%); }
+}
+.step, .snap2 { scroll-snap-stop: always; }

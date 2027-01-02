@@ -171,6 +171,36 @@
   document.addEventListener("flowka:lang", function () { fitPills(); update(); });
   document.addEventListener("flowka:scene", update);
 
+  // Dans l'histoire, un geste = une scene : les crans suivants sont absorbes le temps que la scene se joue
+  var lockUntil = 0, armed = true, idleT = 0;
+  function snapY(k) { var vh = window.innerHeight; return snapTop(k, vh) + window.scrollY; }
+  function inStory() { var last = snapY(snaps.length - 1); return window.scrollY <= last + 4; }
+  function go(dir) {
+    var vh = window.innerHeight, k = pickSnap(vh), nk = k + dir, y;
+    if (nk < 0) return;
+    if (nk >= snaps.length) y = document.getElementById("tarifs").getBoundingClientRect().top + window.scrollY;
+    else y = snapY(nk);
+    lockUntil = performance.now() + 2200; armed = false;
+    window.scrollTo({ top: y, behavior: "smooth" });
+  }
+  window.addEventListener("wheel", function (ev) {
+    if (window.innerWidth <= 900 || Math.abs(ev.deltaY) < Math.abs(ev.deltaX) || !inStory()) return;
+    var dir = ev.deltaY > 0 ? 1 : -1;
+    if (dir < 0 && window.scrollY < 2) return;
+    ev.preventDefault();
+    clearTimeout(idleT); idleT = setTimeout(function () { armed = true; }, 350);
+    if (!armed || performance.now() < lockUntil) return;
+    go(dir);
+  }, { passive: false });
+  window.addEventListener("keydown", function (ev) {
+    if (window.innerWidth <= 900 || !inStory() || ev.target.closest && ev.target.closest("input,textarea,select,button,a,summary")) return;
+    var dir = { ArrowDown: 1, PageDown: 1, " ": 1, ArrowUp: -1, PageUp: -1 }[ev.key];
+    if (!dir) return;
+    ev.preventDefault();
+    if (performance.now() < lockUntil) return;
+    armed = true; go(dir);
+  });
+
   // pastilles et etiquettes a la largeur de leur texte
   function fitPills() {
     ["late", "ok3", "nxP", "nxW", "ok4", "sent"].forEach(function (id) {

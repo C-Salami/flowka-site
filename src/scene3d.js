@@ -247,9 +247,9 @@ function start(host) {
   // bureau de facturation (tarifs), plus loin a droite : calculatrice, cartes, factures, classeurs, stylo, grand tableau mural
   { const g = grow('pay', new T.Group()); g.position.set(24.2, 0, .8); sc.add(g);
     // tablette sur son support, avec un tableau de bord de facturation
-    const tabG = new T.Group(); tabG.position.set(3.3, 0, .6); tabG.rotation.y = -.28; g.add(tabG);
-    { const leg = new T.Group(); leg.position.set(0, 0, -.95); leg.rotation.x = -.42; tabG.add(leg); box(1.3, 1.5, .1, '#164E63', { p: leg, pos: [0, .75, 0] });
-      const tl = new T.Group(); tl.position.set(0, .62, -.1); tl.rotation.x = .9; tabG.add(tl);
+    const tabG = new T.Group(); tabG.position.set(3.5, 0, .9); tabG.rotation.y = -.3; tabG.scale.setScalar(.82); g.add(tabG);
+    { const leg = new T.Group(); leg.position.set(0, 0, -1.05); leg.rotation.x = -.5; tabG.add(leg); box(1.3, 1.5, .1, '#164E63', { p: leg, pos: [0, .75, 0] });
+      const tl = new T.Group(); tl.position.set(0, .98, -.2); tl.rotation.x = .95; tabG.add(tl);
       slab(3.3, 2.3, .09, .2, '#2b3a44', { p: tl, line: thin });
       const dash = C(330, 226, (x, w, h) => { x.fillStyle = '#F8FAFC'; x.fillRect(0, 0, w, h); x.fillStyle = '#164E63'; x.fillRect(0, 0, w, 26); x.fillStyle = '#14B8A6'; x.beginPath(); x.arc(16, 13, 6, 0, 7); x.fill();
         x.fillStyle = 'rgba(255,255,255,.7)'; x.beginPath(); x.roundRect(30, 10, 60, 6, 3); x.fill();
@@ -269,10 +269,10 @@ function start(host) {
       x.fillStyle = dark ? 'rgba(255,255,255,.8)' : 'rgba(22,78,99,.7)'; for (let gp = 0; gp < 4; gp++) for (let d = 0; d < 4; d++) { x.beginPath(); x.arc(36 + gp * 66 + d * 12, 158, 3.4, 0, 7); x.fill(); }
       x.fillStyle = dark ? 'rgba(255,255,255,.55)' : 'rgba(22,78,99,.45)'; x.beginPath(); x.roundRect(36, 182, 110, 8, 4); x.fill();
       x.globalAlpha = .85; x.fillStyle = dark ? '#F3C263' : '#164E63'; x.beginPath(); x.arc(w - 64, h - 40, 17, 0, 7); x.fill(); x.fillStyle = '#14B8A6'; x.beginPath(); x.arc(w - 42, h - 40, 17, 0, 7); x.fill(); x.globalAlpha = 1; }, 2);
-    const card = (tex, pos, ry) => { const c = new T.Group(); c.position.set(...pos); c.rotation.y = ry; g.add(c); slab(2.5, 1.58, .035, .13, '#ffffff', { p: c, line: thin });
+    const card = (tex, pos, ry) => { const c = new T.Group(); c.position.set(...pos); c.rotation.y = ry; c.scale.setScalar(.62); g.add(c); slab(2.5, 1.58, .035, .13, '#ffffff', { p: c, line: thin });
       const m = new T.Mesh(roundUV(new T.ShapeGeometry(rrect(2.5, 1.58, .13), 8), 2.5, 1.58), new T.MeshLambertMaterial({ map: tex })); m.rotation.x = -Math.PI / 2; m.position.y = .037; c.add(m); return c; };
-    extras.cardA = card(cardTex('#164E63', '#0F766E', true), [-.7, 0, 2.3], .28);
-    extras.cardB = card(cardTex('#f4fbfa', '#bfe9e2', false), [0, .04, 1.85], -.16);
+    extras.cardA = card(cardTex('#164E63', '#0F766E', true), [-1.2, 0, 2.5], .28);
+    extras.cardB = card(cardTex('#f4fbfa', '#bfe9e2', false), [-.4, .025, 2.15], -.16);
     // bac a factures avec factures reglees et tampon
     const inv = C(210, 297, (x, w, h) => { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.fillStyle = '#164E63'; x.beginPath(); x.roundRect(18, 20, 70, 10, 5); x.fill(); x.fillStyle = '#d5dfe4'; for (let i = 0; i < 9; i++) { x.beginPath(); x.roundRect(18, 56 + i * 20, 120 + (i * 37) % 50, 6, 3); x.fill(); x.beginPath(); x.roundRect(w - 56, 56 + i * 20, 38, 6, 3); x.fill(); }
       x.fillStyle = '#164E63'; x.beginPath(); x.roundRect(w - 90, 250, 72, 12, 6); x.fill(); }, 2);
@@ -475,7 +475,7 @@ function start(host) {
     const cur = i >= 8 ? SECT[i - 8] : '';
     for (const n of ['pay', 'faq', 'visio']) { const e = extras[n]; const want = cur === n ? 1 : 0; e.k += (want - e.k) * .12; if (Math.abs(want - e.k) > .002) moving = true; e.g.visible = e.k > .01; e.g.scale.setScalar(Math.max(.001, io(cl(e.k)))); }
     if (cur === 'pay') { const tt = now / 1000, k = (tt % 7) / 7, sl = Math.sin(Math.PI * cl((k - .1) / .5));
-      extras.cardB.position.set(sl * .3, .04, 1.85 - sl * .1); extras.cardB.rotation.y = -.16 + sl * .12;
+      extras.cardB.position.set(-.4 + sl * .2, .025, 2.15 - sl * .08); extras.cardB.rotation.y = -.16 + sl * .12;
       extras.stamp.scale.setScalar(k > .62 ? Math.min(1, (k - .62) * 10) * (1 + .15 * Math.max(0, .72 - k) * 10) : .001); moving = true; }
     if (cur === 'faq') { const tt = now / 1000; extras.notes.forEach((n, j) => { n.rotation.z = Math.sin(tt * 1.3 + j) * .06 + (j % 2 ? -.08 : .08); n.position.z = .2 + Math.max(0, Math.sin(tt * 1.1 + j * 1.7)) * .25; }); extras.qmark.scale.setScalar(1 + .12 * Math.sin(tt * 2.4)); }
     lid.rotation.x = mix(-.3, Math.PI / 2 - .02, lidK);
