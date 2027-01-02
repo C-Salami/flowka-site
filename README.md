@@ -1,110 +1,56 @@
-# Flowka Lab — Personal Portfolio
+# flowka.dev - site de Flowka
 
-Personal portfolio & digital business card for Hamza Salami.  
-Live at [flowka.dev](https://flowka.dev)
+Site vitrine de Flowka (Salami Consulting) : automatisation des tâches administratives des petites entreprises. HTML, CSS et JavaScript statiques, sans compilation ni dépendance.
 
-## Project Structure
+## Pages
 
-```
-flowka-site/
-├── index.html        # Main portfolio page
-├── card.html         # QR digital business card
-├── CNAME             # Custom domain config for GitHub Pages
-├── images/
-│   ├── sunset.jpg    # Profile photo (hero)
-│   ├── portrait.jpg  # Portrait photo
-│   ├── mountains.jpg # Travel photo
-│   ├── hiking.jpg    # Hiking photo
-│   └── qr-code.svg   # QR code → flowka.dev
-└── README.md
-```
+| Fichier | Contenu |
+|---|---|
+| `index.html` | Page d'accueil : histoire animée au défilement (18 h, le problème, la solution, 3 scènes produit, le résultat), démo vidéo, ce qu'on automatise, preuves, approche, tarifs, fondateur, questions, contact |
+| `mentions-legales.html` | Mentions légales (adresse et hébergeur à compléter) |
+| `portfolio.html` | Parcours de Hamza (ancien site, en anglais), avec `blog.html`, `card.html`, `projects/`, `blog/` |
+| `404.html` | Page introuvable |
 
-## Deployment — GitHub Pages + Namecheap
+Fichiers techniques : `assets/flowka.css` (styles et couleurs), `assets/story.js` (animation au défilement), `assets/i18n.js` (textes anglais et bouton FR / EN), `assets/config.js` (Calendly, WhatsApp, vidéo), `assets/fonts/` (Inter auto-hébergée), `assets/og.png` (aperçu des liens partagés).
 
-### Step 1: Create GitHub Repo
+## Modifier le site
 
-1. Go to [github.com/new](https://github.com/new)
-2. Name: `flowka-site` (or `Flowka-lab.github.io` for the org)
-3. Public repo, no README (we have one)
-4. Push the code:
+- **Textes français** : directement dans `index.html`. **Textes anglais** : dans `assets/i18n.js`, même clé que l'attribut `data-i18n` du français.
+- **Lien Calendly, numéro WhatsApp, vidéo YouTube** : uniquement dans `assets/config.js`. Pour afficher la vidéo, mettre son identifiant YouTube dans `youtube: ""`.
+- **Couleurs** : bloc `:root` de `assets/flowka.css` (voir `CHARTE.md`).
+
+## Comment tester
+
+En local, depuis le dossier du repo :
 
 ```bash
-cd flowka-site
-git init
-git add .
-git commit -m "Initial commit — Flowka Lab portfolio"
-git branch -M main
-git remote add origin https://github.com/C-Salami/flowka-site.git
-git push -u origin main
+python3 -m http.server 8000
 ```
 
-### Step 2: Enable GitHub Pages
+puis ouvrir http://localhost:8000. Double-cliquer sur `index.html` fonctionne aussi.
 
-1. Go to repo → **Settings** → **Pages**
-2. Source: **Deploy from a branch**
-3. Branch: `main` / `/ (root)`
-4. Click **Save**
-5. Wait 1-2 minutes → your site is live at `c-salami.github.io/flowka-site`
+Points à vérifier : l'histoire qui s'anime en faisant défiler (ordinateur et téléphone), le bouton FR (EN), les boutons « Réserver » qui ouvrent Calendly, WhatsApp, le lien téléphone. Version anglaise directe : http://localhost:8000/?lang=en
 
-### Step 3: Buy Domain on Namecheap
+## Déploiement
 
-1. Go to [namecheap.com](https://www.namecheap.com)
-2. Search for `flowka.dev`
-3. Add to cart → checkout (~$12/year)
-4. Complete purchase
+Voir [DEPLOIEMENT.md](DEPLOIEMENT.md). Attention : tant que GitHub Pages est actif, toute fusion dans `main` publie le site sur flowka.dev.
 
-### Step 4: Configure DNS on Namecheap
+## Vidéo de démo
 
-1. Go to **Domain List** → click **Manage** next to `flowka.dev`
-2. Go to **Advanced DNS** tab
-3. Delete any existing records
-4. Add these **4 A Records** (point to GitHub Pages):
+- Fichier servi par le site : `assets/video/flowka-demo.mp4` (720p, environ 8 Mo, chargé seulement au clic).
+- Image d'aperçu : `assets/video/poster.jpg`.
+- Pour la remplacer : compresser la nouvelle version avec
+  `ffmpeg -i source.mp4 -vf "scale=1280:-2,fps=30" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart assets/video/flowka-demo.mp4`,
+  puis, si le nom change, mettre à jour `video` dans `assets/config.js`.
 
-| Type | Host | Value | TTL |
-|------|------|-------|-----|
-| A Record | @ | 185.199.108.153 | Automatic |
-| A Record | @ | 185.199.109.153 | Automatic |
-| A Record | @ | 185.199.110.153 | Automatic |
-| A Record | @ | 185.199.111.153 | Automatic |
+## Décor 3D de l'histoire
 
-5. Add a **CNAME Record**:
+- Source : `src/scene3d.js` (Three.js 0.188, même décor que la vidéo de démo).
+- Fichier servi : `assets/scene3d.js`, compilé et minifié (environ 160 Ko compressé). Il se charge après la page ; en attendant, ou sans WebGL, l'image `assets/video/scene-poster.jpg` s'affiche.
+- Recompiler après une modification :
+  `npm i three@0.188.0 esbuild` dans un dossier de travail, puis
+  `NODE_PATH=<dossier>/node_modules npx esbuild src/scene3d.js --bundle --minify --format=esm --target=es2020 --outfile=assets/scene3d.js`
 
-| Type | Host | Value | TTL |
-|------|------|-------|-----|
-| CNAME | www | c-salami.github.io. | Automatic |
+## Décors des sections
 
-### Step 5: Connect Domain to GitHub Pages
-
-1. Go to your repo → **Settings** → **Pages**
-2. Under **Custom domain**, type: `flowka.dev`
-3. Click **Save**
-4. Wait for DNS check (can take up to 24 hours, usually 10-30 min)
-5. Check **Enforce HTTPS** once available
-
-### Step 6: Verify
-
-- Visit `https://flowka.dev` — should show your portfolio
-- Visit `https://flowka.dev/card.html` — should show your QR business card
-- Share the QR code with people at meetings!
-
-## Updating Content
-
-Just edit the HTML files and push to GitHub. Changes deploy automatically in ~1 minute.
-
-```bash
-git add .
-git commit -m "Update content"
-git push
-```
-
-## QR Code
-
-The QR code in `images/qr-code.svg` points to `https://flowka.dev`.  
-If you change your domain, regenerate it at [qr-code-generator.com](https://www.qr-code-generator.com/) or using the Python `qrcode` library.
-
-## Future Ideas
-
-- Add blog posts (markdown → HTML) for each Flowka Lab project
-- Add Google Analytics tracking
-- Add a downloadable PDF CV
-- Expand project pages with individual detail pages
+Après l'histoire, le même bureau 3D reste en fond et la caméra s'y déplace selon la section (attribut `data-fond` : pay, play, calm, faq, visio). Tout est dans `src/scene3d.js` (tableau `SHOT`, fonction `drawSection`). Sur téléphone et tablette, le décor occupe tout l'écran, le texte de l'histoire est dans une carte en bas et les panneaux en haut.

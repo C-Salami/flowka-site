@@ -1,449 +1,498 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Flowka Lab — Hamza Salami | Supply Chain × AI</title>
-  <meta name="description" content="Hamza Salami — Solution Architect & Freelance Consultant. Navigating the AI wave in supply chain. 7+ years experience, APICS certified.">
-  
-  <!-- Open Graph / Social sharing -->
-  <meta property="og:title" content="Flowka Lab — Hamza Salami">
-  <meta property="og:description" content="Solution Architect turning complex supply chain challenges into scalable AI-powered software.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://flowka.dev">
-  <meta property="og:image" content="https://flowka.dev/images/sunset.jpg">
-  
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a1a2e'/><text x='28' y='75' font-family='Georgia,serif' font-size='72' font-weight='bold' fill='%23c4956a'>F</text></svg>">
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    
-    :root {
-      --bg: #faf8f5;
-      --bg-alt: #f4f0eb;
-      --text: #1a1a2e;
-      --text-light: #6b6b7b;
-      --text-muted: #8a8078;
-      --text-faint: #a09890;
-      --warm: #c4956a;
-      --green: #2d6a4f;
-      --border: #e8e0d8;
-      --border-light: #f0ebe5;
-      --dark: #1a1a2e;
-      --dark-border: #3a3a4e;
-      --serif: 'Source Serif 4', Georgia, serif;
-      --sans: 'DM Sans', system-ui, sans-serif;
-    }
-
-    html { scroll-behavior: smooth; }
-    body { font-family: var(--serif); background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; text-decoration: none; transition: opacity 0.2s; }
-    a:hover { opacity: 0.7; }
-    img { display: block; max-width: 100%; }
-    .sans { font-family: var(--sans); }
-    .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
-    .container--narrow { max-width: 700px; margin: 0 auto; padding: 0 24px; }
-
-    /* Scrollbar */
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #d4c5b5; border-radius: 3px; }
-
-    /* Animations */
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-    .fade-up { animation: fadeUp 0.7s ease forwards; }
-    .fade-up-1 { animation-delay: 0.1s; opacity: 0; }
-    .fade-up-2 { animation-delay: 0.2s; opacity: 0; }
-    .fade-up-3 { animation-delay: 0.3s; opacity: 0; }
-    .fade-up-4 { animation-delay: 0.4s; opacity: 0; }
-
-    /* NAV */
-    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 14px 32px; transition: all 0.4s; }
-    .nav.scrolled { background: rgba(250,248,245,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-    .nav__logo { font-family: var(--sans); font-weight: 700; font-size: 17px; letter-spacing: -0.3px; }
-    .nav__logo span { color: var(--warm); }
-    .nav__links { display: flex; gap: 24px; align-items: center; font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--text-light); }
-    .nav__mobile { display: none; cursor: pointer; background: none; border: none; padding: 4px; }
-    .nav__mobile svg { width: 24px; height: 24px; stroke: var(--text); }
-
-    @media (max-width: 640px) {
-      .nav__links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(250,248,245,0.98); backdrop-filter: blur(12px); flex-direction: column; padding: 20px 32px; gap: 16px; border-bottom: 1px solid var(--border); }
-      .nav__links.open { display: flex; }
-      .nav__mobile { display: block; }
-    }
-
-    /* SECTION LABEL */
-    .section-label { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--warm); margin-bottom: 12px; }
-    .section-title { font-size: clamp(26px, 4vw, 34px); font-weight: 700; line-height: 1.2; letter-spacing: -0.5px; margin-bottom: 24px; }
-
-    /* HERO */
-    .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 100px 24px 60px; text-align: center; }
-    .hero__avatar { width: 120px; height: 120px; border-radius: 50%; overflow: hidden; margin: 0 auto 32px; border: 3px solid var(--border); }
-    .hero__avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .hero__name { font-size: clamp(36px, 7vw, 64px); font-weight: 800; line-height: 1.05; letter-spacing: -1.5px; margin-bottom: 20px; }
-    .hero__desc { font-size: clamp(16px, 2.2vw, 20px); color: var(--text-light); line-height: 1.6; max-width: 560px; margin: 0 auto 40px; }
-    .hero__desc em { color: var(--text); font-style: normal; font-weight: 600; }
-    .hero__stats { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
-    .hero__stat-num { font-size: 32px; font-weight: 800; color: var(--text); line-height: 1; }
-    .hero__stat-label { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-faint); margin-top: 4px; }
-    .hero__links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .hero__link { display: inline-flex; align-items: center; gap: 5px; padding: 10px 20px; border-radius: 6px; border: 1px solid var(--border); font-family: var(--sans); font-size: 13px; font-weight: 500; color: #4a4a5a; }
-
-    /* SECTIONS */
-    .section { padding: 80px 0; }
-    .section--alt { background: var(--bg-alt); }
-
-    /* TIMELINE */
-    .timeline-item { display: flex; gap: 20px; margin-bottom: 40px; }
-    .timeline-year { font-family: var(--sans); min-width: 70px; font-size: 13px; font-weight: 700; color: var(--text-faint); padding-top: 3px; text-align: right; }
-    .timeline-year--current { color: var(--green); }
-    .timeline-year--sabbatical { color: var(--warm); }
-    .timeline-label { font-family: var(--sans); font-size: 10px; font-weight: 700; color: var(--green); letter-spacing: 1px; margin-top: 2px; }
-    .timeline-content { flex: 1; padding-left: 20px; border-left: 2px solid var(--border); padding-bottom: 8px; }
-    .timeline-content--current { border-left-color: var(--green); }
-    .timeline-content--sabbatical { border-left-color: #e8d5c0; }
-    .timeline-role { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
-    .timeline-place { font-family: var(--sans); font-size: 13px; color: var(--text-faint); margin-bottom: 8px; }
-    .timeline-highlight { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 8px; }
-    .timeline-highlight--current { color: var(--green); }
-    .timeline-highlight--sabbatical { color: var(--warm); }
-    .timeline-desc { font-size: 14px; color: var(--text-light); line-height: 1.65; margin-bottom: 10px; }
-    .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
-    .tag-industry { font-family: var(--sans); font-size: 10px; padding: 2px 8px; border-radius: 10px; background: var(--border-light); color: var(--text-muted); }
-    .tag-tech { font-family: var(--sans); font-size: 11px; padding: 3px 10px; border-radius: 4px; background: rgba(26,26,46,0.05); color: var(--text-light); font-weight: 500; }
-    .tag-tech--current { background: rgba(45,106,79,0.08); color: var(--green); }
-
-    /* PROJECT GRID */
-    .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
-    .project-card { padding: 22px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s; }
-    .project-card:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-    .project-card--ongoing { border-color: rgba(196,149,106,0.35); }
-    .project-tag { font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: var(--text-faint); margin-bottom: 8px; }
-    .project-tag--ongoing { color: var(--warm); }
-    .project-title { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-    .project-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
-    .project-links { font-family: var(--sans); display: flex; gap: 12px; }
-    .project-links a { font-size: 12px; font-weight: 500; color: var(--text-light); display: flex; align-items: center; gap: 4px; }
-
-    /* HOURZONE BANNER */
-    .hourzone { margin-top: 28px; padding: 22px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .hourzone__cta { display: inline-flex; align-items: center; gap: 5px; padding: 10px 20px; border-radius: 6px; background: var(--text); color: var(--bg); font-family: var(--sans); font-size: 13px; font-weight: 600; }
-
-    /* EDUCATION */
-    .edu-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); align-items: center; }
-    .edu-year { font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--warm); min-width: 48px; }
-    .edu-title { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--text); }
-    .edu-sub { font-size: 13px; color: var(--text-muted); }
-
-    /* PHOTO GRID */
-    .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
-    .photo-grid img { border-radius: 10px; width: 100%; height: 220px; object-fit: cover; }
-    @media (max-width: 500px) { .photo-grid { grid-template-columns: 1fr; } .photo-grid img { height: 180px; } }
-
-    /* FOOTER */
-    .footer { padding: 80px 24px 40px; background: var(--dark); color: #d4c5b5; text-align: center; }
-    .footer__title { font-size: 32px; font-weight: 700; color: var(--bg); margin-bottom: 28px; letter-spacing: -0.5px; }
-    .footer__actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
-    .footer__email { display: inline-flex; align-items: center; gap: 6px; padding: 12px 24px; border-radius: 8px; background: var(--warm); color: var(--dark); font-family: var(--sans); font-size: 14px; font-weight: 600; }
-    .footer__phone { display: inline-flex; align-items: center; gap: 6px; padding: 12px 24px; border-radius: 8px; border: 1px solid var(--dark-border); color: #d4c5b5; font-family: var(--sans); font-size: 14px; font-weight: 500; }
-    .footer__social { display: flex; gap: 20px; justify-content: center; margin-bottom: 40px; font-family: var(--sans); font-size: 13px; font-weight: 500; }
-    .footer__social a { color: #8a8090; }
-    .footer__copy { font-family: var(--sans); font-size: 11px; color: #4a4a5e; }
-
-    /* ARROW ICON */
-    .arrow { display: inline-block; width: 14px; height: 14px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowka - Les tâches répétitives, automatisées</title>
+<meta name="claude:search" content="Page d'accueil d'une offre d'automatisation administrative pour petites entreprises. En faisant défiler, une histoire dessinée au trait montre un patron à son bureau le soir, puis des factures lues, un devis dicté et envoyé, un planning qui s'ajuste. Suivent les tarifs, le fondateur et la prise de rendez-vous. Landing page, site vitrine, scrollytelling.">
+<meta name="description" content="Flowka automatise les tâches administratives répétitives des petites entreprises : factures, devis, relances, planning. Basé à Marseille.">
+<link rel="canonical" href="https://flowka.dev/">
+<meta property="og:title" content="Flowka - Les tâches répétitives, automatisées">
+<meta property="og:description" content="Factures lues et rangées, devis dictés et envoyés, planning qui s'ajuste. 1 h au lieu de 10. Basé à Marseille.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://flowka.dev/">
+<meta property="og:image" content="https://flowka.dev/assets/og.png">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#164E63">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/flowka.css">
+<script src="assets/config.js" defer></script>
+<script src="assets/i18n.js" defer></script>
+<script src="assets/story.js" defer></script>
+<script type="module" src="assets/scene3d.js"></script>
 </head>
-<body>
+<body><i class="snap0" aria-hidden="true"></i>
+<a class="skip" href="#contenu" data-i18n="skip">Aller au contenu</a>
 
-<!-- NAV -->
-<nav class="nav" id="nav">
-  <div class="nav__logo">flowka<span>.</span></div>
-  <button class="nav__mobile" onclick="document.querySelector('.nav__links').classList.toggle('open')" aria-label="Menu">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-  </button>
-  <div class="nav__links">
-    <a href="#about" onclick="this.parentElement.classList.remove('open')">About</a>
-    <a href="#journey" onclick="this.parentElement.classList.remove('open')">Journey</a>
-    <a href="#projects" onclick="this.parentElement.classList.remove('open')">Projects</a>
-    <a href="blog.html">Blog</a>
-    <a href="card.html">Carte Visite</a>
-    <a href="#contact" onclick="this.parentElement.classList.remove('open')">Contact</a>
+<header class="top">
+  <div class="wrap">
+    <div class="menu" id="menu">
+      <button class="icon-btn" type="button" aria-expanded="false" aria-controls="menuList" aria-label="Menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="drop" id="menuList" hidden>
+        <a href="#histoire" data-i18n="nav.how">Comment ça marche</a>
+        <a href="#tarifs" data-i18n="nav.pricing">Tarifs</a>
+        <a href="#demo" data-i18n="nav.demo">Démo</a>
+        <a href="#fondateur" data-i18n="nav.founder">Fondateur</a>
+        <a href="#faq" data-i18n="nav.faq">Questions</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </div>
+    </div>
+    <a class="logo" href="#" aria-label="Flowka">flowka<span>.</span></a>
+    <div class="menu lang-menu" id="langMenu">
+      <button class="icon-btn" type="button" aria-expanded="false" aria-controls="langList" aria-label="Langue / Language">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9z"/></g></svg>
+        <span class="lang-code" id="langCode">FR</span>
+      </button>
+      <div class="drop right" id="langList" hidden>
+        <button type="button" data-lang="fr">Français</button>
+        <button type="button" data-lang="en">English</button>
+      </div>
+    </div>
+    <a class="btn btn-primary btn-small" href="#contact" data-lien="rdv" data-i18n="cta.short">Réserver</a>
   </div>
-</nav>
+</header>
 
-<!-- HERO -->
-<section class="hero">
-  <div>
-    <div class="hero__avatar fade-up"><img src="images/sunset.jpg" alt="Hamza Salami" loading="eager"></div>
-    <p class="sans section-label fade-up fade-up-1">Solution Architect · APICS Certified</p>
-    <h1 class="hero__name fade-up fade-up-2">Hamza Salami</h1>
-    <p class="hero__desc fade-up fade-up-3">
-      Turning complex supply chain challenges into scalable software — now building at the intersection of <em>AI</em> and <em>operations</em>.
-    </p>
-    <div class="hero__stats sans fade-up fade-up-3">
-      <div><div class="hero__stat-num">8+</div><div class="hero__stat-label">Years</div></div>
-      <div><div class="hero__stat-num">20+</div><div class="hero__stat-label">POCs</div></div>
-      <div><div class="hero__stat-num">10+</div><div class="hero__stat-label">Industries</div></div>
-      <div><div class="hero__stat-num">22</div><div class="hero__stat-label">Countries</div></div>
+<main id="contenu">
+
+<!-- HISTOIRE ANIMEE : Hook, probleme, solution, produit en action, benefices -->
+<div class="splash" id="splash" aria-hidden="true"><div class="sp-in"><div class="tab3d"><div class="tab-scr">
+  <span class="sp-logo">flowka<i>.</i></span><span class="sp-sub" data-i18n="sp.sub">La solution</span>
+  <div class="tab-ui"><span data-i18n="sp.l1">Factures</span><span data-i18n="sp.l2">Devis</span><span data-i18n="sp.l3">Planning</span><span data-i18n="sp.l4">Relances</span></div>
+</div><i class="tab-cam"></i></div></div></div>
+<section class="story" id="histoire" data-fond="none" aria-label="L'histoire de Flowka">
+  <div class="story-grid">
+    <div class="stage-col">
+      <div class="stage" id="stage" aria-hidden="true" data-scene="0" data-pose="a" data-face="n" data-panel="0">
+        <div class="veil"></div>
+        <div class="scene-wrap"><div id="scene3d"></div><svg viewBox="20 40 760 530" role="img">
+  <defs><clipPath id="sceneClip"><rect x="20" y="40" width="760" height="530" rx="22"/></clipPath><clipPath id="win"><rect x="490" y="94" width="200" height="186"/></clipPath></defs>
+
+
+  <g id="p1" class="panel">
+    <rect x="78" y="78" width="660" height="410" rx="18" class="fp"/>
+    <rect x="70" y="70" width="660" height="410" rx="18" class="ln fw"/>
+    <circle cx="96" cy="94" r="4" class="fb"/><circle cx="110" cy="94" r="4" class="fb"/><circle cx="124" cy="94" r="4" class="fb"/>
+    <text x="146" y="98" class="svgt svg-s" data-i18n="svg.p1">flowka. · Factures fournisseurs</text>
+    <path d="M70 112H730" class="faint"/>
+
+    <g transform="rotate(-2 220 290)">
+      <rect x="100" y="132" width="246" height="316" rx="4" class="ln fw"/>
+      <text x="120" y="166" class="svgt svg-l" data-i18n="svg.invoice">FACTURE</text>
+      <text x="250" y="166" class="svgt svg-s">N° F-0412</text>
+      <text x="120" y="196" class="svgt svg-m">Matériaux Provence</text>
+      <text x="120" y="224" class="svgt svg-s" data-i18n="svg.f2">Date</text>
+      <text x="160" y="224" class="svgt svg-m">12/01/2027</text>
+      <rect x="120" y="246" width="206" height="6" rx="3" class="fb"/>
+      <rect x="120" y="258" width="170" height="6" rx="3" class="fb"/>
+      <rect x="120" y="270" width="190" height="6" rx="3" class="fb"/>
+      <rect x="120" y="282" width="150" height="6" rx="3" class="fb"/>
+      <path d="M120 312H326" class="faint"/>
+      <text x="120" y="340" class="svgt svg-s" data-i18n="svg.vat">TVA 20 %</text>
+      <text x="326" y="340" text-anchor="end" class="svgt svg-m">208,00 €</text>
+      <text x="120" y="378" class="svgt svg-s" data-i18n="svg.total">Total TTC</text>
+      <text x="326" y="380" text-anchor="end" class="svgt svg-l">1 248,00 €</text>
+      <g fill="none" stroke="#14B8A6" stroke-width="2.4">
+        <rect class="hl" x="114" y="178" width="146" height="26" rx="6"/>
+        <rect class="hl" x="154" y="208" width="88" height="24" rx="6"/>
+        <rect class="hl" x="246" y="322" width="86" height="26" rx="6"/>
+        <rect class="hl" x="222" y="358" width="112" height="32" rx="6"/>
+      </g>
+    </g>
+    <g fill="none" stroke="#14B8A6" stroke-width="2" stroke-dasharray="4 5">
+      <path class="lk" d="M262 190C330 190 340 164 420 164"/>
+      <path class="lk" d="M244 222C320 226 360 234 420 234"/>
+      <path class="lk" d="M334 330C370 320 380 300 420 300"/>
+      <path class="lk" d="M336 370C370 372 380 370 420 370"/>
+    </g>
+    <g class="svgt">
+      <text x="420" y="140" class="svg-s" data-i18n="svg.f1">Fournisseur</text>
+      <rect x="420" y="146" width="280" height="36" rx="8" class="ln thin fa"/>
+      <text x="434" y="170" class="svg-m fv" data-v="Matériaux Provence"></text>
+      <text x="420" y="210" class="svg-s" data-i18n="svg.f2">Date</text>
+      <rect x="420" y="216" width="280" height="36" rx="8" class="ln thin fa"/>
+      <text x="434" y="240" class="svg-m fv" data-v="12/01/2027"></text>
+      <text x="420" y="280" class="svg-s" data-i18n="svg.f3">TVA</text>
+      <rect x="420" y="286" width="280" height="36" rx="8" class="ln thin fa"/>
+      <text x="434" y="310" class="svg-m fv" data-v="208,00 €"></text>
+      <text x="420" y="350" class="svg-s" data-i18n="svg.f4">Montant TTC</text>
+      <rect x="420" y="356" width="280" height="36" rx="8" class="ln thin fa"/>
+      <text x="434" y="380" class="svg-m fv" data-v="1 248,00 €"></text>
+    </g>
+    <g id="sv1"><rect x="540" y="420" width="160" height="34" rx="17" fill="#164E63"/><text x="620" y="442" text-anchor="middle" class="svgt svg-m" style="fill:#fff" data-i18n="svg.save">Enregistrer</text></g>
+    <g id="ok1" opacity="0">
+      <rect x="540" y="420" width="160" height="34" rx="17" class="fas"/>
+      <path d="M560 437l6 6l12 -12" class="ln" style="stroke:#0F766E"/>
+      <text x="586" y="442" class="svgt svg-m" style="fill:#0F766E" data-i18n="svg.saved1">Enregistrée</text>
+    </g>
+    <g id="cur1" opacity="0"><path d="M0 0L0 19L5 14.5L8.6 22L12 20.5L8.4 13.2L14.6 13.2Z" fill="#fff" stroke="#123F50" stroke-width="1.6" stroke-linejoin="round"/></g>
+  </g>
+
+  <g id="p2" class="panel">
+    <rect x="78" y="78" width="660" height="410" rx="18" class="fp"/>
+    <rect x="70" y="70" width="660" height="410" rx="18" class="ln fw"/>
+    <circle cx="96" cy="94" r="4" class="fb"/><circle cx="110" cy="94" r="4" class="fb"/><circle cx="124" cy="94" r="4" class="fb"/>
+    <text x="146" y="98" class="svgt svg-s" data-i18n="svg.p2">flowka. · Nouveau devis</text>
+    <path d="M70 112H730" class="faint"/>
+
+    <rect x="92" y="138" width="136" height="282" rx="22" class="ln fw"/>
+    <rect x="99" y="145" width="122" height="268" rx="16" fill="#F1F6F8"/>
+    <rect x="146" y="151" width="28" height="7" rx="3.5" fill="#123F50"/>
+    <circle cx="114" cy="175" r="7" fill="#164E63"/><text x="111.4" y="178" class="svgt" style="font-size:7px;font-weight:800;fill:#fff">f</text>
+    <text x="126" y="178.5" class="svgt" style="font-size:9.5px;font-weight:700;fill:#164E63">flowka<tspan style="fill:#14B8A6">.</tspan></text>
+    <path d="M99 188H221" stroke="#E2E8F0" stroke-width="1.2"/>
+    <rect x="106" y="198" width="76" height="24" rx="10" fill="#fff" stroke="#E2E8F0"/><rect x="114" y="206" width="52" height="4" rx="2" class="fb"/><rect x="114" y="213" width="34" height="4" rx="2" class="fb"/>
+    <g id="vmsg" opacity="0"><rect x="142" y="232" width="72" height="24" rx="11" fill="#14B8A6"/><g class="wave" fill="#fff"><rect x="152" y="240" width="3" height="8" rx="1.5"/><rect x="157" y="237" width="3" height="14" rx="1.5"/><rect x="162" y="235" width="3" height="18" rx="1.5"/><rect x="167" y="238" width="3" height="12" rx="1.5"/><rect x="172" y="236" width="3" height="16" rx="1.5"/><rect x="177" y="240" width="3" height="8" rx="1.5"/></g><text x="186" y="247.5" class="svgt" style="font-size:8px;font-weight:600;fill:#fff">0:08</text></g>
+    <g id="rec" opacity="0"><circle cx="128" cy="366" r="3.5" fill="#DC2626"/><text x="136" y="369.5" class="svgt" style="font-size:9px;font-weight:600;fill:#B91C1C" data-i18n="svg.rec">Enregistrement…</text></g>
+    <rect x="106" y="380" width="82" height="22" rx="11" fill="#fff" stroke="#E2E8F0"/>
+    <g id="rings" opacity="0"><circle class="ring" cx="203" cy="391" r="11" fill="none" stroke="#14B8A6" stroke-width="1.6"/><circle class="ring r2" cx="203" cy="391" r="11" fill="none" stroke="#14B8A6" stroke-width="1.6"/></g>
+    <circle cx="203" cy="391" r="11" class="fac"/><g transform="translate(203 391)"><rect x="-2.4" y="-6" width="4.8" height="8" rx="2.4" fill="#fff"/><path d="M-4.6 -.6a4.6 4.6 0 0 0 9.2 0M0 4v2.4" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></g>
+    <rect x="140" y="406" width="40" height="3" rx="1.5" fill="#CBD5E1"/>
+    <path d="M237 160l-7 8l7 6" class="ln fw thin"/>
+    <rect x="234" y="132" width="470" height="64" rx="14" class="ln fw thin"/>
+    <text id="dict" x="252" y="158" class="svgt svg-m" data-full-fr="« Devis pour Mme Martin : remplacement du chauffe-eau," data-full2-fr="deux heures de main d'œuvre. »" data-full-en="“Quote for Mrs Martin: replace the water heater," data-full2-en="two hours of labour.”"></text>
+    <text id="dict2" x="252" y="180" class="svgt svg-m"></text>
+    <rect x="234" y="214" width="250" height="232" rx="6" class="ln fw"/>
+    <text x="252" y="244" class="svgt svg-m" data-i18n="svg.quote">DEVIS D-2027-014</text>
+    <text x="252" y="264" class="svgt svg-s" data-i18n="svg.client">Client : Mme Martin</text>
+    <g class="svgt">
+      <g class="ql" opacity="0"><text x="252" y="300" class="svg-s" data-i18n="svg.l1">Chauffe-eau 200 L</text><text x="466" y="300" text-anchor="end" class="svg-m">620,00 €</text></g>
+      <g class="ql" opacity="0"><text x="252" y="326" class="svg-s" data-i18n="svg.l2">Main d'œuvre, 2 h</text><text x="466" y="326" text-anchor="end" class="svg-m">110,00 €</text></g>
+      <g class="ql" opacity="0"><path d="M252 342H466" class="faint"/><text x="252" y="368" class="svg-s" data-i18n="svg.l3">Total HT</text><text x="466" y="370" text-anchor="end" class="svg-l">730,00 €</text></g>
+    </g>
+    <g id="stamp" opacity="0" transform="rotate(-6 410 410)">
+      <rect x="352" y="392" width="116" height="34" rx="6" fill="#E4F6F4" stroke="#0F766E" stroke-width="2.2"/>
+      <path d="M364 409l5 5l10 -10" class="ln" style="stroke:#0F766E;stroke-width:2.2"/>
+      <text x="420" y="415" text-anchor="middle" class="svgt svg-m" style="fill:#0F766E;letter-spacing:.08em" data-i18n="svg.valid">VALIDÉ</text>
+    </g>
+    <g id="vbtn" style="transform-origin:592px 402px">
+      <rect x="512" y="380" width="160" height="44" rx="22" class="fac"/>
+      <text x="592" y="407" text-anchor="middle" class="svgt svg-m" style="fill:#fff" data-i18n="svg.validate">Valider et envoyer</text>
+    </g>
+    
+    <g id="sent" class="fade" opacity="0">
+      <rect x="506" y="236" width="196" height="64" rx="12" class="fas"/>
+      <path d="M522 262l6 6l12 -12" class="ln" style="stroke:#0F766E"/>
+      <text x="548" y="266" class="svgt svg-m" style="fill:#0F766E" data-i18n="svg.sent">Envoyé à Mme Martin</text>
+      <text x="548" y="286" class="svgt svg-s" data-i18n="svg.sentby">par e-mail, 18:07</text>
+    </g>
+    <g id="cur2" opacity="0"><path d="M0 0L0 19L5 14.5L8.6 22L12 20.5L8.4 13.2L14.6 13.2Z" fill="#fff" stroke="#123F50" stroke-width="1.6" stroke-linejoin="round"/></g>
+  </g>
+
+  <g id="p3" class="panel">
+    <rect x="78" y="78" width="660" height="410" rx="18" class="fp"/>
+    <rect x="70" y="70" width="660" height="410" rx="18" class="ln fw"/>
+    <circle cx="96" cy="94" r="4" class="fb"/><circle cx="110" cy="94" r="4" class="fb"/><circle cx="124" cy="94" r="4" class="fb"/>
+    <text x="146" y="98" class="svgt svg-s" data-i18n="svg.p3">flowka. · Planning</text>
+    <path d="M70 112H730" class="faint"/>
+    <g id="tabs" class="svgt">
+      <text x="300" y="98" class="svg-m" data-i18n="svg.tab1">Projets</text><text x="372" y="98" class="svg-m" style="fill:#64748B" data-i18n="svg.tab2">Disponibilités</text>
+      <rect id="tabu" x="300" y="106" width="48" height="3" rx="1.5" fill="#14B8A6"/>
+    </g>
+    <g id="gv"><text x="96" y="184" class="svgt svg-m">Yanis</text><text x="96" y="226" class="svgt svg-m">Marc</text><text x="96" y="268" class="svgt svg-m">Léa</text><text x="96" y="310" class="svgt svg-m">Inès</text><text x="96" y="352" class="svgt svg-m">Karim</text><text x="96" y="394" class="svgt svg-m">Sofia</text><text x="204" y="152" class="svgt svg-s" data-i18n="svg.d1">Lun 11</text><text x="308" y="152" class="svgt svg-s" data-i18n="svg.d2">Mar 12</text><text x="412" y="152" class="svgt svg-s" data-i18n="svg.d3">Mer 13</text><text x="516" y="152" class="svgt svg-s" data-i18n="svg.d4">Jeu 14</text><text x="620" y="152" class="svgt svg-s" data-i18n="svg.d5">Ven 15</text><path d="M196 158V410M300 158V410M404 158V410M508 158V410M612 158V410M716 158V410" class="faint"/><path d="M336 158V410" stroke="#14B8A6" stroke-width="1.5" stroke-dasharray="3 3"/><text x="340" y="164" class="svgt" style="font-size:9px;fill:#0F766E" data-i18n="svg.today">aujourd'hui</text><g class="task"><rect x="198" y="166" width="204" height="26" rx="6" fill="#CDF2EE" stroke="#5FD0C4" stroke-width="1.5"/><text x="206" y="183" class="svgt" style="font-size:10.5px;font-weight:550">Chantier Vidal</text></g><g class="task"><rect x="406" y="166" width="100" height="26" rx="6" fill="#E6DEFA" stroke="#B8A2EE" stroke-width="1.5"/><text x="414" y="183" class="svgt" style="font-size:10.5px;font-weight:550">SAV Roux</text></g><g class="task"><rect x="510" y="166" width="100" height="26" rx="6" fill="#FDEAC4" stroke="#F3C263" stroke-width="1.5"/><text x="518" y="183" class="svgt" style="font-size:10.5px;font-weight:550">Visite devis</text></g><g class="task"><rect x="614" y="166" width="100" height="26" rx="6" fill="#CDF2EE" stroke="#5FD0C4" stroke-width="1.5"/><text x="622" y="183" class="svgt" style="font-size:10.5px;font-weight:550">Chantier Vidal</text></g><g class="task" id="dlv"><rect x="208" y="208" width="121" height="26" rx="6" fill="#FFF" stroke="#64748B" stroke-width="1.5"/><text x="216" y="225" class="svgt" style="font-size:10.5px;font-weight:550">Livraison carrelage</text><g id="dlvw" opacity="0"><path d="M316 213l7 12h-14z" fill="#DC2626"/><path d="M316 217.5v3.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></g></g><g class="task" id="sh1"><rect x="344" y="208" width="204" height="26" rx="6" fill="#D8E8FB" stroke="#8FBDF0" stroke-width="1.5"/><text x="352" y="225" class="svgt" style="font-size:10.5px;font-weight:550">Carrelage SdB</text></g><g class="task"><rect x="645" y="208" width="69" height="26" rx="6" fill="#E3EDF1" stroke="#79A9BB" stroke-width="1.5"/><text x="653" y="225" class="svgt" style="font-size:10.5px;font-weight:550">Métré</text></g><g class="task" id="sh2"><rect x="344" y="250" width="204" height="26" rx="6" fill="#FDEAC4" stroke="#F3C263" stroke-width="1.5"/><text x="352" y="267" class="svgt" style="font-size:10.5px;font-weight:550">Pose cuisine Martin</text></g><g class="task" id="sh3"><rect x="557" y="250" width="84" height="26" rx="6" fill="#E3EDF1" stroke="#79A9BB" stroke-width="1.5"/><text x="565" y="267" class="svgt" style="font-size:10.5px;font-weight:550">Finitions</text></g><g class="task"><rect x="198" y="292" width="225" height="26" rx="6" fill="#E4F6F4" stroke="#5FD0C4" stroke-width="1.5"/><text x="206" y="309" class="svgt" style="font-size:10.5px;font-weight:550">Plomberie Durand</text></g><g class="task"><rect x="468" y="292" width="121" height="26" rx="6" fill="#D8E8FB" stroke="#8FBDF0" stroke-width="1.5"/><text x="476" y="309" class="svgt" style="font-size:10.5px;font-weight:550">Chauffe-eau</text></g><g class="task"><rect x="198" y="334" width="454" height="26" rx="6" fill="#E6DEFA" stroke="#B8A2EE" stroke-width="1.5"/><text x="206" y="351" class="svgt" style="font-size:10.5px;font-weight:550">Électricité bât. B</text></g><g class="task"><rect x="406" y="376" width="277" height="26" rx="6" fill="#FDEAEA" stroke="#F3A6A6" stroke-width="1.5"/><text x="414" y="393" class="svgt" style="font-size:10.5px;font-weight:550">Peinture Vidal</text></g><path id="dep" d="M333 221C343 221 335 259 346 263" fill="none" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <g id="late" opacity="0"><rect x="420" y="436" width="230" height="34" rx="17" fill="#FDEAEA" stroke="#F3A6A6"/><path d="M446 444l8.5 15h-17z" fill="#DC2626"/><path d="M446 449.5v4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="446" cy="456.6" r="1" fill="#fff"/><text x="462" y="458" class="svgt svg-m" style="fill:#B91C1C" data-i18n="svg.late">Livraison carrelage en retard</text></g>
+    </g>
+    <g id="avv" opacity="0">
+      <text x="204" y="152" class="svgt svg-s" data-i18n="svg.d1">Lun 11</text><text x="308" y="152" class="svgt svg-s" data-i18n="svg.d2">Mar 12</text><text x="412" y="152" class="svgt svg-s" data-i18n="svg.d3">Mer 13</text><text x="516" y="152" class="svgt svg-s" data-i18n="svg.d4">Jeu 14</text><text x="620" y="152" class="svgt svg-s" data-i18n="svg.d5">Ven 15</text><path d="M196 158V410M300 158V410M404 158V410M508 158V410M612 158V410M716 158V410" class="faint"/>
+      <g id="avE" opacity="1"><text x="96" y="184" class="svgt svg-m">Karim</text><rect x="198" y="166" width="454" height="26" rx="6" fill="#EEF2F5" stroke="#CBD5E1" stroke-width="1.2"/><g class="fr"><rect x="656" y="166" width="58" height="26" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/><text x="664" y="183" class="svgt" style="font-size:10.5px;font-weight:600;fill:#15803D" data-i18n="svg.free">Libre</text></g><text x="96" y="226" class="svgt svg-m">Nadia</text><rect x="198" y="208" width="100" height="26" rx="6" fill="#EEF2F5" stroke="#CBD5E1" stroke-width="1.2"/><rect x="406" y="208" width="308" height="26" rx="6" fill="#EEF2F5" stroke="#CBD5E1" stroke-width="1.2"/><g class="fr"><rect x="302" y="208" width="100" height="26" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/><text x="310" y="225" class="svgt" style="font-size:10.5px;font-weight:600;fill:#15803D" data-i18n="svg.free">Libre</text></g></g><g id="avP" opacity="0"><text x="96" y="184" class="svgt svg-m">Inès</text><rect x="198" y="166" width="225" height="26" rx="6" fill="#EEF2F5" stroke="#CBD5E1" stroke-width="1.2"/><rect x="468" y="166" width="121" height="26" rx="6" fill="#EEF2F5" stroke="#CBD5E1" stroke-width="1.2"/><g class="fr"><rect x="593" y="166" width="121" height="26" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/><text x="601" y="183" class="svgt" style="font-size:10.5px;font-weight:600;fill:#15803D" data-i18n="svg.free">Libre</text></g><text x="96" y="226" class="svgt svg-m">Yanis</text><rect x="198" y="208" width="308" height="26" rx="6" fill="#EEF2F5" stroke="#CBD5E1" stroke-width="1.2"/><rect x="510" y="208" width="100" height="26" rx="6" fill="#EEF2F5" stroke="#CBD5E1" stroke-width="1.2"/><g class="fr"><rect x="614" y="208" width="100" height="26" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/><text x="622" y="225" class="svgt" style="font-size:10.5px;font-weight:600;fill:#15803D" data-i18n="svg.free">Libre</text></g><text x="96" y="268" class="svgt svg-m">Théo</text><rect x="198" y="250" width="204" height="26" rx="6" fill="#EEF2F5" stroke="#CBD5E1" stroke-width="1.2"/><rect x="406" y="250" width="204" height="26" rx="6" fill="#EEF2F5" stroke="#CBD5E1" stroke-width="1.2"/><g class="fr"><rect x="614" y="250" width="100" height="26" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/><text x="622" y="267" class="svgt" style="font-size:10.5px;font-weight:600;fill:#15803D" data-i18n="svg.free">Libre</text></g></g><g id="avW" opacity="0"><text x="96" y="184" class="svgt svg-m">Sofia</text><rect x="406" y="166" width="204" height="26" rx="6" fill="#EEF2F5" stroke="#CBD5E1" stroke-width="1.2"/><g class="fr"><rect x="198" y="166" width="204" height="26" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/><text x="206" y="183" class="svgt" style="font-size:10.5px;font-weight:600;fill:#15803D" data-i18n="svg.free">Libre</text></g><g class="fr"><rect x="614" y="166" width="100" height="26" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/><text x="622" y="183" class="svgt" style="font-size:10.5px;font-weight:600;fill:#15803D" data-i18n="svg.free">Libre</text></g><text x="96" y="226" class="svgt svg-m">Lucas</text><rect x="198" y="208" width="100" height="26" rx="6" fill="#EEF2F5" stroke="#CBD5E1" stroke-width="1.2"/><rect x="510" y="208" width="204" height="26" rx="6" fill="#EEF2F5" stroke="#CBD5E1" stroke-width="1.2"/><g class="fr"><rect x="302" y="208" width="204" height="26" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/><text x="310" y="225" class="svgt" style="font-size:10.5px;font-weight:600;fill:#15803D" data-i18n="svg.free">Libre</text></g><text x="96" y="268" class="svgt svg-m">Nadia</text><rect x="302" y="250" width="152" height="26" rx="6" fill="#EEF2F5" stroke="#CBD5E1" stroke-width="1.2"/><g class="fr"><rect x="198" y="250" width="100" height="26" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/><text x="206" y="267" class="svgt" style="font-size:10.5px;font-weight:600;fill:#15803D" data-i18n="svg.free">Libre</text></g><g class="fr"><rect x="458" y="250" width="100" height="26" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/><text x="466" y="267" class="svgt" style="font-size:10.5px;font-weight:600;fill:#15803D" data-i18n="svg.free">Libre</text></g><g class="fr"><rect x="562" y="250" width="152" height="26" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/><text x="570" y="267" class="svgt" style="font-size:10.5px;font-weight:600;fill:#15803D" data-i18n="svg.free">Libre</text></g><text x="96" y="310" class="svgt svg-m">Hugo</text><rect x="198" y="292" width="308" height="26" rx="6" fill="#EEF2F5" stroke="#CBD5E1" stroke-width="1.2"/><g class="fr"><rect x="510" y="292" width="204" height="26" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/><text x="518" y="309" class="svgt" style="font-size:10.5px;font-weight:600;fill:#15803D" data-i18n="svg.free">Libre</text></g></g>
+      <g id="sel"><rect x="590" y="82" width="126" height="24" rx="8" class="ln thin fw"/><text id="selE" x="600" y="98" class="svgt svg-m" data-i18n="svg.o1">Électricité</text><text id="selP" x="600" y="98" class="svgt svg-m" opacity="0" data-i18n="svg.o2">Plomberie</text><text id="selW" x="600" y="98" class="svgt svg-m" opacity="0" data-i18n="svg.o4">Peinture</text><path d="M700 92l4 4l4 -4" class="ln thin"/></g>
+      <text x="540" y="98" class="svgt svg-s" data-i18n="svg.trade">Métier</text>
+      <g id="dd" opacity="0"><rect x="588" y="110" width="130" height="108" rx="8" fill="#fff" stroke="#CBD5E1" stroke-width="1.4"/><rect id="ddh" x="592" y="114" width="122" height="22" rx="6" fill="#E4F6F4"/><text x="604" y="129" class="svgt svg-m" data-i18n="svg.o1">Électricité</text><text x="604" y="155" class="svgt svg-m" data-i18n="svg.o2">Plomberie</text><text x="604" y="181" class="svgt svg-m" data-i18n="svg.o3">Carrelage</text><text x="604" y="207" class="svgt svg-m" data-i18n="svg.o4">Peinture</text></g>
+    </g>
+    <g id="ok3" opacity="0"><rect x="440" y="436" width="262" height="34" rx="17" class="fas"/><path d="M458 453l6 6l12 -12" class="ln" style="stroke:#0F766E"/><text x="484" y="458" class="svgt svg-m" style="fill:#0F766E" data-i18n="svg.adjusted">3 tâches décalées, planning validé</text></g>
+    <g id="nxP" opacity="0"><rect x="420" y="436" width="282" height="34" rx="17" class="fas"/><path d="M438 453l6 6l12 -12" class="ln" style="stroke:#0F766E"/><text x="464" y="458" class="svgt svg-m" style="fill:#0F766E" data-i18n="svg.next">Prochaine dispo : Inès, jeudi 14</text></g>
+    <g id="nxW" opacity="0"><rect x="420" y="436" width="282" height="34" rx="17" class="fas"/><path d="M438 453l6 6l12 -12" class="ln" style="stroke:#0F766E"/><text x="464" y="458" class="svgt svg-m" style="fill:#0F766E" data-i18n="svg.next2">4 peintres, créneaux libres cette semaine</text></g>
+    <g id="cur3" opacity="0"><path d="M0 0L0 19L5 14.5L8.6 22L12 20.5L8.4 13.2L14.6 13.2Z" fill="#fff" stroke="#123F50" stroke-width="1.6" stroke-linejoin="round"/></g>
+  </g>
+
+  <g id="p4" class="panel">
+    <rect x="78" y="78" width="660" height="410" rx="18" class="fp"/>
+    <rect x="70" y="70" width="660" height="410" rx="18" class="ln fw"/>
+    <circle cx="96" cy="94" r="4" class="fb"/><circle cx="110" cy="94" r="4" class="fb"/><circle cx="124" cy="94" r="4" class="fb"/>
+    <text x="146" y="98" class="svgt svg-s" data-i18n="svg.p4">flowka. · Relances</text>
+    <path d="M70 112H730" class="faint"/>
+    <text x="92" y="136" class="svgt" style="font-size:10px;font-weight:700;fill:#64748B;letter-spacing:.06em" data-i18n="svg.invs">FACTURES</text>
+    <g><rect x="90" y="146" width="176" height="50" rx="9" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/><text x="102" y="165" class="svgt" style="font-size:9.5px;font-weight:650"><tspan data-i18n="svg.inv1">Facture</tspan> F-2027-029</text><text x="102" y="181" class="svgt" style="font-size:8.5px;fill:#64748B">Mme Leroy</text><text x="256" y="165" text-anchor="end" class="svgt" style="font-size:9.5px;font-weight:650">860,00 €</text><rect x="200" y="172" width="56" height="15" rx="7.5" fill="#DCFCE7"/><text x="228" y="182.5" text-anchor="middle" class="svgt" style="font-size:8px;font-weight:650;fill:#15803D" data-i18n="svg.paid">Payée</text></g>
+    <g id="isel"><rect x="90" y="206" width="176" height="50" rx="9" fill="#fff" stroke="#14B8A6" stroke-width="2"/><text x="102" y="225" class="svgt" style="font-size:9.5px;font-weight:650"><tspan data-i18n="svg.inv1">Facture</tspan> F-2027-031</text><text x="102" y="241" class="svgt" style="font-size:8.5px;fill:#64748B">Mme Roux · 6 janv.</text><text x="256" y="225" text-anchor="end" class="svgt" style="font-size:9.5px;font-weight:650">1 480,00 €</text><rect x="200" y="232" width="56" height="15" rx="7.5" fill="#FDEAEA"/><text x="228" y="242.5" text-anchor="middle" class="svgt" style="font-size:8px;font-weight:650;fill:#B91C1C" data-i18n="svg.overdue">En retard</text></g>
+    <g><rect x="90" y="266" width="176" height="50" rx="9" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/><text x="102" y="285" class="svgt" style="font-size:9.5px;font-weight:650"><tspan data-i18n="svg.inv1">Facture</tspan> F-2027-034</text><text x="102" y="301" class="svgt" style="font-size:8.5px;fill:#64748B">SCI Prado</text><text x="256" y="285" text-anchor="end" class="svgt" style="font-size:9.5px;font-weight:650">2 150,00 €</text><rect x="200" y="292" width="56" height="15" rx="7.5" fill="#EEF2F5"/><text x="228" y="302.5" text-anchor="middle" class="svgt" style="font-size:8px;font-weight:650;fill:#475569" data-i18n="svg.soon">À venir</text></g>
+    <text x="420" y="132" class="svgt svg-m" data-i18n="svg.cal">Janvier 2027</text>
+    <text x="439" y="147" text-anchor="middle" class="svgt" style="font-size:8.5px;fill:#94A3B8">L</text>
+    <text x="481" y="147" text-anchor="middle" class="svgt" style="font-size:8.5px;fill:#94A3B8">M</text>
+    <text x="523" y="147" text-anchor="middle" class="svgt" style="font-size:8.5px;fill:#94A3B8">M</text>
+    <text x="565" y="147" text-anchor="middle" class="svgt" style="font-size:8.5px;fill:#94A3B8">J</text>
+    <text x="607" y="147" text-anchor="middle" class="svgt" style="font-size:8.5px;fill:#94A3B8">V</text>
+    <text x="649" y="147" text-anchor="middle" class="svgt" style="font-size:8.5px;fill:#94A3B8">S</text>
+    <text x="691" y="147" text-anchor="middle" class="svgt" style="font-size:8.5px;fill:#94A3B8">D</text>
+    <rect x="588" y="153" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="593" y="165.5" class="svgt" style="font-size:8.5px;fill:#64748B">1</text>
+    <rect x="630" y="153" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="635" y="165.5" class="svgt" style="font-size:8.5px;fill:#64748B">2</text>
+    <rect x="672" y="153" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="677" y="165.5" class="svgt" style="font-size:8.5px;fill:#64748B">3</text>
+    <rect x="420" y="175" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="425" y="187.5" class="svgt" style="font-size:8.5px;fill:#64748B">4</text>
+    <rect x="462" y="175" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="467" y="187.5" class="svgt" style="font-size:8.5px;fill:#64748B">5</text>
+    <rect x="504" y="175" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="509" y="187.5" class="svgt" style="font-size:8.5px;fill:#64748B">6</text>
+    <rect x="546" y="175" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="551" y="187.5" class="svgt" style="font-size:8.5px;fill:#64748B">7</text>
+    <rect x="588" y="175" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="593" y="187.5" class="svgt" style="font-size:8.5px;fill:#64748B">8</text>
+    <rect x="630" y="175" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="635" y="187.5" class="svgt" style="font-size:8.5px;fill:#64748B">9</text>
+    <rect x="672" y="175" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="677" y="187.5" class="svgt" style="font-size:8.5px;fill:#64748B">10</text>
+    <rect x="420" y="197" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="425" y="209.5" class="svgt" style="font-size:8.5px;fill:#64748B">11</text>
+    <rect x="462" y="197" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="467" y="209.5" class="svgt" style="font-size:8.5px;fill:#64748B">12</text>
+    <rect x="504" y="197" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="509" y="209.5" class="svgt" style="font-size:8.5px;fill:#64748B">13</text>
+    <rect x="546" y="197" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="551" y="209.5" class="svgt" style="font-size:8.5px;fill:#64748B">14</text>
+    <rect x="588" y="197" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="593" y="209.5" class="svgt" style="font-size:8.5px;fill:#64748B">15</text>
+    <rect x="630" y="197" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="635" y="209.5" class="svgt" style="font-size:8.5px;fill:#64748B">16</text>
+    <rect x="672" y="197" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="677" y="209.5" class="svgt" style="font-size:8.5px;fill:#64748B">17</text>
+    <rect x="420" y="219" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="425" y="231.5" class="svgt" style="font-size:8.5px;fill:#64748B">18</text>
+    <rect x="462" y="219" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="467" y="231.5" class="svgt" style="font-size:8.5px;fill:#64748B">19</text>
+    <rect x="504" y="219" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="509" y="231.5" class="svgt" style="font-size:8.5px;fill:#64748B">20</text>
+    <rect x="546" y="219" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="551" y="231.5" class="svgt" style="font-size:8.5px;fill:#64748B">21</text>
+    <rect x="588" y="219" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="593" y="231.5" class="svgt" style="font-size:8.5px;fill:#64748B">22</text>
+    <rect x="630" y="219" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="635" y="231.5" class="svgt" style="font-size:8.5px;fill:#64748B">23</text>
+    <rect x="672" y="219" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="677" y="231.5" class="svgt" style="font-size:8.5px;fill:#64748B">24</text>
+    <rect x="420" y="241" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="425" y="253.5" class="svgt" style="font-size:8.5px;fill:#64748B">25</text>
+    <rect x="462" y="241" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="467" y="253.5" class="svgt" style="font-size:8.5px;fill:#64748B">26</text>
+    <rect x="504" y="241" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="509" y="253.5" class="svgt" style="font-size:8.5px;fill:#64748B">27</text>
+    <rect x="546" y="241" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="551" y="253.5" class="svgt" style="font-size:8.5px;fill:#64748B">28</text>
+    <rect x="588" y="241" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="593" y="253.5" class="svgt" style="font-size:8.5px;fill:#64748B">29</text>
+    <rect x="630" y="241" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="635" y="253.5" class="svgt" style="font-size:8.5px;fill:#64748B">30</text>
+    <rect x="672" y="241" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="677" y="253.5" class="svgt" style="font-size:8.5px;fill:#64748B">31</text>
+    <text x="420" y="278" class="svgt svg-m" data-i18n="svg.cal2">Février 2027</text>
+    <text x="439" y="293" text-anchor="middle" class="svgt" style="font-size:8.5px;fill:#94A3B8">L</text>
+    <text x="481" y="293" text-anchor="middle" class="svgt" style="font-size:8.5px;fill:#94A3B8">M</text>
+    <text x="523" y="293" text-anchor="middle" class="svgt" style="font-size:8.5px;fill:#94A3B8">M</text>
+    <text x="565" y="293" text-anchor="middle" class="svgt" style="font-size:8.5px;fill:#94A3B8">J</text>
+    <text x="607" y="293" text-anchor="middle" class="svgt" style="font-size:8.5px;fill:#94A3B8">V</text>
+    <text x="649" y="293" text-anchor="middle" class="svgt" style="font-size:8.5px;fill:#94A3B8">S</text>
+    <text x="691" y="293" text-anchor="middle" class="svgt" style="font-size:8.5px;fill:#94A3B8">D</text>
+    <rect x="420" y="299" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="425" y="311.5" class="svgt" style="font-size:8.5px;fill:#64748B">1</text>
+    <rect x="462" y="299" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="467" y="311.5" class="svgt" style="font-size:8.5px;fill:#64748B">2</text>
+    <rect x="504" y="299" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="509" y="311.5" class="svgt" style="font-size:8.5px;fill:#64748B">3</text>
+    <rect x="546" y="299" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="551" y="311.5" class="svgt" style="font-size:8.5px;fill:#64748B">4</text>
+    <rect x="588" y="299" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="593" y="311.5" class="svgt" style="font-size:8.5px;fill:#64748B">5</text>
+    <rect x="630" y="299" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="635" y="311.5" class="svgt" style="font-size:8.5px;fill:#64748B">6</text>
+    <rect x="672" y="299" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="677" y="311.5" class="svgt" style="font-size:8.5px;fill:#64748B">7</text>
+    <rect x="420" y="321" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="425" y="333.5" class="svgt" style="font-size:8.5px;fill:#64748B">8</text>
+    <rect x="462" y="321" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="467" y="333.5" class="svgt" style="font-size:8.5px;fill:#64748B">9</text>
+    <rect x="504" y="321" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="509" y="333.5" class="svgt" style="font-size:8.5px;fill:#64748B">10</text>
+    <rect x="546" y="321" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="551" y="333.5" class="svgt" style="font-size:8.5px;fill:#64748B">11</text>
+    <rect x="588" y="321" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="593" y="333.5" class="svgt" style="font-size:8.5px;fill:#64748B">12</text>
+    <rect x="630" y="321" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="635" y="333.5" class="svgt" style="font-size:8.5px;fill:#64748B">13</text>
+    <rect x="672" y="321" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="677" y="333.5" class="svgt" style="font-size:8.5px;fill:#64748B">14</text>
+    <rect x="420" y="343" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="425" y="355.5" class="svgt" style="font-size:8.5px;fill:#64748B">15</text>
+    <rect x="462" y="343" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="467" y="355.5" class="svgt" style="font-size:8.5px;fill:#64748B">16</text>
+    <rect x="504" y="343" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="509" y="355.5" class="svgt" style="font-size:8.5px;fill:#64748B">17</text>
+    <rect x="546" y="343" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="551" y="355.5" class="svgt" style="font-size:8.5px;fill:#64748B">18</text>
+    <rect x="588" y="343" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="593" y="355.5" class="svgt" style="font-size:8.5px;fill:#64748B">19</text>
+    <rect x="630" y="343" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="635" y="355.5" class="svgt" style="font-size:8.5px;fill:#64748B">20</text>
+    <rect x="672" y="343" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="677" y="355.5" class="svgt" style="font-size:8.5px;fill:#64748B">21</text>
+    <rect x="420" y="365" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="425" y="377.5" class="svgt" style="font-size:8.5px;fill:#64748B">22</text>
+    <rect x="462" y="365" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="467" y="377.5" class="svgt" style="font-size:8.5px;fill:#64748B">23</text>
+    <rect x="504" y="365" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="509" y="377.5" class="svgt" style="font-size:8.5px;fill:#64748B">24</text>
+    <rect x="546" y="365" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="551" y="377.5" class="svgt" style="font-size:8.5px;fill:#64748B">25</text>
+    <rect x="588" y="365" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="593" y="377.5" class="svgt" style="font-size:8.5px;fill:#64748B">26</text>
+    <rect x="630" y="365" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="635" y="377.5" class="svgt" style="font-size:8.5px;fill:#64748B">27</text>
+    <rect x="672" y="365" width="38" height="19" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/><text x="677" y="377.5" class="svgt" style="font-size:8.5px;fill:#64748B">28</text>
+    <path id="a0" d="M266 231C326 231 453 184.5 501 184.5" fill="none" stroke="#14B8A6" stroke-width="2" stroke-dasharray="4 5" opacity="0"/>
+    <path id="rl0" d="M523 184.5L523 228.5" fill="none" stroke="#0F766E" stroke-width="2" stroke-dasharray="4 4" opacity="0"/>
+    <path id="rl1" d="M523 228.5L523 308.5" fill="none" stroke="#0F766E" stroke-width="2" stroke-dasharray="4 4" opacity="0"/>
+    <path id="rl2" d="M523 308.5L523 352.5" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 4" opacity="0"/>
+    <g id="m0" opacity="0"><rect x="504" y="175" width="38" height="19" rx="5" fill="#E4F6F4" stroke="#14B8A6" stroke-width="1.8"/><text x="509" y="187.5" class="svgt" style="font-size:8.5px;font-weight:700;fill:#0F766E">6</text><g class="tag"><rect x="548" y="175.5" width="10" height="18" rx="9" fill="#fff" stroke="#14B8A6" stroke-width="1.2"/><text x="556" y="187.7" class="svgt" style="font-size:8.5px;font-weight:650;fill:#0F766E" data-i18n="svg.r0">Facture envoyée · 6 janv.</text></g></g>
+    <g id="m1" opacity="0"><rect x="504" y="219" width="38" height="19" rx="5" fill="#E4F6F4" stroke="#14B8A6" stroke-width="1.8"/><text x="509" y="231.5" class="svgt" style="font-size:8.5px;font-weight:700;fill:#0F766E">20</text><rect x="526" y="224" width="12" height="9" rx="1.5" fill="#fff" stroke="#0F766E" stroke-width="1"/><path d="M526.5 224.5l5.5 4l5.5 -4" fill="none" stroke="#0F766E" stroke-width="1"/><g class="tag"><rect x="548" y="219.5" width="10" height="18" rx="9" fill="#fff" stroke="#14B8A6" stroke-width="1.2"/><text x="556" y="231.7" class="svgt" style="font-size:8.5px;font-weight:650;fill:#0F766E" data-i18n="svg.r1">1re relance · 20 janv.</text></g></g>
+    <g id="m2" opacity="0"><rect x="504" y="299" width="38" height="19" rx="5" fill="#E4F6F4" stroke="#14B8A6" stroke-width="1.8"/><text x="509" y="311.5" class="svgt" style="font-size:8.5px;font-weight:700;fill:#0F766E">3</text><rect x="526" y="304" width="12" height="9" rx="1.5" fill="#fff" stroke="#0F766E" stroke-width="1"/><path d="M526.5 304.5l5.5 4l5.5 -4" fill="none" stroke="#0F766E" stroke-width="1"/><g class="tag"><rect x="548" y="299.5" width="10" height="18" rx="9" fill="#fff" stroke="#14B8A6" stroke-width="1.2"/><text x="556" y="311.7" class="svgt" style="font-size:8.5px;font-weight:650;fill:#0F766E" data-i18n="svg.r2">2e relance · 3 févr.</text></g></g>
+    <g id="m3" opacity="0"><rect x="504" y="343" width="38" height="19" rx="5" fill="#FDEAEA" stroke="#DC2626" stroke-width="1.8"/><text x="509" y="355.5" class="svgt" style="font-size:8.5px;font-weight:700;fill:#B91C1C">17</text><rect x="526" y="348" width="12" height="9" rx="1.5" fill="#fff" stroke="#B91C1C" stroke-width="1"/><path d="M526.5 348.5l5.5 4l5.5 -4" fill="none" stroke="#B91C1C" stroke-width="1"/><g class="tag"><rect x="548" y="343.5" width="10" height="18" rx="9" fill="#fff" stroke="#DC2626" stroke-width="1.2"/><text x="556" y="355.7" class="svgt" style="font-size:8.5px;font-weight:650;fill:#B91C1C" data-i18n="svg.r3">3e relance · 17 févr., prévue</text></g></g>
+    <g id="ok4" opacity="0"><rect x="90" y="432" width="226" height="32" rx="16" class="fas"/><path d="M106 448l6 6l12 -12" class="ln" style="stroke:#0F766E"/><text x="132" y="453" class="svgt svg-m" style="fill:#0F766E" data-i18n="svg.auto">Relances envoyées à l'heure</text></g>
+    </g>
+
+
+</svg></div>
+        <div class="dots" id="dots"></div>
+      </div>
+      <div class="caption" id="caption" aria-hidden="true"></div>
     </div>
-    <div class="hero__links fade-up fade-up-4">
-      <a href="https://www.linkedin.com/in/hamza-salami-243a339a/" target="_blank" rel="noopener" class="hero__link">LinkedIn <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
-      <a href="https://github.com/Flowka-lab" target="_blank" rel="noopener" class="hero__link">GitHub <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
-      <a href="https://www.youtube.com/@Flow-Ka" target="_blank" rel="noopener" class="hero__link">YouTube <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
+    <div class="steps">
+
+      <div class="step" data-step="0"><i class="snap2" aria-hidden="true"></i><div class="card">
+        <div class="kicker" data-i18n="s0.k">18 h. Votre deuxième journée commence.</div>
+        <h1 data-i18n="s0.t">Factures, devis, relances, planning&nbsp;: <em>on automatise.</em></h1>
+        <p data-i18n="s0.p">Pour les petites entreprises. À partir de 490 €, puis 99 € par mois.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contact" data-lien="rdv" data-i18n="cta.book">Réserver un créneau</a>
+          <a class="btn btn-ghost" href="#demo" data-i18n="cta.see">Voir la démo</a>
+        </div>
+        <div class="scroll-hint"><i></i><span data-i18n="s0.hint">Faites défiler, l'histoire se déroule</span></div>
+      </div></div>
+
+      <div class="step" data-step="1" id="solution"><div class="card">
+        <div class="kicker" data-i18n="s2.k">La solution</div>
+        <h2 data-i18n="s2.t">Flowka <em>prend le relais.</em></h2>
+        <p data-i18n="s2.p">Flowka lit vos documents et prépare le travail. Rien ne part sans votre accord.</p>
+      </div></div>
+
+      <div class="step" data-step="2"><div class="card">
+        <div class="kicker" data-i18n="s3.k">Factures</div>
+        <h2 data-i18n="s3.t">Une facture arrive, <em>elle est saisie.</em></h2>
+      </div></div>
+
+      <div class="step" data-step="3"><div class="card">
+        <div class="kicker" data-i18n="s4.k">Devis</div>
+        <h2 data-i18n="s4.t">Vous dictez le devis, <em>il part.</em></h2>
+      </div></div>
+
+      <div class="step" data-step="4"><div class="card">
+        <div class="kicker" data-i18n="s5.k">Planning</div>
+        <h2 data-i18n="s5.t">Un retard ? <em>Le planning se recale.</em></h2>
+      </div></div>
+
+      <div class="step" data-step="5"><div class="card">
+        <div class="kicker" data-i18n="s6r.k">Relances</div>
+        <h2 data-i18n="s6r.t">Une facture impayée ? <em>Flowka relance.</em></h2>
+        <p data-i18n="s6r.p">Vous validez le modèle une fois, les relances partent ensuite aux dates prévues.</p>
+      </div></div>
+
     </div>
+
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about" class="section section--alt">
-  <div class="container--narrow">
-    <p class="section-label">About</p>
-    <h2 class="section-title">Pre-Sales meets Engineering meets AI.</h2>
-    <p style="font-size:17px; color:var(--text-light); line-height:1.8; margin-bottom:20px;">After 6+ years at Dassault Systèmes — architecting and selling APS solutions across Pharma, Automotive, Aerospace, and more — I took a sabbatical to travel 22 countries, then came back to build independently.</p>
-    <p style="font-size:17px; color:var(--text-light); line-height:1.8; margin-bottom:20px;">Now I work as a freelance consultant under <strong style="color:var(--text)">Flowka Lab</strong> — my brand for navigating the AI wave in supply chain. Building ML forecasting engines, procurement agents, and AI-powered planning tools.</p>
-    <div class="sans" style="display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:6px; background:rgba(196,149,106,0.12); border:1px solid rgba(196,149,106,0.25); font-size:13px; font-weight:600; color:var(--warm); margin-top:8px;">
-      ☁️ Currently working towards AWS Certification
+<!-- VIDEO -->
+
+<section class="block alt" id="tarifs" data-fond="pay">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="t.k">Tarifs</span>
+      <h2 data-i18n="t.t">Les tarifs.</h2>
+      <p class="lead" data-i18n="t.start">On commence par un rendez-vous, sans engagement.</p>
     </div>
-  </div>
-</section>
-
-<!-- JOURNEY -->
-<section id="journey" class="section">
-  <div class="container--narrow">
-    <p class="section-label">Career</p>
-    <h2 class="section-title" style="margin-bottom:48px;">The journey so far.</h2>
-
-    <!-- 2025 NOW -->
-    <div class="timeline-item">
-      <div class="timeline-year timeline-year--current">2025<div class="timeline-label">NOW</div></div>
-      <div class="timeline-content timeline-content--current">
-        <div class="timeline-role">Freelance — Supply Chain × AI</div>
-        <div class="timeline-place">flowka.dev</div>
-        <div class="timeline-highlight timeline-highlight--current">Navigating the AI wave in supply chain — from concept to production</div>
-        <div class="timeline-desc">After a sabbatical year, transitioned into freelance work at the intersection of supply chain and AI. Built and shipped multiple applied AI scenarios under the Flowka Lab umbrella — spanning procurement, demand planning, scheduling, and document intelligence.</div>
-        <div class="tag-row" style="margin-bottom:8px;"><span class="tag-industry">FMCG</span><span class="tag-industry">CPG</span></div>
-        <ul style="font-family:var(--sans); font-size:13px; color:var(--text-light); line-height:1.75; padding-left:16px; margin-bottom:10px;">
-          <li>ML-powered sales forecasting engine (AWS SageMaker)</li>
-          <li>GenAI chatbot on client knowledge base</li>
-          <li>AI-assisted production scheduling (LLM + voice)</li>
-          <li>Intelligent document scanning &amp; extraction</li>
-          <li>Demand planning application</li>
-          <li>AI procurement agent (quote management, PO generation)</li>
+    <div class="prices">
+      <div class="price main reveal">
+        <div class="tag" data-i18n="t1.tag">Le plus courant</div>
+        <h3 data-i18n="t1.t">Essentiel</h3>
+        <div class="amount">490 € <small data-i18n="t.ht1">une fois</small></div>
+        <div class="then">99 € <small data-i18n="t.hm">/ mois</small></div>
+        <ul>
+          <li data-i18n="t1.1">Une tâche automatisée de bout en bout</li>
+          <li data-i18n="t1.2">Paiement 30 jours après livraison</li>
+          <li data-i18n="t1.3">Hébergement et suivi inclus</li>
+          <li data-i18n="t1.4">Données à votre nom</li>
+          <li data-i18n="t1.5">Engagement de 6 mois</li>
         </ul>
-        <div class="tag-row"><span class="tag-tech tag-tech--current">Python</span><span class="tag-tech tag-tech--current">AWS SageMaker</span><span class="tag-tech tag-tech--current">GenAI</span><span class="tag-tech tag-tech--current">LLM Agents</span><span class="tag-tech tag-tech--current">Procurement AI</span><span class="tag-tech tag-tech--current">Demand Planning</span></div>
+        <a class="btn btn-primary" href="#contact" data-lien="rdv" data-i18n="cta.talk">En parler</a>
+      </div>
+      <div class="price reveal">
+        <div class="tag" data-i18n="t2.tag">Plusieurs automatisations</div>
+        <h3 data-i18n="t2.t">Pilotage</h3>
+        <div class="amount" data-i18n="t2.a">Sur devis</div>
+        <ul>
+          <li data-i18n="t2.1">Plusieurs tâches reliées</li>
+          <li data-i18n="t2.2">Démo personnalisée avant de signer</li>
+          <li data-i18n="t2.3">Prix fixé au cadrage</li>
+          <li data-i18n="t2.4">Suivi rapproché</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact" data-lien="rdv" data-i18n="cta.talk">En parler</a>
       </div>
     </div>
-
-    <!-- Sabbatical -->
-    <div class="timeline-item">
-      <div class="timeline-year timeline-year--sabbatical">2024–2025</div>
-      <div class="timeline-content timeline-content--sabbatical">
-        <div class="timeline-role">Sabbatical Year</div>
-        <div class="timeline-place">22 Countries · 3 Continents</div>
-        <div class="timeline-highlight timeline-highlight--sabbatical">22 countries explored</div>
-        <div class="timeline-desc">One year traveling from Southeast Asia to South America. Broadened global perspective, cultural adaptability, and came back with fresh energy to build.</div>
-      </div>
+    <p class="fine" data-i18n="t.fine">Les licences éventuelles sont à votre nom.</p>
+  </div>
+</section>
+<section class="block" id="demo" data-fond="play">
+  <div class="wrap reveal">
+    <span class="eyebrow" data-i18n="v.k">Démo</span>
+    <h2 data-i18n="v.t">Comment ça marche.</h2>
+    <p class="lead" data-i18n="v.p">De la facture à la relance.</p>
+    <div class="video" id="video">
+      <button class="vplay" type="button" aria-label="Lire la vidéo">
+        <span class="vcover"><span class="vlogo">flowka<i>.</i></span><span class="vlab" data-i18n="v.lab">Démo</span></span>
+        <span class="vbtn"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+      </button>
     </div>
+  </div>
+</section>
 
-    <!-- Dassault Pre-Sales -->
-    <div class="timeline-item">
-      <div class="timeline-year">2021–2024</div>
-      <div class="timeline-content">
-        <div class="timeline-role">Pre-Sales Consultant</div>
-        <div class="timeline-place">Dassault Systèmes — Lyon</div>
-        <div class="timeline-highlight">20+ POCs delivered · ~30% conversion rate</div>
-        <div class="timeline-desc">Architected solutions for 10+ industrial clients. Led POC/MVP cycles, managed RFI/RFP responses, mentored 20+ consultants across 3 continents. Represented the company at 10+ international events.</div>
-        <div class="tag-row"><span class="tag-industry">Pharma</span><span class="tag-industry">Automotive</span><span class="tag-industry">Aerospace</span><span class="tag-industry">Energy</span><span class="tag-industry">Consumer Goods</span><span class="tag-industry">Telecom</span></div>
-        <div class="tag-row"><span class="tag-tech">DELMIA APS</span><span class="tag-tech">Solution Design</span><span class="tag-tech">RFI/RFP</span></div>
-      </div>
+<!-- CE QU'ON AUTOMATISE / BENEFICES -->
+
+<!-- TARIFS -->
+
+<!-- FONDATEUR -->
+<section class="block alt" id="fondateur" data-fond="calm">
+  <div class="wrap founder reveal">
+    <img src="images/portrait.jpg" alt="Hamza Salami, fondateur de Flowka" width="300" height="400" loading="lazy">
+    <div>
+      <span class="eyebrow" data-i18n="f.k">Le fondateur</span>
+      <p data-i18n="f.p1"><strong>Hamza Salami</strong>, informaticien industriel, certifié APICS CPIM. Plus de 8 ans d'expérience, dont 6 chez Dassault Systèmes, à mettre en place des outils de planification et de production chez des industriels. Il travaille aussi avec Visiativ sur des projets d'outils industriels.</p>
+      <p data-i18n="f.p2">Basé à Marseille, près de vous.</p>
     </div>
+  </div>
+</section>
 
-    <!-- Dassault Implementation -->
-    <div class="timeline-item">
-      <div class="timeline-year">2018–2021</div>
-      <div class="timeline-content">
-        <div class="timeline-role">Implementation Consultant</div>
-        <div class="timeline-place">Dassault Systèmes — Lyon</div>
-        <div class="timeline-highlight">50+ users trained · 4 continents</div>
-        <div class="timeline-desc">End-to-end APS deployments for global manufacturers. SQL-based data integrations. Trained 50+ client and partner users across Europe, USA, Mexico & China.</div>
-        <div class="tag-row"><span class="tag-industry">Pharma</span><span class="tag-industry">Food &amp; Bev</span><span class="tag-industry">Aerospace</span><span class="tag-industry">Telecom</span></div>
-        <div class="tag-row"><span class="tag-tech">DELMIA Ortems</span><span class="tag-tech">SQL</span><span class="tag-tech">Training</span></div>
-      </div>
+<!-- FAQ -->
+<section class="block" id="faq" data-fond="faq">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="q.k">Questions</span>
+    <h2 data-i18n="q.t">Questions fréquentes.</h2>
+    <div class="faq">
+      <details><summary data-i18n="q1.q">Faut-il changer de logiciel ?</summary><p data-i18n="q1.a">Non. On part de ce que vous utilisez déjà : messagerie, logiciel de facturation, agenda.</p></details>
+      <details><summary data-i18n="q2.q">L'intelligence artificielle agit-elle seule ?</summary><p data-i18n="q2.a">Elle lit et prépare, dans les limites que vous fixez. Les devis et les factures attendent votre validation. Pour les relances, vous validez le modèle une fois, elles partent ensuite aux dates prévues.</p></details>
+      <details><summary data-i18n="q3.q">Où sont mes données ?</summary><p data-i18n="q3.a">Sur des comptes à votre nom quand c'est possible. Si vous arrêtez, vous gardez tout.</p></details>
+      <details><summary data-i18n="q4.q">Comment mesure-t-on le résultat ?</summary><p data-i18n="q4.a">Pendant le cadrage, on fixe un indicateur, par exemple les heures gagnées par semaine. Il reste indicatif : on regarde aussi vos retours, la livraison exacte de ce qui a été validé, et le bon fonctionnement de la solution à chaque fois que vous l'utilisez.</p></details>
     </div>
+  </div>
+</section>
 
-    <!-- Earlier roles -->
-    <div class="timeline-item">
-      <div class="timeline-year">2017–2018</div>
-      <div class="timeline-content">
-        <div class="timeline-role">Production Planner / Sourcing</div>
-        <div class="timeline-place">Pharma & Healthcare — France</div>
-        <div class="timeline-highlight">800+ suppliers managed</div>
-        <div class="timeline-desc">Production planning optimization and indirect sourcing across 800+ suppliers.</div>
-        <div class="tag-row"><span class="tag-tech">Planning</span><span class="tag-tech">Procurement</span></div>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-year">2015–2016</div>
-      <div class="timeline-content">
-        <div class="timeline-role">Junior Engineer</div>
-        <div class="timeline-place">Automotive Consulting — Morocco</div>
-        <div class="timeline-highlight">CAD + PLM integration</div>
-        <div class="timeline-desc">Engine component design with CATIA V5 and SAP PLM coordination.</div>
-        <div class="tag-row"><span class="tag-tech">CATIA V5</span><span class="tag-tech">SAP PLM</span></div>
+<!-- APPEL A L'ACTION -->
+<section class="final" id="contact" data-fond="visio">
+  <div class="wrap reveal">
+    <p class="pre" data-i18n="c.t">Fini le répétitif.</p>
+    <h2 data-i18n="c.big">Let's talk.</h2>
+    <div class="actions">
+      <a class="btn btn-primary" href="#contact" data-lien="rdv">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>
+        <span data-i18n="cta.book">Réserver un créneau</span></a>
+      <a class="btn btn-ghost btn-round" href="#contact" data-lien="whatsapp" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></a>
+      <button class="btn btn-ghost btn-round" type="button" id="mailBtn" aria-label="E-mail">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></g></svg></button>
+      <div class="call">
+        <button class="btn btn-ghost" type="button" id="callBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>
+          <span data-i18n="c.call">Appeler</span></button>
+        
       </div>
     </div>
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects" class="section section--alt">
-  <div class="container">
-    <p class="section-label">Flowka Lab</p>
-    <h2 class="section-title">Navigating the AI wave in supply chain.</h2>
-    <p style="font-size:15px; color:var(--text-muted); margin-bottom:40px; line-height:1.6;">Side projects and experiments — open source, documented on GitHub, demoed on YouTube.</p>
+</main>
 
-    <div class="project-grid">
-
-      <div class="project-card project-card--ongoing">
-        <div class="project-tag project-tag--ongoing">ONGOING</div>
-        <div class="project-title"><a href="projects/scenario-6.html">AI Procurement Agent</a></div>
-        <div class="project-desc">Intelligently manages supplier quotes, compares pricing, and generates purchase orders. Seamlessly integrates into how teams naturally work, removing friction from every step.</div>
-        <div class="tag-row" style="margin-bottom:12px"><span class="tag-industry">Python</span><span class="tag-industry">LLM Agents</span><span class="tag-industry">Procurement</span></div>
-        <div class="project-links">
-          <a href="https://github.com/Flowka-lab/Scenario-6" target="_blank" rel="noopener">GitHub <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
-          <span class="sans" style="font-size:11px; font-weight:600; color:var(--warm);">In progress</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-tag">01</div>
-        <div class="project-title"><a href="projects/scenario-1.html">LLM-Powered Production Scheduler</a></div>
-        <div class="project-desc">Integrating LLMs into production scheduling for natural language interaction with planning data.</div>
-        <div class="tag-row" style="margin-bottom:12px"><span class="tag-industry">LLM</span><span class="tag-industry">Scheduling</span></div>
-        <div class="project-links">
-          <a href="https://github.com/Flowka-lab/Scenario-1" target="_blank" rel="noopener">GitHub <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
-          <a href="https://www.youtube.com/watch?v=7IH_BvG-9jI&t=1s" target="_blank" rel="noopener">Demo <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-tag">02</div>
-        <div class="project-title"><a href="projects/scenario-2.html">Voice-Enabled AI Scheduling</a></div>
-        <div class="project-desc">Voice-enabled AI scheduling assistant combining speech recognition with LLM-powered decisions.</div>
-        <div class="tag-row" style="margin-bottom:12px"><span class="tag-industry">Speech AI</span><span class="tag-industry">LLM</span></div>
-        <div class="project-links">
-          <a href="https://github.com/Flowka-lab/Scenario-2" target="_blank" rel="noopener">GitHub <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
-          <a href="https://www.youtube.com/watch?v=7IH_BvG-9jI&t=1s" target="_blank" rel="noopener">Demo <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-tag">03</div>
-        <div class="project-title"><a href="projects/scenario-3.html">AI Scheduling Assistant</a></div>
-        <div class="project-desc">End-to-end AI assistant for production scheduling understanding complex constraints.</div>
-        <div class="tag-row" style="margin-bottom:12px"><span class="tag-industry">AI</span><span class="tag-industry">Optimization</span></div>
-        <div class="project-links">
-          <a href="https://github.com/Flowka-lab/Scenario-3" target="_blank" rel="noopener">GitHub <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
-          <a href="https://www.youtube.com/watch?v=VtXtGFase-I&t=3s" target="_blank" rel="noopener">Demo <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-tag">04</div>
-        <div class="project-title"><a href="projects/scenario-4.html">AI Mailroom Agent</a></div>
-        <div class="project-desc">Intelligent document scanning and extraction powered by AI for automated data capture.</div>
-        <div class="tag-row" style="margin-bottom:12px"><span class="tag-industry">Vision</span><span class="tag-industry">NLP</span></div>
-        <div class="project-links">
-          <a href="https://github.com/Flowka-lab/Scenario-4" target="_blank" rel="noopener">GitHub <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
-          <a href="https://www.youtube.com/watch?v=Z3i1ZYh_O-Y" target="_blank" rel="noopener">Demo <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-tag">05</div>
-        <div class="project-title"><a href="projects/scenario-5.html">Demand Planning App</a></div>
-        <div class="project-desc">AI-driven demand forecasting application with visual dashboards for supply chain planning.</div>
-        <div class="tag-row" style="margin-bottom:12px"><span class="tag-industry">Forecasting</span><span class="tag-industry">ML</span></div>
-        <div class="project-links">
-          <a href="https://github.com/Flowka-lab/Scenario-5" target="_blank" rel="noopener">GitHub <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
-          <a href="https://www.youtube.com/watch?v=0DrZOr42Ab8" target="_blank" rel="noopener">Demo <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- HourZone -->
-    <div class="hourzone">
-      <div>
-        <div class="sans" style="font-size:10px; font-weight:700; letter-spacing:2px; color:var(--green); margin-bottom:4px;">LIVE PROJECT</div>
-        <div class="sans" style="font-size:18px; font-weight:700; color:var(--text); margin-bottom:3px;"><a href="projects/hourzone.html">HourZone.io</a></div>
-        <div style="font-size:13px; color:var(--text-muted);">A timezone coordination tool — built and shipped.</div>
-      </div>
-      <a href="https://hourzone.io" target="_blank" rel="noopener" class="hourzone__cta">Visit <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-<section class="section">
-  <div class="container--narrow">
-    <p class="section-label">Education</p>
-    <h2 class="section-title">Engineering + Business + APICS.</h2>
-    <div class="edu-item"><div class="edu-year">2023</div><div><div class="edu-title">APICS CPIM</div><div class="edu-sub">Certified in Production & Inventory Management</div></div></div>
-    <div class="edu-item"><div class="edu-year">2017</div><div><div class="edu-title">Master in Business Administration</div><div class="edu-sub">EM Strasbourg Business School</div></div></div>
-    <div class="edu-item"><div class="edu-year">2015</div><div><div class="edu-title">Materials / Industrial Engineering</div><div class="edu-sub">Mines Rabat — ENSMR, Morocco</div></div></div>
-    <div class="tag-row" style="margin-top:20px">
-      <span class="tag-tech">TOEFL</span><span class="tag-tech">TOEIC</span><span class="tag-tech">DELF B2</span>
-      <span class="tag-tech">English (Fluent)</span><span class="tag-tech">French (Fluent)</span><span class="tag-tech">Arabic (Native)</span>
-    </div>
-  </div>
-</section>
-
-<!-- PHOTOS -->
-<section class="section section--alt">
-  <div class="container">
-    <p class="section-label">Beyond Work</p>
-    <h2 class="section-title">Hiking, traveling, exploring.</h2>
-    <div class="photo-grid">
-      <img src="images/mountains.jpg" alt="Mountains on the road" loading="lazy">
-      <img src="images/hiking.jpg" alt="Hiking trip" loading="lazy">
-    </div>
-    <p style="font-size:15px; color:var(--text-muted); line-height:1.6;">22 countries and counting. Passionate about trekking, cultural immersion, reading (mindfulness, science, personal development), and football.</p>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer id="contact" class="footer">
-  <div style="max-width:600px; margin:0 auto;">
-    <p class="section-label">Contact</p>
-    <h2 class="footer__title">Got a challenge?<br>Let's talk.</h2>
-    <div class="footer__actions">
-      <a href="mailto:SalamiHamza@gmail.com" class="footer__email">SalamiHamza@gmail.com</a>
-      <a href="tel:+33630870117" class="footer__phone">+33 6 30 87 01 17</a>
-    </div>
-    <div class="footer__social">
-      <a href="https://www.linkedin.com/in/hamza-salami-243a339a/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/Flowka-lab" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.youtube.com/@Flow-Ka" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://hourzone.io" target="_blank" rel="noopener">HourZone</a>
-    </div>
-    <div class="footer__copy">© 2026 Flowka Lab</div>
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="#" style="font-size:1.15rem">flowka<span>.</span></a>
+    <span data-i18n="foot.c">Salami Consulting, Marseille</span>
+    <a href="mentions-legales.html" data-i18n="foot.legal">Mentions légales</a>
+    <a href="#contact" data-lien="email" data-lien-texte="email"></a>
+    <a href="tel:+33630870117">06 30 87 01 17</a>
+    <nav class="socials" aria-label="Réseaux"><a href="#" aria-label="YouTube" title="YouTube" data-bientot="youtube"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a><a href="#" aria-label="Instagram" title="Instagram" data-bientot="instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a><a href="#" aria-label="LinkedIn" title="LinkedIn" data-bientot="linkedin"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-6m0 2.6c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.7v3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a href="#contact" aria-label="E-mail" title="E-mail" data-lien="email"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.8 7l8.2 6 8.2-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a><a href="#" aria-label="Google Maps" title="Google Maps" data-bientot="maps"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0113 0c0 4.9-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></nav>
+    <span class="right">© 2026 Flowka</span>
   </div>
 </footer>
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="modal-x" type="button" id="modalX" aria-label="Fermer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="m-call">
+      <span class="m-ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></span>
+      <p class="m-k" id="mTitle" data-i18n="c.call">Appeler</p>
+      <a class="m-big" href="tel:+33630870117">06 30 87 01 17</a>
+      <p class="m-note" data-i18n="c.callnote">Disponible du lundi au vendredi</p>
+    </div>
+    <div class="m-mail">
+      <span class="m-ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></g></svg></span>
+      <p class="m-k" data-i18n="c.mail">E-mail</p>
+      <a class="m-big" href="#" data-lien="email" data-lien-texte="email"></a>
+      <p class="m-note"><a href="#" data-lien="rdv" data-i18n="c.orbook">Ou réservez un créneau</a></p>
+    </div>
+  </div>
+</div>
 
-<script>
-// Nav scroll effect
-window.addEventListener('scroll', () => {
-  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
-});
-</script>
 </body>
 </html>

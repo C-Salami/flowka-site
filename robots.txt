@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://flowka.dev/sitemap.xml
